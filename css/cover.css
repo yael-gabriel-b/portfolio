@@ -1,0 +1,806 @@
+/* ============================================================
+   COVER EXPLORATION (Dec 4)
+   ?cover=a  clean fan: the work fans out of the globe, one caption
+   ?cover=b  editorial canvas: big type, design tool frames, black glass
+   Shared: pill header, glass materials. Black and white only.
+   ============================================================ */
+
+/* ---------- pill header ---------- */
+.cv-bar { position: absolute; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--pad); }
+.cv-bar nav { display: flex; gap: 8px; }
+.pill { display: inline-block; font-size: 14px; line-height: 1; padding: 8px 14px 9px; border: 1px solid var(--ink); border-radius: 99px; background: var(--bg); transition: background .3s, color .3s; }
+.pill:hover { background: var(--ink); color: var(--bg); }
+
+/* ---------- materials ---------- */
+/* the globe sits inside a glass marble */
+.marble { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%;
+  box-shadow: 0 40px 60px -30px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.08); }
+.marble .globe { width: 100% !important; height: 100% !important; display: block; }
+.marble::before, .marble::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.marble::before { /* rim and depth */
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), inset -18px -26px 40px rgba(0,0,0,.22), inset 14px 16px 30px rgba(255,255,255,.9); }
+.marble::after { /* specular highlights */
+  background:
+    radial-gradient(ellipse 22% 14% at 32% 22%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+    radial-gradient(circle at 72% 80%, rgba(255,255,255,.55), rgba(255,255,255,0) 18%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 58%, rgba(0,0,0,.12) 100%); }
+
+.orb { position: absolute; border-radius: 50%; pointer-events: none; z-index: 8; }
+.orb.black {
+  background:
+    radial-gradient(ellipse 26% 18% at 34% 26%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+    radial-gradient(circle at 68% 84%, rgba(255,255,255,.35), rgba(255,255,255,0) 22%),
+    radial-gradient(circle at 40% 35%, #3a3a3a, #0b0b0b 55%, #000 80%, #1c1c1c 100%);
+  box-shadow: 0 30px 40px -18px rgba(0,0,0,.5); }
+.orb.clear { /* real glass: blurs and brightens whatever is behind it */
+  -webkit-backdrop-filter: blur(3px) contrast(1.15) brightness(1.04); backdrop-filter: blur(3px) contrast(1.15) brightness(1.04);
+  background:
+    radial-gradient(ellipse 24% 16% at 33% 24%, rgba(255,255,255,1), rgba(255,255,255,0) 70%),
+    radial-gradient(circle at 70% 82%, rgba(255,255,255,.7), rgba(255,255,255,0) 20%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.04) 55%, rgba(0,0,0,.16) 100%);
+  box-shadow: inset -10px -16px 26px rgba(0,0,0,.18), inset 10px 12px 22px rgba(255,255,255,.8), 0 30px 40px -22px rgba(0,0,0,.35); }
+@keyframes drift { 50% { translate: 0 -10px; } }
+.orb { animation: drift 7s ease-in-out infinite; }
+.orb.o2, .orb.o4 { animation-duration: 9s; animation-delay: -3s; }
+
+/* ============================================================
+   A. CLEAN FAN
+   ============================================================ */
+.cva { position: relative; height: 100svh; min-height: 680px; overflow: hidden; }
+.cva-arc { position: absolute; inset: 0; --w: clamp(200px, min(17vw, 34vh), 290px); }
+.cva-src { position: absolute; left: 25%; top: 18%; width: calc(var(--w) * .78); z-index: 9; }
+.cva-c { position: absolute; left: calc(25% + var(--w) * .42); top: 13%; width: var(--w); aspect-ratio: 4 / 5; display: block; color: var(--ink);
+  transform-origin: -55% 175%; rotate: var(--a); transition: rotate .8s var(--ease), translate .6s var(--ease); }
+.cva-c .card { display: block; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; background: #fff;
+  box-shadow: 0 34px 60px -30px rgba(0,0,0,.4), 0 2px 8px rgba(0,0,0,.06); }
+.cva-c video, .cva-c img { width: 100%; height: 100%; object-fit: cover; }
+.c1 { --a: 4deg; z-index: 7; } .c1 video { object-position: 50% 40%; }
+.c2 { --a: 17deg; z-index: 6; } .c3 { --a: 30deg; z-index: 5; } .c3 video { object-position: top left; }
+.g1 { --a: 41deg; z-index: 4; } .g2 { --a: 50deg; z-index: 3; } .g3 { --a: 58deg; z-index: 2; }
+.ghost .card { background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 24px 40px -30px rgba(0,0,0,.25); }
+.g2 { opacity: .7; } .g3 { opacity: .45; }
+.slack { padding: 14px; display: flex !important; flex-direction: column; gap: 10px; justify-content: center; }
+.slack img { height: auto !important; object-fit: contain; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.cva-c:not(.ghost):hover, .cva-c:not(.ghost):focus-visible { translate: 0 -18px; z-index: 10; }
+.cva-arc:hover .cva-c:not(.ghost):not(:hover) { opacity: .9; }
+.cva-cap { position: absolute; left: 25%; top: calc(18% + var(--w) * .78 + 26px); width: calc(var(--w) * 1.1); font-size: 14px; line-height: 1.4; color: var(--mute); }
+.cva-cap b { color: var(--ink); font-weight: 500; }
+.cva-cap i { font-style: normal; color: var(--ink); }
+.cva .o1 { width: 56px; height: 56px; right: 9%; top: 15%; }
+.cva .o2 { width: clamp(90px, 9vw, 140px); height: clamp(90px, 9vw, 140px); left: calc(var(--pad) + clamp(150px, 26vw, 470px)); bottom: clamp(70px, 13vh, 120px); }
+.cva-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(22px, 4vh, 40px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.cva-foot h1 { margin: 0; font-size: clamp(72px, min(10.5vw, 18vh), 184px); line-height: .84; letter-spacing: -.06em; font-weight: 700; }
+.cva-foot .about { max-width: 21em; font-size: clamp(15px, min(1.15vw, 2.1vh), 18px); line-height: 1.4; padding-bottom: .5em; }
+.hola { font-family: var(--hand); font-weight: 400; letter-spacing: 0; }
+
+/* ============================================================
+   B. EDITORIAL CANVAS
+   ============================================================ */
+.cvb { position: relative; height: 100svh; min-height: 680px; overflow: hidden; }
+.cvb-type { position: absolute; left: var(--pad); top: 20%; z-index: 1; }
+.cvb-type h1 { margin: 0; font-size: clamp(90px, min(15vw, 27vh), 250px); line-height: .82; letter-spacing: -.065em; font-weight: 700; }
+.cvb-type .hola { font-size: .62em; display: inline-block; margin-bottom: .08em; }
+
+/* design tool selection frame */
+.sel { position: absolute; display: block; color: var(--ink); outline: 1px solid var(--ink); outline-offset: 8px; }
+.sel > i { position: absolute; width: 9px; height: 9px; background: #fff; border: 1px solid var(--ink); z-index: 3; }
+.sel > i:nth-child(1) { left: -13px; top: -13px; } .sel > i:nth-child(2) { right: -13px; top: -13px; }
+.sel > i:nth-child(3) { left: -13px; bottom: -13px; } .sel > i:nth-child(4) { right: -13px; bottom: -13px; }
+.sel .card { display: block; overflow: hidden; border-radius: 12px; background: #F2F2F4; box-shadow: 0 34px 60px -30px rgba(0,0,0,.4); }
+.sel video { width: 100%; height: 100%; object-fit: cover; }
+.tag { position: absolute; left: -9px; top: -38px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 500; padding: 3px 9px 4px; border-radius: 4px; }
+.cvb-case { left: 50%; top: 15%; width: clamp(320px, min(31vw, 62vh), 500px); rotate: -5deg; z-index: 4; transition: rotate .7s var(--ease); }
+.cvb-case .card { aspect-ratio: 1120 / 960; }
+.cvb-case:hover { rotate: -2deg; }
+.cvb-cta { position: absolute; right: -8px; bottom: -44px; font-size: 14px; font-weight: 500; }
+.cvb-cta i { font-style: normal; display: inline-block; transition: transform .4s var(--ease); }
+.cvb-case:hover .cvb-cta i { transform: translateX(5px); }
+.cursor { position: absolute; left: calc(50% + clamp(320px, min(31vw, 62vh), 500px) - 30px); top: calc(15% + clamp(320px, min(31vw, 62vh), 500px) * .86 + 30px); width: 34px; z-index: 6; fill: var(--ink); stroke: #fff; stroke-width: 1.2; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+
+.dash { position: absolute; margin: 0; padding: 12px; border: 1px dashed var(--ink); background: var(--bg); }
+.dash img { width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.dash img + img { margin-top: 8px; }
+.cvb figcaption { font-size: 13px; line-height: 1.35; color: var(--mute); margin-top: 12px; }
+.cvb figcaption b { color: var(--ink); font-weight: 500; }
+.cvb-pr { right: var(--pad); top: 14%; width: clamp(220px, 19vw, 300px); rotate: 3deg; z-index: 3; }
+.cvb-sys { right: calc(var(--pad) + 12px); bottom: 13%; width: clamp(190px, 16vw, 260px); outline-style: dashed; rotate: -3deg; z-index: 3; }
+.cvb-sys .card { aspect-ratio: 16 / 11; background: #fff; }
+.cvb-sys .card video { object-position: top left; }
+.cvb-sys figcaption { position: absolute; top: calc(100% + 14px); left: 0; right: 0; }
+.cvb-geo { position: absolute; margin: 0; left: 38%; bottom: 6%; width: clamp(110px, 10vw, 150px); z-index: 5; }
+.cvb-geo figcaption { position: absolute; left: calc(100% + 18px); bottom: 10px; width: 13em; }
+.cvb-about { position: absolute; left: var(--pad); bottom: clamp(26px, 5vh, 48px); max-width: 20em; font-size: clamp(15px, min(1.15vw, 2.1vh), 18px); line-height: 1.4; }
+
+/* black glass cross, a nod to the reference */
+.cross { position: absolute; left: 41%; top: 9%; width: clamp(110px, 10vw, 160px); aspect-ratio: 1; z-index: 7; rotate: 18deg; animation: drift 8s ease-in-out infinite; filter: drop-shadow(0 30px 24px rgba(0,0,0,.3)); }
+.cross i { position: absolute; left: 34%; top: 0; width: 32%; height: 100%; border-radius: 99px;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.75) 30%, rgba(255,255,255,0) 42%),
+    linear-gradient(90deg, #000, #2b2b2b 50%, #000); }
+.cross i + i { rotate: 90deg; }
+.cvb .o3 { width: 70px; height: 70px; left: 33%; top: 62%; }
+.cvb .o4 { width: 34px; height: 34px; left: 30%; top: 56%; }
+.num { display: none; }
+
+@media (max-width: 900px) {
+  .cva, .cvb { height: auto; overflow: visible; padding: 90px var(--pad) 40px; display: flex; flex-direction: column; gap: 28px; }
+  .cva-arc, .cva-foot, .cvb > * { position: static !important; }
+  .cva-arc { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cva-c { width: auto; rotate: 0deg; } .ghost, .orb, .cross, .cursor, .sel > i, .tag { display: none; }
+  .cva-src { width: 50%; } .cva-cap { width: auto; grid-column: 1 / -1; }
+  .cva-foot { order: -1; flex-direction: column; align-items: flex-start; }
+  .cvb .sel, .cvb .dash { width: 100% !important; rotate: 0deg; }
+  .cvb-geo figcaption, .cvb-sys figcaption { position: static; width: auto; }
+}
+
+/* the hand: Hola! looks like the note on Other cool stuff (lowercase feel, slight tilt) */
+body.cv .hola { display: inline-block; font-size: .6em; line-height: 1; rotate: -4deg; transform-origin: 0 100%; -webkit-text-stroke: .02em currentColor; margin: 0 0 .12em .04em; }
+
+/* ---------- round 2 ---------- */
+body.cv .origin { transform: none; display: block; }
+/* A: a real arc, pivot straight below the first card */
+.cva-src { left: 15%; top: 22%; width: calc(var(--w) * .8); }
+.cva-c { left: 31%; top: 15%; transform-origin: 50% 240%; }
+.c1 { --a: -6deg; } .c2 { --a: 8deg; } .c3 { --a: 22deg; }
+.g1 { --a: 35deg; } .g2 { --a: 46deg; } .g3 { --a: 56deg; }
+.cva-cap { left: 15%; top: calc(22% + var(--w) * .8 + 22px); width: calc(var(--w) * .95); }
+.cva .o1 { right: auto; left: 9%; top: 14%; width: 44px; height: 44px; }
+.cva .o2 { left: auto; right: 30%; bottom: 20%; }
+/* B */
+.cvb-case { left: 53%; top: 15%; width: clamp(300px, min(28vw, 56vh), 460px); }
+.cursor { left: calc(53% + clamp(300px, min(28vw, 56vh), 460px) - 10px); top: calc(15% + clamp(300px, min(28vw, 56vh), 460px) * .86 + 40px); }
+.cvb-pr { right: auto; left: 52%; top: auto; bottom: 9%; width: clamp(200px, 17vw, 270px); rotate: 2deg; }
+.cvb-sys { right: var(--pad); bottom: 14%; width: clamp(170px, 14vw, 230px); }
+.cvb-geo { left: auto; right: calc(var(--pad) + 10px); top: 13%; bottom: auto; width: clamp(96px, 8vw, 124px); }
+.cvb-geo figcaption { left: auto; right: 0; bottom: auto; top: calc(100% + 12px); width: 9em; text-align: right; }
+.cross { left: 47%; top: 52%; width: clamp(90px, 8vw, 130px); rotate: -14deg; }
+.cvb .o3 { left: 37%; top: 16%; width: 54px; height: 54px; }
+.cvb .o4 { left: 42%; top: 25%; width: 24px; height: 24px; }
+/* fewer words: only the title shows, the line appears on hover */
+.cvb figcaption span { opacity: 0; transition: opacity .35s; }
+.cvb figure:hover figcaption span, .cvb figure:focus-within figcaption span { opacity: 1; }
+.cvb figcaption { rotate: 0deg; }
+
+.cvb-pr { padding: 10px; } .cvb-pr figcaption { position: absolute; top: calc(100% + 12px); left: 0; }
+.cross { left: 50%; top: 50%; }
+.cvb-geo { top: 15%; }
+.cva-src { left: 9%; top: 21%; width: calc(var(--w) * .72); }
+.cva-cap { left: 31%; top: calc(15% + var(--w) * 1.25 + 34px); width: calc(var(--w) * 1.3); }
+.cva .o1 { left: 21%; top: 15%; }
+.cva .o2 { right: auto; left: calc(var(--pad) + clamp(170px, 15vw, 270px)); bottom: clamp(180px, 27vh, 260px); width: clamp(70px, 6vw, 100px); height: clamp(70px, 6vw, 100px); }
+
+/* ---------- round 3: Peek is clearly the thing to open ---------- */
+.cvb > .cursor { display: none; }
+.cvb-link { position: absolute; left: 53%; top: 12%; width: clamp(300px, min(26vw, 50vh), 420px); z-index: 4; color: var(--ink); display: block; }
+.cvb-link .cvb-case { position: relative; left: auto; top: auto; width: 100%; rotate: -4deg; transition: rotate .7s var(--ease); }
+.cvb-link:hover .cvb-case, .cvb-link:focus-visible .cvb-case { rotate: 0deg; }
+.cvb-t { display: block; margin-top: clamp(26px, 4vh, 40px); position: relative; }
+.cvb-k { display: block; font-size: 13px; color: var(--mute); }
+.cvb-t b { display: block; font-size: clamp(30px, 2.6vw, 40px); font-weight: 700; letter-spacing: -.04em; line-height: 1; margin-top: 4px; }
+.cvb-line { display: block; font-size: 15px; line-height: 1.4; margin-top: 8px; max-width: 26em; }
+.cvb-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 500; transition: background .3s; }
+.cvb-btn i { font-style: normal; display: inline-block; transition: transform .4s var(--ease); }
+.cvb-link:hover .cvb-btn { background: #333; }
+.cvb-link:hover .cvb-btn i { transform: translateX(5px); }
+.cvb-btn .cursor { position: absolute; left: auto; top: auto; right: -22px; bottom: -22px; width: 28px; transition: translate .6s var(--ease); }
+.cvb-link:hover .cvb-btn .cursor { translate: -14px -10px; }
+.cvb-pr { left: 33%; bottom: 7%; width: clamp(190px, 15vw, 240px); rotate: -2deg; }
+.cvb-sys { bottom: 12%; width: clamp(170px, 13vw, 220px); }
+.cross { left: 45%; top: 47%; }
+.cvb-type h1 { font-size: clamp(80px, min(12vw, 22vh), 200px); }
+.cvb-type { top: 24%; }
+.cvb-line { max-width: 100%; }
+.cross { left: 43%; top: 30%; width: clamp(80px, 7vw, 110px); }
+.cvb .o3 { left: 30%; top: 13%; } .cvb .o4 { left: 35%; top: 20%; }
+.cvb-sys { bottom: 7%; }
+.cvb-link { top: max(12%, 104px); }
+.cvb-sys { width: clamp(150px, 12vw, 220px); }
+
+/* ---------- round 4: intro under the name, hovers that open things ---------- */
+.cvb-type { top: 22%; }
+.cvb-intro { margin-top: clamp(18px, 3vh, 30px); max-width: 27em; font-size: clamp(16px, min(1.25vw, 2.3vh), 19px); line-height: 1.4; }
+
+/* I ship code: the stack of Slack messages opens upward */
+.cvb-pr { left: 34%; bottom: 8%; width: clamp(200px, 16vw, 250px); padding: 10px; z-index: 6; transition: width .6s var(--ease), rotate .6s var(--ease); outline: none; }
+.prs-stack { position: relative; display: flex; flex-direction: column; gap: 0; }
+.prs-stack img { width: 100%; margin: 0 !important; max-height: 0; opacity: 0; transform: translateY(14px); transition: max-height .55s var(--ease), opacity .4s, transform .55s var(--ease), margin .55s var(--ease); }
+.prs-stack img:nth-last-child(-n+2) { max-height: 120px; opacity: 1; transform: none; }
+.prs-stack img:nth-last-child(1) { margin-top: 8px !important; }
+.cvb-pr:hover, .cvb-pr:focus-visible { width: clamp(280px, 24vw, 360px); rotate: 0deg; }
+.cvb-pr:hover .prs-stack img, .cvb-pr:focus-visible .prs-stack img { max-height: 120px; opacity: 1; transform: none; margin-top: 8px !important; }
+.cvb-pr:hover .prs-stack img:first-child { margin-top: 0 !important; }
+.prs-stack img:nth-child(2) { transition-delay: .2s; } .prs-stack img:nth-child(3) { transition-delay: .16s; } .prs-stack img:nth-child(4) { transition-delay: .12s; } .prs-stack img:nth-child(5) { transition-delay: .08s; }
+
+/* I think in systems: the animation goes big and explains itself */
+.cvb-sys { transition: width .6s var(--ease), rotate .6s var(--ease); z-index: 6; outline-offset: 8px; }
+.cvb-sys:hover, .cvb-sys:focus-visible { width: clamp(380px, 32vw, 500px); rotate: 0deg; }
+.sys-explain { position: absolute; left: 0; right: 0; bottom: calc(100% + 24px); background: var(--bg); font-size: 14px; line-height: 1.45; color: var(--ink); opacity: 0; transform: translateY(8px); transition: opacity .35s .15s, transform .5s .15s var(--ease); pointer-events: none; }
+.cvb-sys:hover .sys-explain, .cvb-sys:focus-visible .sys-explain { opacity: 1; transform: none; }
+
+/* where I'm from: the planet goes big */
+.cvb-geo { transition: width .6s var(--ease); }
+.cvb-geo.open, .cvb-geo:hover { width: clamp(220px, 18vw, 280px); z-index: 9; }
+.cvb-geo.open figcaption span { opacity: 1; }
+.cvb-geo figcaption { width: 12em; }
+
+/* ---------- round 5: hovers open as clean popovers ---------- */
+.cvb-pr { left: var(--pad); bottom: 7%; transition: width .6s var(--ease), rotate .6s var(--ease), background .3s, box-shadow .4s; }
+.cvb-pr:hover, .cvb-pr:focus-visible { width: clamp(300px, 26vw, 380px); border-color: transparent; background: var(--bg); box-shadow: 0 30px 70px -30px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); border-radius: 14px; }
+.cvb-sys { display: flex; flex-direction: column; transition: width .6s var(--ease), rotate .6s var(--ease), background .3s, box-shadow .4s, padding .4s; }
+.cvb-sys .sys-explain { position: static; order: -1; max-height: 0; overflow: hidden; background: none; transition: max-height .5s var(--ease), opacity .35s .15s, transform .5s .15s var(--ease), margin .5s var(--ease); }
+.cvb-sys:hover, .cvb-sys:focus-visible { width: clamp(340px, 28vw, 420px); background: var(--bg); padding: 16px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); outline-color: transparent; }
+.cvb-sys:hover > i, .cvb-sys:focus-visible > i { opacity: 0; }
+.cvb-sys:hover .sys-explain, .cvb-sys:focus-visible .sys-explain { max-height: 140px; margin-bottom: 14px; }
+.cvb-sys figcaption { left: 16px; right: 16px; }
+.cvb-geo.open, .cvb-geo:hover { width: clamp(200px, 16vw, 250px); }
+
+/* ---------- round 6: Slack screenshots float and spread, no card ---------- */
+.cvb-pr:hover, .cvb-pr:focus-visible { width: clamp(200px, 16vw, 250px); background: var(--bg); box-shadow: none; border-radius: 0; border-color: var(--ink); }
+.prs-stack { display: grid; }
+.prs-stack img, .prs-stack img:nth-last-child(-n+2), .cvb-pr:hover .prs-stack img { grid-area: 1 / 1; align-self: end; max-height: none; margin: 0 !important; border-radius: 8px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.06); opacity: 0; transform: translateY(-46px) scale(.94); transition: transform .7s var(--ease), opacity .4s, box-shadow .5s; transition-delay: 0s; }
+.prs-stack img:nth-last-child(1) { opacity: 1; transform: none; }
+.prs-stack img:nth-last-child(2) { opacity: 1; transform: translateY(-54px); }
+.cvb-pr:hover .prs-stack img, .cvb-pr:focus-visible .prs-stack img { opacity: 1; box-shadow: 0 22px 40px -20px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.05); }
+.cvb-pr:hover .prs-stack img:nth-last-child(1) { transform: translate(6px, 0) rotate(1deg) scale(1.1); }
+.cvb-pr:hover .prs-stack img:nth-last-child(2) { transform: translate(-10px, -70px) rotate(-2deg) scale(1.1); }
+.cvb-pr:hover .prs-stack img:nth-last-child(3) { transform: translate(18px, -135px) rotate(2deg) scale(1.08); transition-delay: .04s; }
+.cvb-pr:hover .prs-stack img:nth-last-child(4) { transform: translate(-6px, -198px) rotate(-1.5deg) scale(1.08); transition-delay: .08s; }
+.cvb-pr:hover .prs-stack img:nth-last-child(5) { transform: translate(24px, -260px) rotate(1.5deg) scale(1.06); transition-delay: .12s; }
+.cvb-pr:hover .prs-stack img:nth-last-child(6) { transform: translate(0, -322px) rotate(-2deg) scale(1.06); transition-delay: .16s; }
+.cvb-pr:hover .prs-stack img:nth-last-child(7) { transform: translate(14px, -384px) rotate(1deg) scale(1.06); transition-delay: .2s; }
+.prs-stack { padding-top: 54px; }
+.cvb-pr:hover .prs-stack img:nth-last-child(1) { transform: translate(-4px, 4px) rotate(-1deg) scale(1.08); }
+.cvb-pr:hover .prs-stack img:nth-last-child(2) { transform: translate(-8px, -62px) rotate(-2deg) scale(1.08); }
+.cvb-pr:hover .prs-stack img:nth-last-child(3) { transform: translate(112%, -70px) rotate(2deg) scale(1.06); }
+.cvb-pr:hover .prs-stack img:nth-last-child(4) { transform: translate(106%, -4px) rotate(-1.5deg) scale(1.06); }
+.cvb-pr:hover .prs-stack img:nth-last-child(5) { transform: translate(118%, 58px) rotate(1.5deg) scale(1.06); }
+.cvb-pr:hover .prs-stack img:nth-last-child(n+6) { opacity: 0; transform: translateY(-46px) scale(.94); }
+
+/* ============================================================
+   C. THE ROAST APPLIED
+   12 column grid: me on cols 1 to 6, Peek on cols 8 to 12.
+   One frame style, nothing tilted, one material object.
+   ============================================================ */
+.cvc { position: relative; min-height: 100svh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start;
+  padding: clamp(96px, 14vh, 140px) var(--pad) clamp(28px, 5vh, 56px); }
+.cvc-me { grid-column: 1 / 7; display: flex; flex-direction: column; min-height: 100%; }
+.cvc-me h1 { margin: 0; font-size: clamp(64px, min(7.6vw, 13vh), 116px); line-height: .9; letter-spacing: -.055em; font-weight: 700; }
+.cvc-me .hola { display: block; font-size: .5em; rotate: -3deg; transform-origin: 0 100%; margin: 0 0 .1em; -webkit-text-stroke: .02em currentColor; letter-spacing: 0; }
+.cvc-intro { margin-top: clamp(18px, 3vh, 28px); max-width: 30em; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.45; }
+
+/* the three traits: one row, same size, read as a set */
+.cvc-traits { margin-top: auto; padding-top: clamp(32px, 6vh, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: end; }
+.cvc-tr { margin: 0; position: relative; outline: none; }
+.cvc-tr .tv { position: relative; display: block; height: clamp(84px, 12vh, 112px); }
+.cvc-tr figcaption { margin-top: 14px; font-size: 14px; line-height: 1.4; color: var(--mute); }
+.cvc-tr figcaption b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); margin-bottom: 2px; }
+
+/* where I'm from: the glass globe, the one material object */
+.tr-geo .marble { position: absolute; left: 0; bottom: 0; width: clamp(84px, 12vh, 112px); transition: width .6s var(--ease); z-index: 5; }
+.tr-geo.open .marble, .tr-geo:hover .marble { width: clamp(200px, 30vh, 260px); }
+.tr-geo .globe canvas { filter: contrast(1.05); }
+
+/* I ship code: messages stacked; on hover they spread up and grow a little */
+.prs { display: block; }
+.prs img { position: absolute; left: 0; bottom: 0; width: 100%; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 14px 26px -18px rgba(0,0,0,.3);
+  opacity: 0; transform: translateY(-20px) scale(.95); transition: transform .65s var(--ease), opacity .4s; }
+.prs img:nth-last-child(1) { opacity: 1; transform: none; z-index: 2; }
+.prs img:nth-last-child(2) { opacity: 1; transform: translateY(-38px) scale(.97); z-index: 1; }
+.tr-pr:hover .prs img, .tr-pr:focus-visible .prs img { opacity: 1; }
+.tr-pr:hover .prs img:nth-last-child(1) { transform: scale(1.12); transform-origin: 0 100%; }
+.tr-pr:hover .prs img:nth-last-child(2) { transform: translate(6px, -58px) scale(1.12); transform-origin: 0 100%; }
+.tr-pr:hover .prs img:nth-last-child(3) { transform: translate(-4px, -114px) scale(1.1); transform-origin: 0 100%; transition-delay: .05s; }
+.tr-pr:hover .prs img:nth-last-child(4) { transform: translate(8px, -168px) scale(1.1); transform-origin: 0 100%; transition-delay: .1s; }
+.tr-pr:hover .prs img:nth-last-child(n+5) { opacity: 0; }
+
+/* I think in systems: the frame grows and explains itself */
+.sysv { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 16 / 11; max-height: 100%; overflow: hidden; border-radius: 8px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 14px 26px -18px rgba(0,0,0,.3); transition: width .6s var(--ease), max-height .6s var(--ease); z-index: 3; }
+.sysv video { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.sys-pop { position: absolute; left: 0; bottom: calc(100% + 12px); width: clamp(300px, 26vw, 400px); font-size: 14px; line-height: 1.45; color: var(--ink); opacity: 0; transform: translateY(8px); transition: opacity .35s .1s, transform .5s .1s var(--ease); pointer-events: none; z-index: 4; }
+.tr-sys:hover .sysv, .tr-sys:focus-visible .sysv { width: clamp(300px, 26vw, 400px); max-height: 300px; }
+.tr-sys:hover .sys-pop, .tr-sys:focus-visible .sys-pop { opacity: 1; transform: translateY(calc(-1 * (clamp(300px, 26vw, 400px) * 11 / 16 - clamp(84px, 12vh, 112px)))); }
+
+/* Peek: the one star */
+.cvc-case { grid-column: 8 / 13; display: block; color: var(--ink); }
+.cvc-case .sel { position: relative; display: block; outline: 1px solid var(--ink); outline-offset: 8px; }
+.cvc-case .card { display: block; aspect-ratio: 1120 / 960; max-height: 52vh; width: 100%; overflow: hidden; border-radius: 12px; background: #F2F2F4; box-shadow: 0 34px 60px -32px rgba(0,0,0,.4); }
+.cvc-case .card video { width: 100%; height: 100%; object-fit: cover; }
+.cvc-case .sel > i { position: absolute; width: 9px; height: 9px; background: #fff; border: 1px solid var(--ink); z-index: 3; }
+.cvc-case .sel > i:nth-child(1) { left: -13px; top: -13px; } .cvc-case .sel > i:nth-child(2) { right: -13px; top: -13px; }
+.cvc-case .sel > i:nth-child(3) { left: -13px; bottom: -13px; } .cvc-case .sel > i:nth-child(4) { right: -13px; bottom: -13px; }
+.cvc-k { display: block; margin-top: clamp(28px, 4.5vh, 40px); font-size: 14px; color: var(--mute); }
+.cvc-case > b { display: block; font-size: clamp(30px, 2.6vw, 40px); font-weight: 700; letter-spacing: -.04em; line-height: 1; margin-top: 4px; }
+.cvc-line { display: block; margin-top: 10px; font-size: 16px; line-height: 1.45; max-width: 30em; }
+.cvc-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 500; transition: background .3s; }
+.cvc-btn i { font-style: normal; display: inline-block; transition: transform .4s var(--ease); }
+.cvc-case:hover .cvc-btn { background: #333; } .cvc-case:hover .cvc-btn i { transform: translateX(5px); }
+.cvc-case .card video { transition: transform 1s var(--ease); } .cvc-case:hover .card video { transform: scale(1.03); }
+.cvc-orb { width: 34px; height: 34px; left: calc(var(--pad) + clamp(330px, 37vw, 560px)); top: clamp(120px, 18vh, 170px); }
+
+@media (max-width: 900px) {
+  .cvc { display: flex; flex-direction: column; gap: 48px; }
+  .cvc-traits { margin-top: 32px; grid-template-columns: 1fr 1fr; }
+  .cvc-orb { display: none; }
+}
+.cvc-tr.origin { position: relative; left: auto; top: auto; transform: none; display: block; }
+.cvc-case .card { max-height: 46vh; }
+.cvc-case .sel { width: fit-content; max-width: 100%; }
+.cvc-case .card { width: auto; height: min(46vh, calc((41.66vw - 60px) * 960 / 1120)); }
+.cvc-traits { align-items: start; }
+.tr-sys:hover .sysv, .tr-sys:focus-visible .sysv { width: 320px; max-height: 220px; }
+.sys-pop { left: 10px; right: auto; bottom: 10px; width: 300px; background: rgba(255,255,255,.97); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.4; box-shadow: 0 10px 30px -10px rgba(0,0,0,.25); }
+.tr-sys:hover .sys-pop, .tr-sys:focus-visible .sys-pop { transform: none; transition-delay: .3s; }
+
+/* ---------- round 7 ---------- */
+/* fewer words: trait lines only on hover */
+.cvc-tr figcaption span { display: block; opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .4s var(--ease); }
+.cvc-tr:hover figcaption span, .cvc-tr:focus-within figcaption span, .tr-geo.open figcaption span { opacity: 1; transform: none; }
+/* flags, as before */
+.flags { display: flex !important; gap: 14px; flex-wrap: wrap; color: var(--ink); }
+.flags em { font-style: normal; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.flags small { display: block; font-size: 11px; font-weight: 400; color: var(--mute); }
+/* billing: the right side is the part that changes */
+.sysv video { object-position: top right; }
+/* Peek: the explore grid with the phones on top */
+.cvc-case .card { background: none; }
+.cvc-case .card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: transform 1s var(--ease); }
+.cvc-case:hover .card img { transform: scale(1.03); }
+/* the earth: darker glass, less white haze */
+.cv-c .marble::before { box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), inset -14px -20px 34px rgba(0,0,0,.45), inset 8px 10px 18px rgba(255,255,255,.25); }
+.cv-c .marble::after { background: radial-gradient(ellipse 22% 14% at 32% 22%, rgba(255,255,255,.7), rgba(255,255,255,0) 70%), radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,.25) 100%); }
+.cv-c .marble { background: #1a1a1a; }
+
+/* ---------- round 8: the Earth, flags, a fuller Peek ---------- */
+.tr-geo .earth { position: absolute; left: 0; bottom: 0; display: block; width: clamp(84px, 12vh, 112px); aspect-ratio: 1; border-radius: 50%;
+  box-shadow: 0 30px 40px -24px rgba(0,0,0,.55); transition: width .6s var(--ease); z-index: 5; cursor: pointer; }
+.tr-geo .earth canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.tr-geo.open .earth { width: clamp(200px, 30vh, 250px); }
+.cvc-case .card img { transform: scale(1.22); transform-origin: 50% 52%; }
+.cvc-case:hover .card img { transform: scale(1.27); }
+.cvc-case .card { background: #f0efec; }
+.cvc-case .card img { transform: scale(1.1); transform-origin: 50% 40%; }
+.cvc-case:hover .card img { transform: scale(1.14); }
+.flags { flex-wrap: nowrap; width: max-content; position: relative; z-index: 6; }
+.cvc-case .card img { transform-origin: 50% 70%; }
+
+/* ---------- round 9: editorial. White, gray, no rounded corners ---------- */
+.cv-c .cvc-case .card, .cv-c .prs img, .cv-c .sysv, .cv-c .sys-pop, .cv-c .cvc-btn { border-radius: 0; }
+.tr-geo .earth { box-shadow: 0 26px 36px -26px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); }
+.cvc-case .card.ed { position: relative; background: #fff; box-shadow: none; height: auto; width: 100%; aspect-ratio: 16 / 11; max-height: none; }
+.cvc-case .card.ed img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 18%; transform: none; }
+.ed-phone { position: absolute; right: 6%; bottom: -1px; width: 27%; height: auto; aspect-ratio: 440 / 902; object-fit: cover; background: #fff;
+  outline: 1px solid var(--ink); box-shadow: -24px 0 50px -20px rgba(0,0,0,.25); transition: transform .8s var(--ease); }
+.cvc-case .card.ed { overflow: hidden; }
+.cvc-case:hover .card.ed img { transform: scale(1.02); transition: transform 1s var(--ease); }
+.cvc-case:hover .ed-phone { transform: translateY(-10px); }
+.cvc-case .sel { width: 100%; } .cvc-case .card.ed { max-height: 50vh; }
+.cvc-case .card.ed .ed-phone { position: absolute; right: 6%; bottom: -1px; top: auto; left: auto; width: 26%; height: auto; aspect-ratio: 440 / 902; object-fit: cover; transform: none; }
+.cvc-case:hover .card.ed .ed-phone { transform: translateY(-10px); }
+
+/* ============================================================
+   round 10: one grid for everything
+   row 1: me (cols 1 to 6) | the Peek image (cols 7 to 12), bottoms aligned
+   row 2: my traits         | Peek's title and button, tops aligned
+   ============================================================ */
+.cvc { grid-template-rows: auto auto; row-gap: clamp(36px, 6vh, 64px); align-content: center; padding-top: clamp(90px, 12vh, 120px); }
+.cvc-me { grid-column: 1 / 7; grid-row: 1; align-self: end; min-height: 0; }
+.cvc-case { display: contents; color: var(--ink); }
+.cvc-img { grid-column: 7 / 13; grid-row: 1; align-self: end; position: relative; display: block; aspect-ratio: 16 / 10; max-height: 46vh; width: 100%; overflow: hidden; border-radius: 6px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.cvc-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 18%; transition: transform 1s var(--ease); }
+.cvc-img .ed-phone { position: absolute; right: 6%; bottom: -1px; width: 25%; height: auto; aspect-ratio: 440 / 902; object-fit: cover; border-radius: 6px 6px 0 0; outline: none;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.12), -20px 0 40px -18px rgba(0,0,0,.25); transition: transform .8s var(--ease); }
+.cvc-case:hover .cvc-img img { transform: scale(1.02); }
+.cvc-case:hover .cvc-img .ed-phone { transform: translateY(-10px); }
+.cvc-info { grid-column: 7 / 13; grid-row: 2; align-self: start; display: block; }
+.cvc-info .cvc-k { margin-top: 0; }
+.cvc-info > b { display: block; font-size: clamp(28px, 2.4vw, 38px); font-weight: 700; letter-spacing: -.04em; line-height: 1; margin-top: 4px; }
+.cvc-traits { grid-column: 1 / 7; grid-row: 2; align-self: start; margin-top: 0; padding-top: 0; }
+.cv-c .cvc-btn { border-radius: 999px; }
+.cv-c .prs img, .cv-c .sysv, .cv-c .sys-pop { border-radius: 4px; }
+.cvc-orb { display: none; }
+/* Hola! big, overlapping the name */
+.cvc-me h1 { position: relative; }
+.cvc-me .hola { font-size: .95em; line-height: .8; margin: 0 0 -.32em -.02em; rotate: -4deg; position: relative; z-index: 2; mix-blend-mode: normal; }
+/* the planet: outlines only */
+.tr-geo .earth { box-shadow: none; }
+@media (max-width: 900px) { .cvc-case { display: flex; flex-direction: column; gap: 20px; } }
+body.cv .cvc-me .hola { display: block; font-size: 1.05em; line-height: .8; margin: 0 0 -.36em -.03em; rotate: -5deg; transform: none; position: relative; z-index: 2; -webkit-text-stroke: .03em currentColor; }
+body.cv .cvc-me .hola { margin-bottom: -.62em; }
+.tr-geo.open .earth { width: clamp(140px, 17vh, 156px); }
+body.cv .cvc-me .hola { margin-bottom: 0; translate: .04em .62em; }
+
+/* ---------- round 11 ---------- */
+body.cv .cvc-me .hola { margin-bottom: -.62em; translate: .04em .3em; }
+/* where I'm from: the floating planet beside the name */
+.cvc-float { position: absolute; margin: 0; left: calc(var(--pad) + clamp(300px, 34vw, 520px)); top: clamp(150px, 22vh, 210px); z-index: 8; outline: none; }
+.cvc-float .earth { position: relative; left: auto; bottom: auto; display: block; width: clamp(56px, 7vh, 68px); }
+.cvc-float.open .earth, .cvc-float:hover .earth { width: clamp(170px, 24vh, 210px); }
+.cvc-float figcaption { position: absolute; left: 0; top: calc(100% + 12px); width: max-content; font-size: 14px; color: var(--mute); opacity: 0; transform: translateY(-4px); transition: opacity .3s .1s, transform .4s var(--ease); pointer-events: none; }
+.cvc-float figcaption b { display: block; font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.cvc-float.open figcaption, .cvc-float:hover figcaption { opacity: 1; transform: none; }
+.cvc-float figcaption .flags { opacity: 1 !important; transform: none !important; }
+/* I'm interdisciplinary: side project thumbnails, fanned on hover */
+.tr-int { display: block; color: var(--ink); }
+.ints img { position: absolute; left: 0; bottom: 0; width: 62%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 14px 26px -18px rgba(0,0,0,.35); transition: transform .6s var(--ease); }
+.ints img:nth-child(1) { transform: translate(0, 0); z-index: 3; }
+.ints img:nth-child(2) { transform: translate(14%, -10%); z-index: 2; }
+.ints img:nth-child(3) { transform: translate(28%, -20%); z-index: 1; }
+.tr-int:hover .ints img:nth-child(1), .tr-int:focus-visible .ints img:nth-child(1) { transform: translate(-4%, 4%) rotate(-4deg) scale(1.06); }
+.tr-int:hover .ints img:nth-child(2), .tr-int:focus-visible .ints img:nth-child(2) { transform: translate(34%, -24%) rotate(2deg) scale(1.06); }
+.tr-int:hover .ints img:nth-child(3), .tr-int:focus-visible .ints img:nth-child(3) { transform: translate(70%, -2%) rotate(5deg) scale(1.06); z-index: 4; }
+.tr-int .cap { display: block; margin-top: 14px; font-size: 14px; line-height: 1.4; color: var(--mute); }
+.tr-int .cap b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); margin-bottom: 2px; }
+.tr-int .cap span { display: block; opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .4s var(--ease); }
+.tr-int:hover .cap span, .tr-int:focus-visible .cap span { opacity: 1; transform: none; }
+@media (max-width: 900px) { .cvc-float { position: static; } }
+body.cv .cvc-me .hola { translate: .04em .46em; }
+.cvc-float figcaption { background: #fff; padding: 10px 14px 12px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 16px 34px -18px rgba(0,0,0,.3); }
+
+/* ===== cover O (Dec 4): organized, scannable. Name big, Peek big ===== */
+.cvo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); height: 100svh; min-height: 640px; padding-top: 64px; }
+.cvo-l { display: flex; flex-direction: column; min-height: 0; padding: clamp(18px, 3vh, 32px) clamp(28px, 3.4vw, 56px) clamp(20px, 3.6vh, 40px) var(--pad); }
+.cvo-geo { position: static; transform: none; display: flex; align-items: center; gap: 12px; }
+.cvo-geo .globe3d { display: block; width: clamp(52px, 8vh, 72px); height: clamp(52px, 8vh, 72px); flex-shrink: 0; cursor: grab; }
+.cvo-geo .globe3d canvas { width: 100% !important; height: 100% !important; display: block; }
+.cvo-geo p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--mute); max-width: 24em; }
+.cvo-geo b { color: var(--ink); font-weight: 600; }
+.cvo h1 { margin: clamp(12px, 2.4vh, 26px) 0 0; font-size: clamp(68px, min(8.8vw, 14.5vh), 168px); line-height: .86; letter-spacing: -.055em; font-weight: 700; }
+.cvo h1 .hola { display: block; font-size: .52em; rotate: -3deg; transform-origin: 0 100%; margin: 0 0 .08em; letter-spacing: 0; }
+.cvo-intro { margin: clamp(14px, 2.6vh, 26px) 0 0; font-size: clamp(16px, min(1.3vw, 2.4vh), 20px); line-height: 1.45; max-width: 30em; }
+.cvo-traits { margin-top: auto !important; padding-top: clamp(16px, 3vh, 32px) !important; grid-column: auto !important; grid-row: auto !important; }
+.cvo-case { display: flex; flex-direction: column; min-height: 0; color: var(--ink); text-decoration: none; }
+.cvo-img { flex: 1; min-height: 0; display: block; overflow: hidden; background: #f4f4f4; }
+.cvo-img video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transition: transform 1s var(--ease); }
+.cvo-case:hover .cvo-img video { transform: scale(1.02); }
+.cvo-info { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: clamp(16px, 2.6vh, 28px) var(--pad) clamp(20px, 3.6vh, 40px) clamp(28px, 3vw, 48px); }
+.cvo-info .cvc-k { margin: 0; }
+.cvo-info b { display: block; font-size: clamp(40px, min(4.4vw, 7.4vh), 72px); font-weight: 700; letter-spacing: -.05em; line-height: .9; margin-top: 4px; }
+.cvo-info .cvc-btn { flex-shrink: 0; margin: 0; }
+.cvo-case:hover .cvc-btn i { transform: translateX(5px); }
+@media (max-width: 900px) {
+  .cvo { display: flex; flex-direction: column; height: auto; }
+  .cvo-img { height: 60vh; flex: none; }
+  .cvo-info { flex-direction: column; align-items: flex-start; padding: 20px var(--pad) 40px; }
+}
+.cvo-geo.origin { flex-direction: row !important; align-items: center !important; left: auto; top: auto; }
+.cvo h1 .hola { position: static !important; display: block; transform: none; margin: 0 0 .06em !important; line-height: 1; }
+.cvo h1 { font-size: clamp(64px, min(8.8vw, 13vh), 168px); }
+.cvo-traits .tv { height: clamp(64px, 11vh, 112px) !important; }
+.cvo-geo.origin { display: flex !important; } .cvo h1 br { display: none; }
+.cvo h1 { font-size: clamp(72px, min(10vw, 15.5vh), 190px); }
+
+/* ===== cover O, v2: no split, one white page with margins; both bottoms share one line ===== */
+.cvo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: clamp(40px, 5vw, 96px); row-gap: clamp(18px, 3vh, 32px); padding: 64px var(--pad) clamp(24px, 4.4vh, 48px); }
+.cvo-l, .cvo-case { display: contents; }
+.cvo-me { grid-column: 1; grid-row: 1; align-self: end; padding-top: clamp(12px, 2.4vh, 28px); }
+.cvo-traits { grid-column: 1 !important; grid-row: 2 !important; align-self: end; margin: 0 !important; padding: 0 !important; }
+.cvo-img { grid-column: 2; grid-row: 1; align-self: end; background: none; overflow: visible; display: flex; align-items: flex-end; justify-content: center; min-height: 0; height: 100%; }
+.cvo-img img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform .8s var(--ease); }
+.cvo-case:hover .cvo-img img { transform: translateY(-6px); }
+.cvo-info { grid-column: 2; grid-row: 2; align-self: end; padding: 0; }
+.cvo-info .cvc-line { max-width: 30em; }
+.cvo-info b { font-size: clamp(36px, min(3.6vw, 6.4vh), 60px); }
+/* the globe: plain white, still; on hover it grows and the three places appear */
+.cvo-geo .globe { all: unset; display: block; width: clamp(52px, 8vh, 68px); height: clamp(52px, 8vh, 68px); cursor: pointer; transition: width .5s var(--ease), height .5s var(--ease); }
+.cvo-geo .globe canvas { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.cvo-geo.open .globe { width: clamp(110px, 17vh, 150px); height: clamp(110px, 17vh, 150px); }
+.cvo-geo .gl-cap { list-style: none; margin: 0 0 0 6px; padding: 0; display: flex; gap: 18px; font-size: 14px; font-weight: 500; }
+.cvo-geo .gl-cap li { opacity: 0; transform: translateX(-6px); transition: opacity .35s, transform .45s var(--ease); }
+.cvo-geo .gl-cap li:nth-child(2) { transition-delay: .06s; } .cvo-geo .gl-cap li:nth-child(3) { transition-delay: .12s; }
+.cvo-geo .gl-cap small { display: block; font-size: 11px; font-weight: 400; color: var(--mute); }
+.cvo-geo.open .gl-cap li { opacity: 1; transform: none; }
+@media (max-width: 900px) {
+  .cvo { display: flex; flex-direction: column; padding: 84px var(--pad) 40px; gap: 32px; }
+  .cvo-l, .cvo-case { display: flex; flex-direction: column; gap: 24px; }
+}
+.cvo-traits, .cvo-info { align-self: start !important; } .cvo-info { align-items: flex-end; }
+
+/* ===== cover O, v3 ===== */
+/* the intro sits high, right under the top bar */
+.cvo-me { align-self: start !important; }
+/* the three things: titles stay on one line */
+.cvo-traits .cvc-tr figcaption b, .cvo-traits .cap b { white-space: nowrap; font-size: 16px; }
+/* I think in systems: no text over the recording; when it opens, the whole recording shows */
+.cv-o .sys-pop { display: none !important; }
+.cv-o .tr-sys:hover .sysv, .cv-o .tr-sys:focus-visible .sysv { width: clamp(320px, 28vw, 440px); max-height: none; aspect-ratio: 1440 / 900; z-index: 10; box-shadow: 0 30px 60px -24px rgba(0,0,0,.35), 0 1px 4px rgba(0,0,0,.08); }
+.cv-o .tr-sys:hover .sysv video, .cv-o .tr-sys:focus-visible .sysv video { object-fit: contain; object-position: center; }
+/* Peek: the desktop as a framed screenshot, three phones overlapping its corner. On hover the phones fan out */
+.cvo-img { align-items: center !important; }
+.pk { position: relative; display: block; width: min(100%, 64vh * 1.5); aspect-ratio: 1.5; }
+.pk-desk { position: absolute; left: 0; bottom: 0; width: 82%; aspect-ratio: 1800 / 989; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.08); transition: transform .7s var(--ease); }
+.pk-desk img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.pk-ph { position: absolute; bottom: 14%; width: 19%; aspect-ratio: 440 / 954; border: 2.5px solid #0b0b0b; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 26px 46px -22px rgba(0,0,0,.4); transition: transform .7s var(--ease); }
+.pk-ph img, .pk-ph video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.pk-ph.p1 { right: 25%; z-index: 2; transform: translate(0, -6%); }
+.pk-ph.p2 { right: 12%; z-index: 3; transform: translate(0, -14%); }
+.pk-ph.p3 { right: 0; z-index: 2; transform: translate(0, -4%); }
+.cvo-case:hover .pk-desk { transform: translateX(-3%); }
+.cvo-case:hover .pk-ph.p1 { transform: translate(-46%, -10%); }
+.cvo-case:hover .pk-ph.p2 { transform: translate(-6%, -20%); }
+.cvo-case:hover .pk-ph.p3 { transform: translate(30%, -8%); }
+/* I ship code (cover O): all six PRs. At rest a neat pile; on hover they grow and spread into a wall of PRs */
+.cv-o .tr-pr .tv { position: relative; z-index: 4; }
+.cv-o .tr-pr .prs img { position: absolute; left: 0; bottom: 0; width: 100%; opacity: 1 !important; transform-origin: 0 100%; transition: transform .6s var(--ease), box-shadow .4s; }
+.cv-o .tr-pr .prs img:nth-child(1) { transform: translateY(0); z-index: 6; }
+.cv-o .tr-pr .prs img:nth-child(2) { transform: translateY(-22%); z-index: 5; }
+.cv-o .tr-pr .prs img:nth-child(3) { transform: translateY(-44%); z-index: 4; }
+.cv-o .tr-pr .prs img:nth-child(4) { transform: translateY(-66%); z-index: 3; }
+.cv-o .tr-pr .prs img:nth-child(5) { transform: translateY(-88%); z-index: 2; }
+.cv-o .tr-pr .prs img:nth-child(6) { transform: translateY(-110%); z-index: 1; }
+.cv-o .tr-pr:hover .tv, .cv-o .tr-pr:focus-visible .tv { z-index: 20; }
+.cv-o .tr-pr:hover .prs img, .cv-o .tr-pr:focus-visible .prs img { box-shadow: 0 18px 36px -18px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); }
+.cv-o .tr-pr:hover .prs img:nth-child(1), .cv-o .tr-pr:focus-visible .prs img:nth-child(1) { transform: translate(0, 0) scale(1.7) rotate(-1deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(2), .cv-o .tr-pr:focus-visible .prs img:nth-child(2) { transform: translate(182%, -10%) scale(1.7) rotate(1deg); transition-delay: .03s; }
+.cv-o .tr-pr:hover .prs img:nth-child(3), .cv-o .tr-pr:focus-visible .prs img:nth-child(3) { transform: translate(4%, -200%) scale(1.7) rotate(1.2deg); transition-delay: .06s; }
+.cv-o .tr-pr:hover .prs img:nth-child(4), .cv-o .tr-pr:focus-visible .prs img:nth-child(4) { transform: translate(186%, -214%) scale(1.7) rotate(-1.2deg); transition-delay: .09s; }
+.cv-o .tr-pr:hover .prs img:nth-child(5), .cv-o .tr-pr:focus-visible .prs img:nth-child(5) { transform: translate(-2%, -400%) scale(1.7) rotate(-.8deg); transition-delay: .12s; }
+.cv-o .tr-pr:hover .prs img:nth-child(6), .cv-o .tr-pr:focus-visible .prs img:nth-child(6) { transform: translate(180%, -416%) scale(1.7) rotate(.8deg); transition-delay: .15s; }
+.cv-o .tr-pr:hover .prs img:nth-child(1), .cv-o .tr-pr:focus-visible .prs img:nth-child(1) { transform: translate(0, 0) scale(1.7) rotate(-1deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(2), .cv-o .tr-pr:focus-visible .prs img:nth-child(2) { transform: translate(180%, -6px) scale(1.7) rotate(1deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(3), .cv-o .tr-pr:focus-visible .prs img:nth-child(3) { transform: translate(3%, -84px) scale(1.7) rotate(1.2deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(4), .cv-o .tr-pr:focus-visible .prs img:nth-child(4) { transform: translate(184%, -92px) scale(1.7) rotate(-1.2deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(5), .cv-o .tr-pr:focus-visible .prs img:nth-child(5) { transform: translate(-2%, -170px) scale(1.7) rotate(-.8deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(6), .cv-o .tr-pr:focus-visible .prs img:nth-child(6) { transform: translate(178%, -180px) scale(1.7) rotate(.8deg); }
+/* I ship code, v3: a diagonal pile of PRs; on hover it opens like an accordion, still on a playful diagonal */
+.cv-o .tr-pr .prs img:nth-child(1) { transform: translate(0, 0) rotate(-2deg); }
+.cv-o .tr-pr .prs img:nth-child(2) { transform: translate(6px, -9px) rotate(1.5deg); }
+.cv-o .tr-pr .prs img:nth-child(3) { transform: translate(12px, -18px) rotate(-1deg); }
+.cv-o .tr-pr .prs img:nth-child(4) { transform: translate(18px, -27px) rotate(2deg); }
+.cv-o .tr-pr .prs img:nth-child(5) { transform: translate(24px, -36px) rotate(-1.5deg); }
+.cv-o .tr-pr .prs img:nth-child(6) { transform: translate(30px, -45px) rotate(1deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(1), .cv-o .tr-pr:focus-visible .prs img:nth-child(1) { transform: translate(0, 0) scale(1.3) rotate(-3deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(2), .cv-o .tr-pr:focus-visible .prs img:nth-child(2) { transform: translate(18px, -40px) scale(1.3) rotate(2deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(3), .cv-o .tr-pr:focus-visible .prs img:nth-child(3) { transform: translate(36px, -80px) scale(1.3) rotate(-2deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(4), .cv-o .tr-pr:focus-visible .prs img:nth-child(4) { transform: translate(54px, -121px) scale(1.3) rotate(3deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(5), .cv-o .tr-pr:focus-visible .prs img:nth-child(5) { transform: translate(72px, -161px) scale(1.3) rotate(-2.5deg); }
+.cv-o .tr-pr:hover .prs img:nth-child(6), .cv-o .tr-pr:focus-visible .prs img:nth-child(6) { transform: translate(90px, -202px) scale(1.3) rotate(2deg); }
+/* Peek as one block: image and words share the same left and right edges, 20px apart; one hover for the whole block */
+.cvo-case { display: flex !important; flex-direction: column; grid-column: 2; grid-row: 1 / span 2; align-self: end; justify-self: end; width: min(100%, calc((100svh - 64px - 250px) * 1.4)); }
+.cvo-img { grid-column: auto; grid-row: auto; display: block !important; height: auto; flex: none; }
+.pk { width: 100%; aspect-ratio: 1.4; }
+.pk-desk { width: 100%; }
+.pk-ph { width: 21%; bottom: 20%; }
+.pk-ph.p1 { right: 30%; } .pk-ph.p2 { right: 15%; } .pk-ph.p3 { right: 1%; }
+.cvo-info { grid-column: auto; grid-row: auto; padding: 20px 0 0 !important; align-self: stretch !important; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.cvo-case:hover .pk-desk { transform: none; }
+.cvo-traits { align-self: end !important; }
+.cvo-case .cvo-img { width: 100% !important; align-self: stretch !important; max-width: none; } .cvo-case .pk { width: 100% !important; }
+/* one shared bottom line: hidden hover text no longer takes space */
+.cvo-traits figure, .cvo-traits a { position: relative; align-self: end; }
+.cvo-traits figcaption, .cvo-traits .cap { position: relative; }
+.cvo-traits figcaption > span, .cvo-traits .cap > span { position: absolute; left: 0; top: 100%; width: max-content; max-width: 100%; }
+.cv-o .cvo-traits figcaption > span, .cv-o .cvo-traits .cap > span { display: none !important; }
+/* Peek: phones level, straight; on hover they slide sideways only, staying close */
+.pk-desk { display: flex !important; flex-direction: column; border-radius: 10px; }
+.pk-bar { flex: none; display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px; background: #f6f6f6; border-bottom: 1px solid rgba(0,0,0,.07); }
+.pk-bar i { width: 7px; height: 7px; border-radius: 50%; background: #d9d9d9; }
+.pk-desk img { flex: 1; min-height: 0; }
+.pk-desk { aspect-ratio: auto !important; height: auto; }
+.pk-desk img { aspect-ratio: 1800 / 989; height: auto !important; }
+.pk-ph.p1, .pk-ph.p2, .pk-ph.p3 { transform: none; bottom: 16%; }
+.cvo-case:hover .pk-desk { transform: none; }
+.cvo-case:hover .pk-ph.p1 { transform: translateX(-55%); }
+.cvo-case:hover .pk-ph.p2 { transform: translateX(-25%); }
+.cvo-case:hover .pk-ph.p3 { transform: none; }
+.pk-ph.p1, .pk-ph.p2, .pk-ph.p3 { bottom: 30%; }
+/* three things: hover one, it grows and its subtitle appears above its title; the other two shrink */
+.cv-o .cvo-traits { display: flex !important; gap: 24px; align-items: flex-end; }
+.cv-o .cvo-traits > * { flex: 1 1 0; min-width: 0; transition: flex-grow .6s var(--ease); }
+.cv-o .cvo-traits:has(> :hover) > * { flex-grow: .7; }
+.cv-o .cvo-traits > :hover { flex-grow: 1.9 !important; }
+.cv-o .cvo-traits figcaption, .cv-o .cvo-traits .cap { display: flex; flex-direction: column; }
+.cv-o .cvo-traits figcaption > span, .cv-o .cvo-traits .cap > span { display: block !important; position: static; order: -1; width: auto; max-width: 34ch; white-space: normal; font-size: 14px; line-height: 1.4; color: var(--mute, #6b6b6b); max-height: 0; opacity: 0; overflow: hidden; margin: 0; transform: none; transition: max-height .5s var(--ease), opacity .35s, margin .5s var(--ease); }
+.cv-o .cvo-traits > :hover figcaption > span, .cv-o .cvo-traits > :hover .cap > span { max-height: 5em; opacity: 1; margin: 0 0 6px; }
+.cv-o .cvo-traits .tv { width: 100%; }
+.cv-o .cvo-traits > * { min-width: 150px; }
+.cv-o .cvo-traits:has(> :hover) > * { flex-grow: .8; }
+.cv-o .cvo-traits > :hover { flex-grow: 1.6 !important; }
+.cv-o .cvo-traits > :hover figcaption > span, .cv-o .cvo-traits > :hover .cap > span { max-height: 8em; }
+.pk-ph.p1 { z-index: 2; } .pk-ph.p2 { z-index: 3; } .pk-ph.p3 { z-index: 4; }
+.cvo-case:hover .pk img, .cvo-case:hover .pk video { transform: none !important; }
+.pk-ph { border-width: 1.5px; border-radius: 11px; }
+
+/* ===== responsive (final word): below 1180px the homepage stacks and scrolls ===== */
+@media (max-width: 1180px) {
+  .cvo { display: flex !important; flex-direction: column; height: auto !important; min-height: 0 !important; padding: 96px var(--pad) 56px !important; gap: 48px; }
+  .cvo-l { display: flex !important; flex-direction: column; gap: 40px; }
+  .cvo-case { width: 100% !important; max-width: 760px; align-self: flex-start !important; justify-self: auto !important; grid-column: auto !important; grid-row: auto !important; }
+  .cvo-traits { width: 100%; max-width: 760px; }
+  .cv-o .cvo-traits > * { min-width: 0; }
+  .cvo-info { flex-wrap: wrap; row-gap: 20px; }
+}
+@media (max-width: 600px) {
+  .cvo { padding: 88px 20px 48px !important; gap: 40px; }
+  .cvo h1 { font-size: clamp(56px, 17vw, 80px) !important; }
+  .cv-o .cvo-traits { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin: 0 -20px !important; padding: 0 20px 8px !important; width: auto; scrollbar-width: none; align-items: flex-end; }
+  .cv-o .cvo-traits::-webkit-scrollbar { display: none; }
+  .cv-o .cvo-traits > * { flex: 0 0 72% !important; scroll-snap-align: start; }
+  .cvo-info { flex-direction: column; align-items: flex-start !important; }
+  .cvo-info .cvc-btn { align-self: stretch; justify-content: center; }
+}
+/* touch screens have no hover: subtitles always show, nothing resizes, the recording just plays */
+@media (hover: none) {
+  .cv-o .cvo-traits > * { flex-grow: 1 !important; }
+  .cv-o .cvo-traits figcaption > span, .cv-o .cvo-traits .cap > span { max-height: none !important; opacity: 1 !important; margin: 0 0 6px !important; }
+  .cv-o .tr-pr .prs img { transform: none; }
+}
+@media (max-width: 1180px) {
+  .cvo-l { padding: 0 !important; align-items: stretch; }
+  .cvo-me { align-self: flex-start !important; padding: 0 !important; width: auto !important; }
+  .cvo-traits { align-self: flex-start !important; }
+}
+@media (max-width: 600px) {
+  .cv-o .cvo-traits { align-self: stretch !important; width: auto !important; max-width: none; }
+}
+@media (max-width: 600px) { .cv-o .cvo-traits { scroll-padding-left: 20px; } }
+
+/* ---------- Dec 5: Peek as one card. Image on top edge to edge, text, full width button.
+   The card fills the right column; the three traits end at the button's bottom. ---------- */
+.cv-o .cvo-case { grid-column: 2; grid-row: 1 / span 2; align-self: stretch !important; justify-self: stretch !important; width: auto !important; min-height: 0;
+  display: flex !important; flex-direction: column; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 24px 48px -28px rgba(0,0,0,.22); transition: box-shadow .4s var(--ease); }
+.cv-o .cvo-case:hover { box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 30px 60px -28px rgba(0,0,0,.3); }
+.cv-o .cvo-case .cvo-img { flex: 1 1 auto !important; min-height: 0; height: auto; width: 100% !important; background: none !important; overflow: hidden !important; display: flex !important; align-items: center !important; justify-content: center; padding: clamp(16px, 2.6vh, 28px) clamp(16px, 2vw, 28px) 0; }
+.cv-o .cvo-case .pk { width: 100% !important; }
+.cv-o .cvo-info { flex: none; display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: flex-start; gap: 0; padding: clamp(14px, 2.4vh, 24px) clamp(20px, 2vw, 28px) clamp(16px, 2.4vh, 24px) !important; }
+.cv-o .cvo-info .cvc-btn { width: 100%; justify-content: center; margin-top: clamp(14px, 2.4vh, 22px) !important; padding: 14px 20px; }
+.cv-o .cvo-traits { padding-bottom: clamp(16px, 2.4vh, 24px) !important; }
+.cv-o .cvo-case { margin-top: clamp(12px, 2.6vh, 28px); }
+
+/* ===== Dec 5: when things stack, they fill the width ===== */
+@media (max-width: 1180px) {
+  .cvo-case, .cv-o .cvo-case { max-width: none !important; width: 100% !important; align-self: stretch !important; margin-top: 0 !important; }
+  .cvo-traits, .cv-o .cvo-traits { max-width: none !important; width: 100% !important; align-self: stretch !important; padding-bottom: 0 !important; }
+  .cvo { gap: 40px !important; }
+}
+@media (max-width: 600px) {
+  .cv-o .cvo-traits { display: flex !important; flex-direction: column; overflow: visible; scroll-snap-type: none; gap: 36px; margin: 0 !important; padding: 0 !important; align-items: stretch; }
+  .cv-o .cvo-traits > * { flex: none !important; width: 100%; min-width: 0; }
+  .cv-o .cvo-traits .tv { height: clamp(150px, 46vw, 200px) !important; }
+  .cv-o .tr-pr .prs img { width: 100%; }
+  .cv-o .tr-int .ints img { width: 66%; }
+}
+@media (max-width: 600px) {
+  .cv-o .tr-pr .tv { height: 130px !important; overflow: hidden; }
+  .cv-o .tr-pr .prs img { max-width: 100%; transform: none !important; }
+  .cv-o .tr-pr .prs img:not(:nth-last-child(-n+2)) { opacity: 0 !important; }
+  .cv-o .tr-pr .prs img:nth-last-child(2) { transform: translateY(-62px) !important; }
+}
+
+/* Dec 5: full screen billing video */
+.vfull { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 5vh 5vw; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; pointer-events: none; transition: opacity .35s ease; cursor: zoom-out; }
+.vfull.open { opacity: 1; pointer-events: auto; }
+.vfull video { max-width: 100%; max-height: 100%; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 80px -20px rgba(0,0,0,.3); transform: scale(.97); transition: transform .45s cubic-bezier(.2,.7,.2,1); cursor: default; }
+.vfull.open video { transform: none; }
+.vf-x { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ink, #0a0a0a); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+
+/* Dec 5: Peek image, option A. Desktop left, three equal phones right, one bottom line, same light borders */
+.cv-o .cvo-case .pk { aspect-ratio: 2 !important; }
+.cv-o .pk-desk { left: 0; right: auto; bottom: 0; width: 60% !important; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 24px 48px -28px rgba(0,0,0,.3); }
+.cv-o .pk-ph { width: 15% !important; bottom: 0 !important; border: 0 !important; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 24px 48px -28px rgba(0,0,0,.3); }
+.cv-o .pk-ph.p1 { right: 34% !important; } .cv-o .pk-ph.p2 { right: 17% !important; } .cv-o .pk-ph.p3 { right: 0 !important; }
+.cv-o .pk-ph.p1, .cv-o .pk-ph.p2, .cv-o .pk-ph.p3,
+.cv-o .cvo-case:hover .pk-ph.p1, .cv-o .cvo-case:hover .pk-ph.p2, .cv-o .cvo-case:hover .pk-ph.p3, .cv-o .cvo-case:hover .pk-desk { transform: none !important; }
+
+/* Dec 5: Peek image as in Yael's reference. Desktop top right, three equal phones bottom left,
+   side by side, overlapping the desktop's lower left and dropping below it. Same thin dark border on all */
+.cv-o .cvo-case .pk { aspect-ratio: 1.72 !important; }
+.cv-o .pk-bar { display: none !important; }
+.cv-o .pk-desk { left: 17.5% !important; right: auto !important; top: 6.5% !important; bottom: auto !important; width: 79% !important;
+  border: 1.5px solid #0b0b0b; border-radius: 14px; box-shadow: none; }
+.cv-o .pk-ph { width: 13.9% !important; top: 41% !important; bottom: auto !important; right: auto !important;
+  border: 1.5px solid #0b0b0b !important; border-radius: 12px; box-shadow: none; }
+.cv-o .pk-ph.p1 { left: 3.5% !important; } .cv-o .pk-ph.p2 { left: 19.4% !important; } .cv-o .pk-ph.p3 { left: 35.3% !important; }
+/* Dec 5: softer. Light borders and shadows on all devices, the desktop back in its browser frame */
+.cv-o .pk-bar { display: flex !important; }
+.cv-o .pk-desk { border: 0 !important; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 30px 60px -30px rgba(0,0,0,.3) !important; }
+.cv-o .pk-ph { border: 0 !important; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 24px 44px -22px rgba(0,0,0,.35) !important; }
+
+/* ===== Dec 5: refined hovers for the three traits (desktop with a mouse only).
+   One easing and one speed for everything, gentler growth, the others fade back,
+   the line of text slides in smoothly, visuals lift and fan neatly, nothing flies out ===== */
+@media (min-width: 1181px) and (hover: hover) {
+  .cv-o .cvo-traits { --e: cubic-bezier(.22, 1, .36, 1); --t: .55s; }
+  .cv-o .cvo-traits > * { transition: flex-grow var(--t) var(--e), opacity .35s ease; }
+  .cv-o .cvo-traits:has(> :hover) > * { flex-grow: .9 !important; opacity: .45; }
+  .cv-o .cvo-traits > :hover { flex-grow: 1.4 !important; opacity: 1 !important; }
+  /* the line above the title: exact height, same easing, text fades in slightly after */
+  .cv-o .cvo-traits figcaption > span, .cv-o .cvo-traits .cap > span { max-height: 0; opacity: 0; margin: 0 !important; transform: translateY(4px);
+    transition: max-height var(--t) var(--e), margin var(--t) var(--e), opacity .3s ease, transform var(--t) var(--e); }
+  .cv-o .cvo-traits > :hover figcaption > span, .cv-o .cvo-traits > :hover .cap > span { max-height: 2.9em !important; opacity: 1; margin: 0 0 8px !important; transform: none; transition-delay: 0s, 0s, .12s, .12s; }
+  .cv-o .cvo-traits .tv > *, .cv-o .cvo-traits .tv img { transition-timing-function: var(--e) !important; transition-duration: var(--t) !important; }
+
+  /* I ship code: a neat straight stack that opens upward, no tilt */
+  .cv-o .tr-pr .prs img { transition: transform var(--t) var(--e), opacity .3s ease, box-shadow .3s ease !important; transition-delay: 0s !important; transform-origin: 0 100%; }
+  .cv-o .tr-pr .prs img:nth-child(1) { transform: none; }
+  .cv-o .tr-pr .prs img:nth-child(2) { transform: translateY(-10px) scale(.97); }
+  .cv-o .tr-pr .prs img:nth-child(3) { transform: translateY(-20px) scale(.94); }
+  .cv-o .tr-pr .prs img:nth-child(n+4) { transform: translateY(-20px) scale(.94); opacity: 0 !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(1) { transform: none !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(2) { transform: translateY(-112%) !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(3) { transform: translateY(-224%) !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(4) { transform: translateY(-336%) !important; opacity: 1 !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(n+5) { transform: translateY(-336%) !important; opacity: 0 !important; }
+
+  /* I think in systems: grows inside its own column, no jumping out */
+  .cv-o .tr-sys .sysv { transition: width var(--t) var(--e), aspect-ratio var(--t) var(--e), transform var(--t) var(--e), box-shadow .3s ease !important; }
+  .cv-o .tr-sys:hover .sysv { width: 100% !important; max-height: none !important; aspect-ratio: 1440 / 900; transform: translateY(-4px); z-index: 10; }
+
+  /* I'm interdisciplinary: a small, even fan */
+  .cv-o .tr-int .ints img { transition: transform var(--t) var(--e) !important; }
+  .cv-o .tr-int:hover .ints img:nth-child(1) { transform: translateY(-4px) !important; }
+  .cv-o .tr-int:hover .ints img:nth-child(2) { transform: translate(30%, -14%) rotate(2deg) !important; }
+  .cv-o .tr-int:hover .ints img:nth-child(3) { transform: translate(60%, -4%) rotate(4deg) !important; }
+}
+@media (min-width: 1181px) and (hover: hover) { .cv-o .cvo-traits > :hover figcaption > span, .cv-o .cvo-traits > :hover .cap > span { max-height: 4.3em !important; } }
+
+/* ===== Dec 5: on stacked screens the three traits become a small compact row, so Peek is the main thing ===== */
+@media (max-width: 1180px) {
+  .cv-o .cvo-traits { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px !important; flex-direction: row !important; overflow: visible; margin: 0 !important; padding: 0 !important; }
+  .cv-o .cvo-traits > * { width: auto !important; min-width: 0 !important; flex: none !important; opacity: 1 !important; }
+  .cv-o .cvo-traits .tv { height: clamp(56px, 10vw, 84px) !important; overflow: hidden; }
+  .cv-o .cvo-traits figcaption b, .cv-o .cvo-traits .cap b { font-size: 13px !important; white-space: normal !important; line-height: 1.25; }
+  .cv-o .cvo-traits figcaption > span, .cv-o .cvo-traits .cap > span { display: none !important; }
+  .cv-o .cvo-traits figcaption, .cv-o .cvo-traits .cap { margin-top: 8px !important; }
+  .cv-o .tr-pr .prs img { width: 100% !important; transform: none !important; opacity: 0 !important; }
+  .cv-o .tr-pr .prs img:nth-last-child(1), .cv-o .tr-pr .prs img:nth-last-child(2) { opacity: 1 !important; }
+  .cv-o .tr-pr .prs img:nth-last-child(2) { transform: translateY(-46%) !important; }
+  .cv-o .tr-int .ints img { width: 72% !important; }
+  .cv-o .tr-sys .sysv { width: 100% !important; }
+  .cvo-l { gap: 28px !important; }
+  .cvo { gap: 32px !important; }
+}
+@media (max-width: 600px) {
+  .cv-o .cvo-traits { gap: 12px !important; }
+  .cv-o .cvo-traits .tv { height: 56px !important; }
+  .cv-o .cvo-traits figcaption b, .cv-o .cvo-traits .cap b { font-size: 12px !important; }
+}
+
+/* ===== Dec 5: small screens, three clean equal tiles. No hover tricks; taps only where useful ===== */
+@media (max-width: 1180px) {
+  .cv-o .cvo-traits .tv { position: relative; display: block; height: auto !important; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  .cv-o .cvo-traits .tv > *, .cv-o .cvo-traits .tv img, .cv-o .cvo-traits .tv video { transition: none !important; }
+  /* I ship code: the front Slack message, whole, centered */
+  .cv-o .tr-pr .prs img { display: none !important; }
+  .cv-o .tr-pr .prs img:nth-child(1) { display: block !important; position: absolute; inset: 0; width: 100% !important; height: 100%; object-fit: contain; padding: 8%; opacity: 1 !important; transform: none !important; box-shadow: none !important; background: none; }
+  /* I think in systems: the billing frame fills the tile, right side visible; tap opens it full screen */
+  .cv-o .tr-sys .sysv { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: none !important; aspect-ratio: auto !important; transform: none !important; border-radius: 0; box-shadow: none !important; }
+  .cv-o .tr-sys .sysv video { width: 100%; height: 100%; object-fit: cover !important; object-position: right top !important; }
+  /* I'm interdisciplinary: one project image fills the tile; the tile is the link */
+  .cv-o .tr-int .ints img { display: none !important; }
+  .cv-o .tr-int .ints img:nth-child(1) { display: block !important; position: absolute; inset: 0; width: 100% !important; height: 100%; object-fit: cover; transform: none !important; border-radius: 0; box-shadow: none; }
+}
+@media (max-width: 1180px) {
+  .cv-o .tr-pr .prs { display: flex !important; flex-direction: column; justify-content: center; gap: 6%; padding: 6% 5%; }
+  .cv-o .tr-pr .prs img:nth-child(-n+3) { display: block !important; position: static !important; inset: auto; width: 100% !important; height: auto !important; object-fit: contain; padding: 0; opacity: 1 !important; transform: none !important; box-shadow: none !important; }
+  .cv-o .cvo-traits { align-items: start !important; }
+}
+
+/* ===== Dec 5 (replaces the tiles): small screens keep the big screen look, sized to fit ===== */
+@media (max-width: 1180px) {
+  .cv-o .cvo-traits .tv { aspect-ratio: 4 / 3; height: auto !important; overflow: visible !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+  /* I ship code: three messages stacked */
+  .cv-o .tr-pr .prs { display: block !important; padding: 0 !important; }
+  .cv-o .tr-pr .prs img { display: none !important; }
+  .cv-o .tr-pr .prs img:nth-child(-n+3) { display: block !important; position: absolute !important; left: 0; right: auto; top: auto; bottom: 0; width: 100% !important; height: auto !important; padding: 0;
+    object-fit: contain; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 10px 20px -14px rgba(0,0,0,.3) !important; opacity: 1 !important; transform-origin: 50% 100%; }
+  .cv-o .tr-pr .prs img:nth-child(1) { transform: none !important; z-index: 3; }
+  .cv-o .tr-pr .prs img:nth-child(2) { transform: translateY(-34%) scale(.95) !important; z-index: 2; }
+  .cv-o .tr-pr .prs img:nth-child(3) { transform: translateY(-68%) scale(.9) !important; z-index: 1; }
+  /* I think in systems: the billing frame on its own */
+  .cv-o .tr-sys .sysv { position: absolute !important; inset: auto 0 0 0 !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 11 !important; border-radius: 6px !important; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 10px 20px -14px rgba(0,0,0,.3) !important; overflow: hidden; }
+  /* I'm interdisciplinary: the project stack */
+  .cv-o .tr-int .ints img { display: block !important; position: absolute !important; inset: auto auto 0 0 !important; width: 70% !important; height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 5px !important; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 10px 20px -14px rgba(0,0,0,.35) !important; }
+  .cv-o .tr-int .ints img:nth-child(1) { transform: none !important; z-index: 3; }
+  .cv-o .tr-int .ints img:nth-child(2) { transform: translate(18%, -12%) !important; z-index: 2; }
+  .cv-o .tr-int .ints img:nth-child(3) { transform: translate(36%, -24%) !important; z-index: 1; }
+}
+@media (max-width: 1180px) {
+  .cv-o .tr-pr .prs img:nth-child(2) { transform: translateY(-62%) scale(.95) !important; }
+  .cv-o .tr-pr .prs img:nth-child(3) { transform: translateY(-124%) scale(.9) !important; }
+  .cv-o .tr-int .ints img:nth-child(1), .cv-o .tr-int .ints img:nth-child(2), .cv-o .tr-int .ints img:nth-child(3) { display: block !important; position: absolute !important; inset: auto auto 0 0 !important; width: 70% !important; height: auto !important; aspect-ratio: 4 / 3; }
+}

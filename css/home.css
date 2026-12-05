@@ -1,0 +1,443 @@
+/* ============================================================
+   HOMEPAGE STYLES
+   One screen on desktop. Black and white, one green accent.
+   Nothing sits in a box: visuals float with soft shadows.
+   ============================================================ */
+@font-face { font-family: "Yael Hand"; src: url("data:font/ttf;base64,AAEAAAAOAIAAAwBgRFNJRwAAAAEAAD9MAAAACE9TLzJawHQUAAABaAAAAGBjbWFwzw4JEAAAAwgAAAGuY3Z0IAAhAnkAAATAAAAABGdhc3AAAAAQAAA/RAAAAAhnbHlmP33+0QAABWgAADbUaGVhZCfNz24AAADsAAAANmhoZWEGrAM0AAABJAAAACRobXR4qbMQJwAAAcgAAAFAbG9jYRyYDlYAAATEAAAAom1heHAAlQCIAAABSAAAACBuYW1l7ZnszAAAPDwAAAI6cG9zdM7ReFQAAD54AAAAynByZXBoBoyFAAAEuAAAAAcAAQAAAAEAAB+C/jlfDzz1AAsD6AAAAADilMYqAAAAAOKUxioAIf9JA2QC7AAAAAgAAgAAAAAAAAABAAAC7P9JAFoDmgAAAAADZAABAAAAAAAAAAAAAAAAAAAAUAABAAAAUACFAAMAAAAAAAIAAAABAAEAAABAAAAAAAAAAAQCJAGQAAUAAAKKArwAAACMAooCvAAAAeAAMQECAAACAAUDAAAAAAAAAAAAAwAAAAAAAAAAAAAAAENMR1IAQAAAIB4DIP84AFoC7AC3AAAAAQAAAAAB1AKeAAAAIAABAWwAIQD6AAABTQAAAPoAAAD6AAAA7QA2ARgANQJXADkAzQAxATAANwFQADkBjgA4ALgANgH0ADgCggA3AsYAOgKMADoC6AA4AsEAOQK2ADgCkwA3AkoAOgLUADgCPgA3ANwAMwKeADgB3AA4AsEAOALlADoC8QA2A5oAOgMoADkC9gA5AxUANwJxADgCvgA6ApsAOQJmADYCDQA4AxMAOAJ/ADgC3gA2AqkAOAMWADYCfQA4AnoAOQLFADoCfwA2AmIAOAM+ADkDAQA6AoQAOQJ9ADkCXwA2AjkANwH8ADYCMwA3AdwANgIBADkBuAA3Ac0ANgDZADUBdgA4AhIAOADwADYCfwA2AcQANwIGADcB7QA2AdUANgGjADYBvgA2AiIAOAGpADYBkQA2Ai0ANgIJADoBtgA0AdwAOQD6AAAAAAADAAAAAwAAABwAAQAAAAAAqAADAAEAAAAcAAQAjAAAABwAEAADAAwAAAANACIAKQArADoAPQA/AFoAegCgIBogHv//AAAAAAANACAAJgArAC4APQA/AEEAYQCgIBggHP//AAH/9v/k/+H/4P/e/9z/2//a/9T/rwAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAKAAAACAAIAAgABgAGAAYAAAEGAAABAAAAAAAAAAECAAAAAwAAAAAAAAAAAAAAAAAAAAEAAAQFBgAAAAcICQoACwAADA0ODxAREhMUFRYXGAAAGQAaABscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0AAAAAAAANTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktMTU4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4Af+FsASNAAAhAnkAAAAUABQAFAAUABQAVACOASIBSAF6AawB8AIKAkQCtAMUA3ID7gRgBNYFUgWQBkoGxAb6By4HiggkCLwJFgl2CggKcgrQC04LsgwODJIMyg08DZwOCg5yDwwPphAIEFwQqhD6EXAR1hImEn4S6BNCE44UBhRyFNYVRhWoFdoWJhagFsIXUBekGAQYXBi4GQAZUBmmGeoaJBqEGt4bJBtqG2oAAAACACEAAAEqApoAAwAHAAAzESERJzMRIyEBCejHxwKa/WYhAlgAAAAAAgA2AIAAtQLQABgAKQAAEzYzMhcWFRQGBwYPAiMiJyY1NDc2NzQ2AzYzMhcWFRQGByMiJyYjIiZ0CRMdBgIXDQsEAyANFQMEDCIEBBkGFCAKCwkUEA4EBQgHAwLNAwYCECrEPC0xJwEDBBEkN6eHFgv91QMFBQsIBAEKCwgAAAABADUBmwDhAhoAJgAAEzY7AR4BFxYzMjc+ATMyFh0BFAcOAQcGKwEmIgYVFAcGIyInJicmNwMUDRwLBQQEAwIBDB4WDAYDBgsGEgsICAMHBhUbCAsKAgIWAwEKHRsfGwoKFAkcFAsHAgEBAwQIAgMEB10OAAMAOf/NAh4CXgAPACMAZgAAJTQmLwEHBgcGFRQyNzY3NgMmIw4BFRQWFR4BMzc+ATc0NjU0JzYzMhceAR0BBg8BFx4CMzI2NzYzMhcWFRQGBwYVFBYXFhUUKwEuAS8BBwYHDgEHIgYjIicmNTQ3Nj8BJy4BNTQ2AX1xBwoeRRYEEiFXMUShDAQOEgEEIQgBBRICAUQFDzEWFR0FJBANCz00AQgsCgsKBAIDIBUVXBYLBgMHSiMSExMRJYskAgoDLQoFTC0SCxIYDQlqBpsHDTuLVhQDCgsbJDEB7gwBKB0DCgIhXgEGQxgDCgI8LQEJCj8iCzZQIhIRUkJPHyEBAgYQSh8dBAZvFAsGBQFNKhUSEwwcOwQBEQoNMJ5eKRkmNDMoJxoAAAAAAQAxAaoAlgIiABYAABM2MzIXFhcWFRQHBiMiLwE3NDY1NCcmPgURFw4LCQkFBx4MBhQDAQ4LAiACBAQdGxQOCgwBAw8BCAIxExEAAAEANwB3APcCQQAgAAATNjMyFRQHDgIHBgcVFBcWFRQjIi4BJyY1NDc2NzY1NLULFyAXDQ4SBiUGQBQbGSIqDhEIFkETAjwFCQYeEBchCztNCldCFgQFFDYdJS0iG05YGwMGAAABADkAiQEaAiUAHgAAEzYzMhceARUUBwYHBisBJjU0Nz4BNzY3NTQnJicmNJwGCyAMHSQCCSo9TgkYEiBBEg0BAwshDQIkAQ4kbzMXCjgtQgEFBAMFOSYcLRMlEkA0FQwAAAAAAQA4AKQBVgHdADAAABM0MzIXFhUUBhUUOwEeATMyFxYVFCMiJyYjIgcGDwIGIi8BNTcjIjU0NzY7ATc2NcIjIgYCDgEGBhMJJAYCGBAKCAwSAQICAhEFGgYSATJGAQM7PAgHAdoDBgIOFHUKBgEBBgICBQEBAwQ4NwQBAQQ8PAoBAQM+PBYAAAEANgCxAIMAyQANAAA3NjMyFxYHBgcGIyI1NEIJDQsPEQEBBhgTGsQFBAUFAgIGCAUAAAABADgAewG6ArIAJAAAATYzMhcWFRQHBhUUBwYHDgEjIjU0NzY3Njc2Nz4CNzY1NCcmAXIPGRcFBCofLENMKBkcIQkNJGEWCAoBCxIIQwEJAq0FBAIECEYzBAdEbIxKGwgFChFFryMQDgESHg1sFwMBBwAAAAIAN//IAk0CkwAmAEwAAAE0IyIHBgcOAR0BFhceATMyNz4BNzY1NCYnLgEjIgcOASMiNTQ2Mic2MzIXFhcUBwYUFxYXFhUUBgcGBwYHIgYjIicmJyY1NDc+ATc2AY8QFRIlMDlIBBsegz8iGjBDCgMxKREwCAYNCgkOFC0QVRkoLREJAQcFHEskCwsRJjoWNwYRBB0onjkWPRM+HSYCgwQGDCcvvGIUSzpAVQ0Xm1YWF0qXNxYqFA0GBgcrDgcJBQECAgIEG0WHKU9ARzRwGgsCAQsrhTNLg20hQhIYAAAAAgA6/7gCjwKdACoAPgAAATI2MzczMhYUBwYHBgcGIyInJjc2NzY3Njc2NTQjIgcOASMiLgE3PgE3NgEyFxYXFhcWMzIHBiMiJyYnJjU0AaACBQICAQYcGCQXHxAKGxQFBgMBDBAJFxwKAgk2Lh0IAwQCAQKqCxH+qw0jDH5dT8MbBgMCGi6mdj2vApoCAQsEYI+19gwGBAQPCEZdS7xiIQoCRTsfAQIBBtoLD/1NBAEHBQYQBAMMCAMHDAQAAAAAAQA6/9YCUQKXAEAAAAE2MzIXFhcWFRQHDgEHBhQXFgQXFhQrASYnJiMiLgE1NDc2NzY3NjU0JiMiBw4BFRwBFjY3NhUUBwYjIicmNTQ2ATQdHhkXWhoHLSmwXB9KOwESGAkRCRVVvocUJBYELHbGJAc6MA8UHCQEBgcSBwgMHAUGLAKPCAUTRhIcSkxEsEAVCgUFLQoDCAISKAQGAwIBEGWplSEVOUYFCBgMBQMCAQEDBgMDAgUGBw8fAAABADj/iAKvAooAVQAAEzYzMhcWFx4BFxYVFAcGBwYHBhceARcWMzIXFhcWFRQGBwYHBgcGIyInJicuATU0MhcWFxYzMjc2NTQnJicmJyYnJjU0NzY3Njc2NTQmJyYrAiI1NPcWGGErPTUiPQcCOUOWKwICHDF9KhoFBBguBwEkIA4SF3oSJk5TMi4eKxoOFT9QdZ41GUsiDE9+KQQBNWdJRhkLSDk/SBBIBwKIAgkNHxRDGQYMNiwzMA4FBAYKOiEVGjEsAwYWJwwFCQwKAhALEgwfCQYPGBYcLRUcMkkgCTwWBwQBAQgOHCYkLBIZLFcYGQIEAAAAAAIAOf/QAogC7AAWAE0AAAE2IyIHBgcGBwYVFBceATMyNzY3Njc2JzYzMhcWFAcGFRQXFjMyNyYnIjc2MzIWFRQPAgYHBgcGIyInJj0BNj8BJyY1NDc+ATc2Nz4BAaQEBAtAKkJFOx8MEqw0HgIBBQsWEAgOHBUKCAwmAQIMLgYBAgYDAxkiU2dmBAQCAwUIEyMFAwICAk7iHiYtKTMUH0wCthI+KWFnOR8EBgIECAIBMnh4XjkHBQUiU/hECAECBgEBBQQMBgUDAhARkJMDBAcDFQ4qdX8DCRMKHig6PE0ZKkoAAAEAOP/QAn0CtwBTAAABNjMyFxYVFAcGBw4BDwEiBwYHBhUUMzI2MzYzMhceARUUBwYjIicuAScuATYzMhceATMyNzY1NCcmJyYjIgcGIyInJjU0NzY/AjY3NjMyNTQnJgIoAwoYFRuOkUkWLw0NAgQGFw0GAQUCNSUvPnGWKUSGW0koVA8GAgQIDgodmU0jFoBNSmQUFB03IhwZBwMWDgUFDw9L5EowCA0CtAMKCwUKBAQGAQQBATFoSywEBwEKDhqUVTMiOBUMNRcJBwIPKzoFGmNWTUoTBAwHBwMGDGZILjYIBwQOBgIDBAAAAQA3/8ICXAKbAFQAAAE2MzIWFxYVFAYjIicmJyYjIgYHBgcGFRQXHgEXFjMyNz4BNzY1NCcuAScmIyIHBg8BJyY0Njc2Nz4BNzMyFxYVFAcOAQcOASMiJicuAScmNTQ2NzYBIQ8bL2kMBgYKDgcKTwgPHykaTiQJBQ5iPyMbFx0yYwkBCgUpDQMGKGktKRwcGl8qIi0cGBsRHQ05DhJVJhUWKSYaGUx2EglNOi0CmAMQCQYJBwMMFQUBFBpPoypALRxBfiETDxqBMwULJxkNIgIBYSsjGQECCFgkHhYOBgIGF04nJDJnEwoEBAofgEgkK17LNigAAAABADr/1QISApIAJwAAEzYzMhceARQGBwYHBgcGIyInJjU0NzY3Njc2NTQnJiMiBwYjIi8BNJosQKMtIRsbCy5CHQIFIw8NDAYHCStHNgIPp0VJGB4SAgECkAIGBQoWbyKS7moHEAUEDQ4CAiSm5rISBQIPBQICAQcAAAAAAwA4/5UCnQLIAC4ATwCEAAABLgEnIyIHBgcGBwYHFAYVFBYXFjMyNz4BNzY1NCY1JicmJyYnJgcGByMiNTQ3NhMmIyIHBgcGFRQXFjMyNTQnJjU0MzIWMzI2NzY1NCYjIi8BNDMyFx4BFxYVFA8BFxYXFh0BBgcOAQcGIyInJicmJzU0Nz4BNzY0JyY9AT4BNzY3NiMiAZ4BCQ8IEhcyND0cEAIBDxQ+cTAtNWkbHQECFBUkPiMGCAkWCBAIBz4HBQQhQR8SKh0PBSQQCQ1IAwgjCh4XDwxWAgoNJS0TCBw9Fh9kJB0CEhhiODxNR0E/JCcEWh1jIxIgNgNAIiQhFREHAaMHBAEMGTQ9Uyw2BREEJSoVRA8TUy0wMAMMBConKiQ+DQMKCgMEAwMCAQ4LDRw+JBwjGRIDCQcEAwQVHxA1LRsqKAICBQcHDi8iYC0SFURHOTMOKiMyWRcZFhUiJEUQfGkiRAoFBhAaKQggVhARDAYAAwA3/+oCBQKxABUARgBRAAABJiMiBw4BFBceARcWMzI3Nj8BJy4BBT4BMzIXFhcWMzI2MzYXFhUUBwIHBgcGIyInJjQmNjc2NzY3NjU0IyIHBiMiJyY1NAE0MzIXFgYHBiMiATsjKRoLIScSCjEYGiI0LRQUFAkJWf7uEVk8LTAmMC0OAQgCFAoFDXcVGgMIHhAHEgQDBwsJKyEdAgEKHjQwM4oBihMSBAEFBAMIFgKaCQQMQEoaECQLCyoUODkKCiszJyoMCRgWAQMHAwYHLf5yT1wDCAIFBg4HAgUkn2xeCwQGExEuWBj+rgQEAgMBAQAAAAIAMwDvAKUB1gASACEAABM2MzIXFhUUBwYHIyIvATY3JyYXNjMyFxYVFCsBJjU0JyZMBgkcGA0PDhoLEwYKCRQNFBwHDyIQDiQKIwUFAdQCCAQICg0OAgMFChQFCL8DCQgHCwEIBwcGAAAAAAIAOAEsAmcB0gAQACEAABM0MzIXFjMyFRQHBiMiJy4BBjYzMgQXFhUUBwYjIicuApMGDj0XuLQGBniSXEYcWxwtXwExHyEFCBA+Cgfa0wHRAQgEBwMBAwQEDoUECwUGBQICAggFBAIAAgA4//ABpAK+AC4APwAAEzYzHwEWFRQHBgcOARUUFxYVFCsBLgEnJjU0Nz4BNTQmIyIHBhUUFxYHIyImNDYTNjMyFx4BFRQGIyInLgE1NIwHRkAlZgghzB0UBgUZCBYKBwkminNYPg8POw8RCAMLKScbCBkRBQkODBQaBgMNArwCARIxWB4TVJwVEwkICgwECQEEDg8JDR5nhzs5WAMLHA0PEQImFh79bwQCAxkLCgYEAiAJBQAAAAIAOP+aAogC1QAXAG0AAAEmIyIGFRQOARceATMyNTY/AScmJy4CJzYzMhcWFxYTFhcWFRQjIicuAScmNTQ3NjU0JyYvAiYvAQcGBwYHBiMiJyY3Njc+ATU0JyYnJjU0MzIXFjMyPgg3Njc2NzY1NCMiNTQ2AZoCBAMgODYBAo8mFQIKCgoMBgIXFiIFDxUOCwcQPCJGEiQJBRELDA0GAxIGGwpeRjMbKScXFgcGGhQFBgYGBQZhPiAFBhQVDigCBAUFBQMEBAUEBwNJISUSCRYkIwJCB0wHBn14AQIGAQYDBDE0DQRiZ5QCBAUPKP7xlvpDCw4BAgkTFggFBQEHC0cYZyoDAQQCSUcsKQYGBAUUFgUGrQUHBgQCAwEDAgQBAQQDBwYLCBEGm1xpBgEEBgkCEQAAAgA6/6oCrQK+ABsAawAAASYjIgcOARcWFRQXFhUUBwYzMjY3PgE3NjU0Jic2MzIXHgEXFhUUBw4BDwEXHgEVFAcOAQcGBw4BBw4BIyInJjU0MzI2NzY1NCcuASMiBwYHDgEVFAcGIyIvATU0NzY1NDc+ATU0JjQ9ATQ2AXobUx8ICwIFCAUCCgMGDrMkFisHCVnzFSxoKDFgFh4EC1hcSCB7uAYGJhAPAgVoJjzIQxMWHUOZ8jQmCxqdRyUqLAMFHwQFIgwFERERAQYMARMCrAkCAgIFBykuIwwmTmEcXRoQLA0SEy5XJQMJDDYbJR0NDCNGLyUDDHpCDw8OKAoIBQcpCg8XAgMDBTwzJi0XGDRUEBAHCdUYIAYJAQMeJGRqBQkDDbBRHDwoAwUNCgAAAAEANv/CArkCjgA7AAABNjMyFx4BHwEHBicmJyYjIgcOARUUFx4BFxYzMjc+ATc2JzYzMhUUBw4BBwYjIicuAScmNTQ3PgE3PgEBjBckKBskdAsMGBcFDWclGm5YQEtzG1McGR8mGC9sDQYJAwMWGR9RJx40PidijBwOBhNtShhOAooEBAUeBwgBAQYPEQVZQaxRi08TJQYFBxBnKxAGBhETJTBDDAgKGGZFIj8mHFigMBAbAAIAOv+9A2QClwA7AEEAAAE2MzIXHgEXFhUUBw4BBwYHBiMiNTQ3EjU0NjMyFxYVFAMGFRwBFRcWMzI3PgE3PgE3NjU0Jy4BJyY9AQU0MhUUIgFVARRPVHC/Gg6QO89pOQIDJCEbIRAZFgcEJRMBAw8SEFixMx47DBg9O7liM/7mGhoClAMYH6laMiqMTiAvBQMHDA0x5gEcYRsSBwYee/7OqxsCBAECBQEFLB0RPBkzPGZXVG0IBQQBIgQEBQAAAAEAOf9JAu8CiABqAAABFAIVFDMyNzYzMhUUIyIHDgEPATcyNzY3NjMyFRQHDgEjIgcOARUUFxYHBgcGIyInJj0BIyInJjU0PwI2NzY1NCYjIgcGIyI1ND8BNj8BNjc2PwEjIjU0NzY3NjMyFhcWFRQjIicmIyIGAUQiKwJ+KTxGzoUECBYBATU0BQWbnyIf5aAIHhAhDgYHBgQHBAchFwUFHB0CAScUAwURBAIMGCUnERQCJiYmJgQXBAYDIisFEKMqK1axBAEfLytAPT9PAnED/uAIBwIBAwoECPNRRgIFBAUGBAgIBQgDAgQHCgQEDxIDBQMCHx4EAQEJCwZPhnwkBwUCAwMEAQIFBAQFBMIjNA4HAwEHCAIIBAEBAwIDBgAAAAABADn/vAK9ApoASgAAATYzMhcWFRQHBAcGAhUUMzI3NjMyFxYVFCMiJyYjIgcGBw4BBwYjIicmNDc2NTQ3PgE1NCYjIjU0NzY7ATc2PwEHBiMiNTQ3NiU2An0BCiwIAWn+sgUDHAsVISxLxBUMFx4WNkfMCwMQDgsJBR0ZCAkJCQQFFgsfLQQGJygDEQsDKgoQHQQiAXuHApkBBQEBBQQLBQP++BYDAwIGAgUCAQMLA6uHSAcFBAYoAQIFDxkk5woIAwYCAwQWcYMaBAEFAwETCwQAAAEAN//8At0CmAA/AAABNjMyFRQiJy4BIyIGBwYVFBYXFjMyNz4BPwEHBgcGIyInJjU0NzYzMhcWFRQGBw4BBw4BIyInLgEnJjU0Nz4BAXoeM2ckBAUXJTVWMolZXiwibV0rQAQDZ11GIw8NAgFPLIVUBworDyRUIyI3Mzw2VmcRBRYhrQKSBiAHCgsFKC+BrGZ4GAtzNHMdEwICBgMCAQEGBgQCBAUIYhk+XxMSCw4XWk8WIkBBYZwAAAAAAQA4/80COwLIAFkAAAE0Nj0BJyYnNCI1NDc2MzIXHgEVFAcGBw4BKwEiJjQ3PgI/AQcOAQcGBwIVFAYrASImNTQ3PgI1Ny8BPwI2NTQnJicmNTQyFxYXFh0BBhUUFjMyNzY3NgHkDRIQBQEdERoWCQgDCwwJAQwaBBYLAQEICAEDIRnyCQcDFA8YDg8JCAMGBQMTExIRAwIHAwkENgwOBgwBAwYFaE46PAGbB+YGFgMCAgEBDAkGBAMMHijC39saDAYgDAqxohEYAwInAwMv/u8SFQ0MFxhgIlI0Bh0EAwUGKx4ljjMZCwQECAUGDyazHxIWEgkRDgYFAAAAAQA6/8UChQK5AEUAAAE2MzIXFh0BFxYzMjYzMhceARUUKwEnBwYHAg8BMzI3NjMyFxYVFAcGISMmJyY1NDMyFjsBNzY3Ej8BByInJjU0PwI+AQFpAwkgDAUzJAIPCAwJBhYlPC1pAwcPHgYCL7MOBw0JDw4WVv7ZHIENDg8XEFBQAgIQIwYDSUkDAlBHAwMIArgBCAUNDgMCDAECDAUDAjSOk/7THxAOBwUGBAUDCwEIBwUEDBkciQE9ezYCAwICCQMCDw0JAAACADn/ygJhAp8AEQA9AAABNjMyFxYVFAcGBwYjIjU0JTYHNjIXFhQHBgcGFRQGBw4BBwYjIicuATU0NjMyFRQWFxYXFjMyNzY3PgE3NAIOBBIyCANJ51gZFB4BG157BTwLCgsJAwMSHxpYKw8PQy8QIQMICx4OHzADBxckRB0IAwECnQIFAgEGAwoSBQcPEQUpBQsKGAIBDhWXmnc1K0QJAywQPhAKBAkMORAiCQEdNmsfOIXqAAAAAgA2/74CLgKhAEMAXgAAEzYzMhcWHQEUBwYVFBczMjc+ATc2NzY3NhcWFRQHBgcGBw4BBwYVFBcWFRQHBiMiJicmNTQzNjU0JyY1NDc2NTQnJjYTMhYzMhcWFxYVFAcGIyImNTQ2PQE0Jy4BNTRZDBMYCAgIBQEBCSwMSQ6PHRcYFwYCcvMRFgUHBgMBEQYCBSEYDAkRAgwCBgoQBAIC4QUVBAgfOUozCQgZFwwBODNbApwFBgcsJ0xQMBUHASIJNAtpGRQBAgUCAQ1SshAUAQIoPgwZXUcYCQYCBQQLEw8EBAoCDhlUclV+hSwWCgX+3wE4bHpUDgcJCAUJAQYCBhBcVaoKBwAAAQA4/8UB1gKWACEAABM2MzIXFhUUAgcGFRQXFhcWFxYHBiMiJyYnLgE1NDcSPwGLBAolBgcoHwkDEM9hDQsJBictIO8bCwYQNgEBApUBBgcrT/67ozAJCAEOBAICAgUDAQYNBQwQHmUBVoQ8AAAAAAEAOP/DAt0CcQBNAAATNjMyFRQXFhcWFxYzMjY3PgE3NjMyFxYTFhcWFRQjIicuAScmETQ3Nj0BNCMiBgcGBwYjIicuAScmIgcOAgcGBwYrAS8BJjc2NxI3NtMGGCcSDwocLRAEAksWJEgPEBQSBgoGBAcIIgwGEAsFCwECAgx2JiAJCBQVBgs5DRQKCQkpMAYUBAIUDiACAQcGEm0DBwJrBgsGBQQRN5c6aiI5XAkJBwr+nuUkJAQKAQMSHkYBBUsgcBIOAaNFPAcGChKCKTwoIJ64Fk8EAgEVFQYERwGsDygAAAEAOAAcAkYCiwBBAAABNjMyFRQHAg8BIgYjJyYnJiMiBwYHDgEHBiInJjU0NzY3NjU0JyY+ATc2MzIXFhcWFxYzMjU0NzY3Njc2NTQrASICKAULDhJCDQIHGwcody0TBgIGDzQHCAwMFAQTCDwNAQMGChYhCQ0eCCBoMwcHBQMLDAobHQcEAg4ChgUGB1b+ubESAk7lbzBBobAZCwMCAQMJBxvD3xAVEQQIFAgDARZl3GkUFQIBMzo7pIEgBwUAAAMANv/2AqkCmgAaACMASQAAASYiBwYHBh0BHgEXHgEXFjMyNjc2NzY9AS4BJyYrARcWOwE2JzYzMhcWFRQjIhUUFxYXFhUUBwYHBgcGIyInLgEnLgEnNTQ3PgEBwS8qHFc5OwEGCxdhOSAUIVwlYxYDCGI+Bx8gIxwJAQmADSNQFA8LDB5eHAsEDSQPH1x3FRNehR8MBQI4MIICdRAPLHV5ZRAgGhgwTA4JJh1PpxggD19wNwcNCgYaAgkHCgsDBBEyVx5YICBWPRofXAMPVD4YGCILaG1eYwAAAAACADj/+gJvAp8AFgBEAAABJiMiBw4BFRQHBhUXMzI2NzY3NjU0JiU2OwEeARUUBw4BBw4BBwYHBgcGBwYjIi8BNzQ2NTQ3Nj8BNCMiJyY3Njc2NzYBkhwkTTcOBxIDAQINgyqPJw1R/vVJQxBxmgULbFQrnhoVBAUWBgIGHREHDQMYAgcMAggEDAgHBw0MHR8CjQYUBQYHJc8XDgggDi47ExcpSgoVBFU4DA8fQRwOJwMCBgX1OwIGAwUrBvARBggRwSAMAwMLDA8PAwQAAAAAAgA2/1MC4AKbAC8AaQAAASYiBgcOAQcGBwYVFBceATsBNjc+AScmJyYnJjU0NzYzMhYXFh8BNz4BNzY1NCcmExQjIiYjJjU0NzY1NCYnJgcGBwYjIiYnJicuATU0NzY3Njc2MzIXFgcGFRQXHgEXFhUUBwYHBhUUFgHzHiBVGBdIETwUBwUQnE8LISMgQAIBoAwNDgYIGBENDhdGRw8aNgsGVDyeLQMIAhoEBUYJAxMoLx87KB8iVjsqHwMPLGPbLBUcDRANAxk6VhEKChlAEW4CeA4hEA5IG1tqKDQqGUx8AgwLKQgH+BEDAwwGBQYGDxlrbxAfhjokH2hUPP0OEgECBQIBAggFcwkDDBsOCgULHTspTDwiG19SuCgHCAoJAgIEDiJjNSEuLDR6VxcCAagAAAACADj/nAJDArkAGgBpAAABJiMiBw4BFRQGDwE3PgE3NjMyNjc2NTQnLgEnNjMyFx4BFRQHBhUUFxYXFhcWFRQHBiInJicmJyYjIgcOAQcOAQcGBwYjIicmNDc2Nz4CNTQvATc2NzY3NjU0JyY3Njc2MzIXFjMyNzYBkhshLDcXEBQFAhERRggKCgxpFzgKDTN4FAxRPyQ4lkAJElkzFQkBBDgHEVFMEQgFBCA4GQIKGAICBQUgGgUEAwQbAQIBDQ8QDAMFDAoICwQFEwYcGAoGBAobJQKjCQ8HDg4MqR4RAgMYBQYoDSAhDhQZKx0CHBBBFzI3GAECDiDdgC4VCAMBBAgY0sYMBQgPCww39EtRBQYEAyY2SvcGDgcDCAUGBgUIDGBNDgsCAxAhFwcFAgcJAAAAAAEAOf91AkECuwBEAAATNjMyFxYXFhcWBgcjIjU0FxY2NTQnJiMiBw4BBwYVFBYXFhUUBw4BIyImJy4BNTQzMhcWFxYzMjc2NTQnLgEnJicmNTTyJU0hJU0mIgEBAwgHGAkFA0k2PRMHEiUEASEyfQMJQD0xVDUhSQYMIVdiHxIgExMODzA0LxEOAoM4ChQjHyQQBwEJBAIBBAk0JRsEClgpBw4iR0u6ghQVPjorNSFaCAUrci8OKCY5Ljo7YE5EIx4mQgABADr/zQKMAp0AOgAAATQyFx4BFRQHBiMPAQYHBgcGBwYjIicmNTQ3Njc+ATc2NTQnJj8BNCMiBiMiJicmNTQzMhcWMzI1NCICLBoLGiENCYWEAgwPCwIFCwYjFgcBAwYFAgoCFQMFBQQfNwoXFFYCAVxX4RYhNQ4ClwYBAQsGBQMDAR/bimYzdBQMBwEHDhcpSBZ3FeFTHgQCCgoDCgoCAQEHBgEEBQABADb/vwJGAqoAMwAAEzYzMhcWBgcOAQcGBxQGFRQXHgEXFjMyNzYSNz4BMzIVFAcGBw4BByIGIyInJicmNTQ3NpYJDCIJBgUMCQkILAQBKA9BIh0NCAxKdBsDBQUICSFKIDorAwoCKjR3IxAcIQKnAwsICQQCDRZ0pQcYBn9WIEUTEAUjASvgGw8UFT/ulUM2AwEbPns2YotrewABADj/3gIoAp0AMgAAEzY7ATIWFx4CFxYXHgEXFjMyNzY3Njc2Nz4BNzYVFAcGBwYHBgcGIicmJyYDJicmNTQ8CRQHFxUmBBASBU8YAg4DCwQIFAoKGjUiCAQFBwkCAyxMHBICAiYMEihCahUIDAKaAyVrDSs1Dd00BCIIHVYfK2edYCoSCgECBwMOFoPipWcDBA4YXYoBOD8JDBgKAAAAAQA5/8wDBQLAAEwAAAE+ATMyFgcGAwYHBgcGIyInJicmJyYjIgcOAQcOAQcOASMiJicmAyYnJicmNTQ2MzIXFhMWMjY3Njc2MzIWFx4CFxYXFjI+ATc2NzYC7QIEBwgDAhEXDAEMCQYPERQYORkiEwQCBwxODAQdBRcOERIUChxBLgcDCAsYFxkKFF4XCjsaUwcIFhMTCQIMEwlNBAgGCQwCBQoQAqkQBwQKZv7cmhGgCwYTFns2e0MLFJsdC0MONhQOFDkBRucNBQECBgcMCBD+GHhxOrQHCBAZBCI1F80KEzJPCyaHxAAAAAABADr/VwLIAp0ARQAAEzQzMhceARceAhcWMzI3Njc2NTQ2NzYzMhcWFRQHDgEVFBceARcWFxYHBiMiJicmJyYjBwYHBhUUIyI1NDc2PwEnAicmixsWCAttQgcSDAECAgUpUg0vHw4JEBIJA0Y2fiwMRg9CEggGBhsUDA4dWT0IIXhlHjEgJX6TFRyhEC0ClAkEBqJrDBsSAgM7cxFACQYfBQQGAgMHXUm2BQM9EGEVXAkFCAcFEB99Vy+xZx4IEAcGJYPfICsBARdDAAABADn/TQJLAqYANAAAATYzMhcWFAcGAwYVFAcOAQcGBwYHBiMiJyY1NBM+ASMnJgA0MzIXHgEXEjsBPgE1NCI1NDYCBwsXFQcGBhZ0TgkKQQoNAQIHCB8PBgiNEBMBCAv+6R8KBAoXIMwJAQdfFjQCnwcGBAoSSP8ArAMEEBKgHiYQGAQGAwMONAE2Iy0EBgFkDgECGCn+/wffCQUCBU0AAQA5/6sCRAKGAD0AAAE2MzIXFhUUBwYHDgEHBhUUMzI3Njc2NzYzMhUUBwYHBiMiJzQ3EjY3NjU0KwEiBwYjIicuATc2MzIWOwEyAYRRFRIPGAtZhw5RD0cCAybjVyYKCBUPQ4GTaiYiAhjPYC0oBg0oRUMfIBwHAQQDHQUZBxUtAoAGAwQJBRB/6BiJGXgJAQQiBwMIBgQRBgoaEg4LKQFhoEI7BgQDAwUBAwIDAQABADYAQAIpAcwASQAAEzYzMhceAR0BBwYjIicmJy4BIyIHDgEHBhUUFx4BMzI3PgE3NjU0NjIXFh8BFhUUIyInLgE1NAcUBwYHBgcOASMiJicuATU0NzaNO1EzSBcnAQMHDQ0OERJJEikqESwICgUMSSkaGSk9HQ4KKgIDBRcOIR4FAhkQASMeFRgVFycrLSQqHBAeAZA8GQgbCAEBBQ0PBwgSLRNYHSQqHAsgKQsTUUsmHSIKBQkkilkPCQUDhAoNHAIBRxsRCgoEChATLS4qKUwAAAIANwBeAgQCSAAZADwAAAEmIyIHBgcGBwYHBhUUFjsBMjY3PgE9AS4BJzYzMhcWFRQOAR0BNzYzMhceARUUBwYHBiMiJyY0NzYTPgEBXBMZCQ5aAgIJCg8MDxYDGmIYNDoCOOkEDyEFAQUFKiknKBw4Sgs+whQidREGBxQzAgYBsQgCEgsKP0RJPgkOBxcMGU8sCCdUpQEFAQgNOjIBDgsKCxVeLxgUchsDDQUUCRUBhxELAAEANgAzAcYByQAzAAATNjMyFxYVFAcGIyInJiMiBw4BFRQWFx4BMzI3Njc2NzMyFRQHBgcGIyImJyY1NDc+ATc27BIKJDQyAgMOGw0QMR0PLEEaJxUWHSkWMSgWCQMGFSY/Ii1BbQ8KBQsyGiIBxwIMCwUBAgMICwYRj1EyLxMKBQsYQiMBBQolRBMLMiYYNR4ZL1gSGAAAAgA3AF0B/gIlACEAUgAAASYjIgcGBwYVFBYXFjMyNzYzMjY/AS8CJic0NzY1NCcmNzI2MzIXHgEXFhIdAQYjIicuAScmIgcOASMiJy4BJyY1NDc+ATc2MzIXFjMyPQE0NgF3HyYVD04uETo1ISAeDgwGBygIDAMCCwgBBQcKFjgBBQIWCAINAQIJASQJDAsFAQICExgxM1g/Fi4HBwcXcz0WDT4hGQIIBgGcCwUZXSIaKUARCggHIQ0RVlcCAwEBAgQICgYLjQEGAU8BBP7eMgsOAgMHDxUNEQwgDCkPDhwaEThVBwIMCR0dMBoAAAAAAgA2AGIBpAHsAA8ASAAAASYjIgcOARUUNzY3NjU0Jic2MzIXHgEVDwEGBw4BBxQGFRQWFxYzMjY3Njc2MzIVFAcOASsBJicmNTQ3NjU0Jy4BPgE3PgE3NgEcFgsNEQ8jCA2QHkFQDgkrJBE2AUeUDAkWAgEdIBkhFQoOGTQYDg0hJkMzFXEhCgkIBgMDAQQEDAYUMgHSCxEOOgkIAwQIAgQHOiECGQxABwEGCwsHUyEDDAMoLAsJCAMEMRcEAx8jGgRAEyQgIyMCBQIBAgMDBAgEIlgAAAAAAQA5/4QByQG7AEcAAAE2MzIXHgEHBiMiNTQzMjYmJyYjIgcOAR0BMzIWFRQjIiYjIgcOARUUFxYVFAcGIyInLgEnJjU0PwEHBiMiNTQ3PgE3PgE3NgEpCRA4FwkBBQslDQkGBAUGCgoiGwsVPjRnFBF5GSIDBQkDAgIJFxAHCwcCBQoDFisWDz8gCgQKJxMWAboBFQgDBgsEBQYJBAdGHVAODAgGAgQDBYlDMRsOEQoBBgIDBwscR30/EQMGAwgIBAcVMF8XGwACADf/pQGDAasAFQBNAAABJiMiBwYHBhUUFxYzMjc+ATc2NTQmJzYzMhYXFjMyFhcWFRQHBgcGIyInLgE1NDMyFx4BFxYzMjc2NzY1NCMiBwYjIicmJyY1NDc2NzYBGQ8KDA4kGyYMHzQcHhUKAgEMVQgSIj4GBQcJCQMHDRZGGyAkHxdKCQ0NE0kQBAccFhoLCwEEDBktCBRCJSYOIVAVAZsEBQseK0gtGUE5KCo7ExodDhUBDwoIFBw7TW03XiALDAkuBQYKDyQCAR8kNjE8CRUmAgooKT8kHUQZBwAAAAEANgBdAZcCbwBCAAATNjMyFxYVFAYVBzY3NjMyFxYXHgEVFAcGFRQGBwYjIicmNzY1NCcuAScmIyIGDwIOAQcGIyInLgE1NDc2EzcuASdBEhwPEg0BAQwOIDYgFTAcCAMMCgUNBQsfCAQFGAgHIRAEChc5DwsFBAYLCRQRCQgDAwgJAwUUBQJjDAUDTQYgClcEBw8GDjQPGCo8Ix4OCAUCAQwHE1QvHB0XKQQBFw8McG0sBAQEAwkSGwECAU1nAgYCAAACADUAxgCjAmkACAAeAAATMhcVFCMiNTQXNjMyFx4BFRQGBwYjIicmJyY3Njc2ZBoEGyEVAxwSDAgDEQkIJAUMFAECCQ8IBgJpBAIICQWFCQMDChc8nhMTAgMNDQcOklcAAAAAAgA4//QBQQJOAAsAMwAAEzYzMh8BFRQjIjU0FzYzMhcWFRQGBwYHIgYjIicmNTQzMhYXHgEzMjc+ATc2Nz4BNTQ3Nu8HGBoDASgbHwMMJQMCCRQsSgIKAj4bDwsICAkPJQ4DBAogCQ0IBwIFBwJKBAQBAQsHA3IBBQKVfUokUggBSSYHBgkUJCwCBSYSGiAZNWyUBQUAAAABADgAbgHYAnAAVwAAEzY7AR4BFxYXHgEzMicmPgE3NjsCMj8BJyY1NDc2MhcWFRQHDgEjIhUUFxYXFhUUIyInLgEnJicuASMiBgcUDgEjIicmNTQ+ATc2PwEjIjU0NzY7ATU0bgEKFhYKAgIEAgQGCAICAgYHBhEKBiZPHw0KBgxACAQtHWUKBgsdThofGgkTVRIEDwcGBwoGAQ8IHxgFBQECAQYCAxcdCQ4NDgJvAQEDCQhMMhYLBAUCAgEmDwUEAgECBAQEAQcVDiQNECpwdCgHCAkTlS4KNRoNGzEyrgwEAw0EDxkLUD5LBwQDBF1dAAAAAQA2ALkAuAJwABMAABM0MzIXFhUUAw4BIyImNTQ3PgE1bCMgBwIwCAwZFw4LDh0CYg4HAgtT/vEwEQcMDjtN2xwAAAABADYAiAJJAgQAZAAAEzYzMhYVFDMyNzYzMhcWFxYzMjc2NzY3NjMyFx4BFxYVFAcGBwYjIi8BNzY1NCcuASMiFAcOAQcGFRQXFhUUBwYjIi8BNzU0Jy4BJyMiBgcGBw4BBwYXFhUUBgcGIyI1NDc2NzZoAh4cCwUCARUjDAUjDQgEAg0OFBgDFzcXDRIjCREKDhIODQ4OCggXBwgcDQsUEjINDAMMBgchDggLAQUFEgYBBycHCAoGFQMCCQcZEAUJIw4bBAIB/wUOJiIBCAEHGg8SFA8SAhIEBSEUJUEpOUkGBAQFFjxwMhgXIAYJCCwVEQkGDDRGKgYHAwQ6GjAeITkEFQcKOh5hDAkBAQUGDQEBEQVIelUyAAAAAAEANwBYAY4CCQA5AAATNjMyFxYVFAcGHQE3NjMyFx4BFRQGBwYjIicmNTQ3NjU0JyYjIgcOAQcOAQcGBwYjIicmNTQ3Njc2agUmEQcHBQQTEykoEiowCgUIFxgIBAIEMBINCBAbGQcDFgIDCgsUFwYFBBIPCQICBwMEEg4DAhMTCQoJFXVTKF0DBAQDDxYUJS6PMRMIDTo8G5cSDgQEBQQGCRNesGsAAAMANwBiAdAB1AAXACAAPwAAASYjIgYHDgEHBhUUFhcWMzI2NzU0Jy4BJyYjIhUXFjcmJz4COwEyFxYVFA8BFxYXFhUUBw4BByMiJyY1NDc2ATohCAsvEhUlBgQwNC8lOUQENRIZBAQNBwoPBAFPBg4IAQIkKg0MDBkkFBIPEjc9EH5JLSBAAbAOIRMWRx0TFCk2EQ9DPw1bMBAPGwQBBggFAxQBAgINBAcIBAQSGC0qNC4hJx4BMyA5LzdqAAAAAAIANv/rAbUBwwARADsAAAEmJyMiDgEdARY7AT4BNTQnJic2MzIXFjMyFxYVFAcGDwIOAQcGFRQXHgEHBgcGIyInJjU0NxI3NjU0AREaIg8VCBUBFhFSXw4d3gcdHwICJ3BBMh8/hz4DAQMBAgkIAQYGIwgMEAkIARoIBAGfDAEE3x0FAQI/MRwbOjAKBQQ+LzUoGzUFAxYGNA0eAw8DAggICQEBCQgLCQgBbQoIDA0AAgA2/80BnwHYABUAPgAAASYjIgcGFRQXHgEzMjY3NjQmIyI1NCc2MhceARcWNzYzMhYVFAcGFRQGBwYiJyY1NDc+AT8BBw4BIyInJjU2AQccFiUWGxkKIgwoXwsCAwQXsRJMGBpBAgEVBwkKBwQGCQUGKgwJAQEIAQMbGysoKhhPAgHCCR8iPDgdCxNxOwgFAwsMJAYGBxwFBAEBDRUhOXwuQ2wDAwMDCgsJFdoVJhwcEgkfVmUAAAEANgCNAWoB0QAwAAATNjMyFx4CFRc3NjMyFxYVFAcGIyInJiMiBiMOAQcGBwYHDgErATU0NzY9ASYnJjZOBgwaCgMFBAIKHDg1LhcLBAcPHSUZAgQCDDUIBgMFEgoTERUHBQIBAQYB0AEIAxokAgsKGxoNBQMDARIXAQImCwguXiATDhATLSI+KV4DBAMAAAEANgBwAYcB6QA2AAATNjMyFxYVFAcGPwE2NTQmJyMiBhUUFxYXFhUUBwYjIiYnLgEnJjMyFxYzMjc2NTQnJicmNTQ25BQZSiAMEhkGAgMxGAEXHQwNKFgWEzopHh0gXgQDEA8kXz8PCAtRMgwMJQHjBiUNDA0EBwsDAwQPIgEsHxkaGSxeIRIMCgQKCy4GBBMyBQgMJFczGRoWHi8AAAABADgAfwHpAlkAPAAAATYzMhcWFRQHBhUUMzI3NjMyFxYrASIOAiMPAQYHBiMiNTQ3Njc+ATU0IyIHBiMiNTQ3Njc2PwE2Nz4BASYFDh0HBAcGAw8kIAstBQICBAQOEhgLSgoPCwcdLAMGBAMTBg1cMxMUnSoCAgUFBAQDBAJYAQQBEBc7PgMCAwIIBAEBAQNnqgsHDwQDCx4TvwgCDggGBxQGAwIrKwQmGwsAAQA2AHABcgG6ACwAAAEmMzYXHgEVFAcOAQcGIyInJjU0NzY3PgE3NjMyFRQHBhUUHgEzMjY3PgE1NAFbAwMBBgoGAQVSLBMgIRtJAgYIBgcHCBAgBQoMIwwRQBcXIQGwCQECAwkNDglOqRcKCyFtCxw1IhoPAgMIDCE4RzIqKjwmJ28lDwAAAAEANgBsAVgB0AAjAAABPgEzMhUGBwYHDgEiJyYnJicmNzYzMhceARcUFxYzPwE2NzYBMwoJBwsKCiYmEgwsCREwHwcIAgEjHgcIPAUBAQEEAQYUNAGrFw4CFhlah0IQCROfZQQGChAJCsUiAwQKBAINN48AAQA2AFEB9gGpAD0AABM2MzIXFhceAR8BMjc2NzYzMhceARcWMzI1Njc2Nz4BMzIWBwYHBgcGJy4BJyYvAQcGBwYHBiMiJyYnJicmPAohEQUMIQQKAgMCDh4WCxYKBwkVLhEFAQIRERMNCggHAwIxCgQGBhUTFxYjEgoKHwwFBQYVGxAUJRYGBQGhCAQIqBMxDQwpYxsNAwQmYiQBA0tNOCkSAgV8gDYGBAICEyAzNyARNE0pDQ0TGKdkCgkAAAAAAQA6ABMB0AHQAD4AABMmNTQzMhceATM+ATU0NjMyFjMWFzIVFAcGFRQWFxYVFAcGIyImJy4CIyIHDgEHBiMiJyY0MzI3PgE/AScmkwUeFAgKVwIFUh4QAgcBEgMBSzxYBw0EBhkXGSIHEgkBBRgOUhAYGgUOEQYFFBFlDyEQTgG6BQYLAwOOAmUEBQkBAgMBBVhHBAiLAwYPBQMEFjYKHQ4dElsUHwIDEBoWcxMoHIgAAAAAAQA0/7IBfgG+AC0AABM2MzIXFhceATMyPwEnJjU0NzYzMhUUAgcGDwIiBiMiNTQ3Nj8BJy4BJyYnJj0FGxwFBw8UPwQBIyENDBQUIh1bKAQTChkDDAIdEAQWCwsNUgwNCAkBuQUFBS03lWRhAwEEBQkKCA3+9mgJOyEBAQwJKws+HxYcySElCgsAAAABADkAPQGiAeMALwAAEzYzMhcWFAcGFRQGBwYXMzI3NjMyFRQHBgcGBwYiJjU0Nz4BNTQiBwYjIjU0Njcy1RIiJwsHCAZ+ERYBAze3BQkTAgNtoQoFIB8oLGsURDQeHRMnPAHhAgQDFBYUBAf6GiQBEwEGAQIDCQ0KBQkGA0dP3w0CBAQIBgIBAAAAAAAAEADGAAEAAAAAAAEABgAAAAEAAAAAAAIABwAGAAEAAAAAAAMAKQANAAEAAAAAAAQADgA2AAEAAAAAAAUADwBEAAEAAAAAAAYADQBTAAEAAAAAAAoAHABgAAMAAQQJAAEADAB8AAMAAQQJAAIADgCIAAMAAQQJAAMAUgCWAAMAAQQJAAQAHADoAAMAAQQJAAUAHgEEAAMAAQQJAAYAGgEiAAMAAQQJAAoAOAE8AAMAAQQJABAADAB8AAMAAQQJABEADgCIWWFlbCAxUmVndWxhckNhbGxpZ3JhcGhyIDogWWFlbCAxIFJlZ3VsYXIgOiAxNi0wNi0yMDI0WWFlbCAxIFJlZ3VsYXJWZXJzaW9uIDAwMS4wMDFZYWVsMS1SZWd1bGFyQ3JlYXRlZCB3aXRoIENhbGxpZ3JhcGhyLmNvbQBZAGEAZQBsACAAMQBSAGUAZwB1AGwAYQByAEMAYQBsAGwAaQBnAHIAYQBwAGgAcgAgADoAIABZAGEAZQBsACAAMQAgAFIAZQBnAHUAbABhAHIAIAA6ACAAMQA2AC0AMAA2AC0AMgAwADIANABZAGEAZQBsACAAMQAgAFIAZQBnAHUAbABhAHIAVgBlAHIAcwBpAG8AbgAgADAAMAAxAC4AMAAwADEAWQBhAGUAbAAxAC0AUgBlAGcAdQBsAGEAcgBDAHIAZQBhAHQAZQBkACAAdwBpAHQAaAAgAEMAYQBsAGwAaQBnAHIAYQBwAGgAcgAuAGMAbwBtAAAAAgAAAAAAAP+1ADIAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAQACAQIAAwAEAAUACQAKAAsADAAOABEAEgATABQAFQAWABcAGAAZABoAGwAcAB0AIAAiACQAJQAmACcAKAApACoAKwAsAC0ALgAvADAAMQAyADMANAA1ADYANwA4ADkAOgA7ADwAPQBEAEUARgBHAEgASQBKAEsATABNAE4ATwBQAFEAUgBTAFQAVQBWAFcAWABZAFoAWwBcAF0BAwJDUgRuYnNwAAAAAQAB//8ADwAAAAEAAAAA") format("truetype"); font-display: block; }
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0a0a0a);
+  --ink: light-dark(#0a0a0a, #f2f2f2);
+  --mute: light-dark(#6e6e6e, #929292);
+  --line: light-dark(#e6e6e6, #2a2a2a);
+  --f: "neue-haas-grotesk-display", "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hand: "Yael Hand", "Segoe Print", cursive;
+  --pad: max(5vw, 20px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --float: 0 24px 50px -22px rgba(0, 0, 0, .35), 0 2px 8px rgba(0, 0, 0, .06);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--f); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+img, video { display: block; max-width: 100%; }
+
+/* ---------- top bar ---------- */
+.hbar { position: absolute; inset: 0 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); font-size: 14px; z-index: 5; }
+.hbar .brand { font-weight: 500; }
+.hbar nav { display: flex; gap: 24px; color: var(--mute); }
+.hbar nav a:hover { color: var(--ink); }
+
+
+/* ---------- the one screen ---------- */
+.stage { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: clamp(84px, 11vh, 110px) var(--pad) 28px; }
+.top { position: relative; }
+.hero { transition: opacity .5s; }
+.hero h1 { font-size: clamp(52px, min(6.2vw, 13vh), 112px); line-height: .9; letter-spacing: -.055em; font-weight: 500; margin: 0; white-space: nowrap; }
+.hero .about { font-size: clamp(17px, min(1.6vw, 2.9vh), 23px); line-height: 1.35; letter-spacing: -.01em; margin-top: clamp(14px, 2.4vh, 24px); max-width: 24em; }
+
+/* the globe: top, centered; hover shows where I'm from */
+.origin { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; }
+.globe { all: unset; position: relative; width: 96px; height: 96px; cursor: pointer; border-radius: 50%; transition: width .6s var(--ease), height .6s var(--ease); }
+.globe canvas { width: 100%; height: 100%; border-radius: 50%; }
+.globe:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.origin.open .globe { width: min(240px, 28vh); height: min(240px, 28vh); }
+.top:has(.origin.open) .hero { opacity: .08; }
+.gl-hint { font-size: 12px; color: var(--mute); margin-top: 6px; transition: opacity .3s; }
+.gl-cap { list-style: none; margin: 8px 0 0; padding: 0; display: flex; gap: 18px; font-size: 14px; font-weight: 500; }
+.gl-cap li { opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--ease); }
+.gl-cap li:nth-child(2) { transition-delay: .08s; } .gl-cap li:nth-child(3) { transition-delay: .16s; }
+.gl-cap small { display: block; font-size: 11px; font-weight: 400; color: var(--mute); }
+.origin.open .gl-cap li { opacity: 1; transform: none; }
+.origin.open .gl-hint { opacity: 0; }
+.origin.no-globe .globe { display: none; }
+.origin.no-globe .gl-cap li { opacity: 1; transform: none; }
+
+.tlabel { font-size: 13px; color: var(--mute); margin: auto 0 18px; padding-top: clamp(20px, 4vh, 48px); }
+
+/* ---------- the three things: no boxes, visuals float ---------- */
+.traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 72px); align-items: end; }
+.trait .vis { position: relative; height: clamp(170px, 30vh, 300px); }
+.trait .cap { margin-top: 18px; }
+.trait h2 { font-size: 20px; font-weight: 500; letter-spacing: -.02em; margin: 0; }
+.trait .cap p { font-size: 14px; color: var(--mute); margin-top: 2px; max-width: 26em; }
+@keyframes bob { 50% { translate: 0 -6px; } }
+
+/* 1. I ship code: Slack messages floating like cards on a desk */
+.pr { position: absolute; margin: 0; left: var(--x); top: var(--y); width: 82%; border-radius: 10px; background: #fff; box-shadow: var(--float);
+  transform: rotate(var(--r)); animation: bob 6s ease-in-out var(--d) infinite; transition: transform .6s var(--ease); }
+.pr img { width: 100%; border-radius: 10px; }
+.pr.live { width: 56%; }
+
+
+/* 2. I think in systems: the animation floats; a quiet label explains it on hover */
+.vid .frame { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; box-shadow: var(--float); animation: bob 7s ease-in-out -2s infinite; background: #fff; }
+.vid video { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.vid .hint { position: absolute; top: 12px; right: 12px; font-size: 12px; background: rgba(255, 255, 255, .92); color: #0a0a0a; border-radius: 99px; padding: 3px 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, .1); transition: opacity .3s; }
+.vid .explain { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(255, 255, 255, .96); color: #0a0a0a; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.4;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .25); opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .5s var(--ease); }
+.vid:hover .explain, .vid:focus-within .explain { opacity: 1; transform: none; }
+.vid:hover .hint, .vid:focus-within .hint { opacity: 0; }
+.vid:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 16px; }
+
+/* 3. I think in product: the case study itself, peeking in from the right edge */
+.casev { overflow: visible; }
+.case { position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% + var(--pad) + 140px); overflow: hidden;
+  background: #fff; color: var(--ink); border-radius: 22px; display: grid; grid-template-rows: minmax(0, 1fr) auto; text-decoration: none;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .35), 0 0 0 1px rgba(0, 0, 0, .08); transform: rotate(-2deg); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.case-img { display: block; overflow: hidden; background: #eef3f8; border-bottom: 1px solid rgba(0, 0, 0, .06); }
+.case-img img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; transition: transform .8s var(--ease); }
+.case-t { display: flex; flex-direction: column; padding: 18px 24px 22px; }
+.case .badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #31690B; background: #E4FFC7; border-radius: 99px; padding: 3px 10px; font-weight: 600; margin-bottom: 10px; }
+.case .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.case .k { font-size: 13px; color: var(--mute); }
+.case b { font-size: clamp(36px, 3.6vw, 56px); line-height: .9; letter-spacing: -.05em; font-weight: 500; margin-top: 4px; }
+.case p { font-size: 14px; color: var(--mute); margin-top: 8px; max-width: 20em; }
+/* a clear button: this card opens */
+.case .cta { align-self: flex-start; margin-top: 14px; font-size: 14px; font-weight: 500; display: inline-flex; gap: 8px; background: var(--ink); color: #fff; border-radius: 99px; padding: 9px 16px; }
+.case .cta i { font-style: normal; transition: transform .4s var(--ease); }
+.case:hover, .case:focus-visible { transform: rotate(-1deg) translateX(-14px); box-shadow: 0 40px 70px -24px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .1); }
+.case:hover .case-img img { transform: scale(1.03); }
+.case:hover .cta i { transform: translateX(5px); }
+
+/* opening the case study: the black card fills the screen */
+.wipe { position: fixed; z-index: 20; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); border-radius: 22px; pointer-events: none; }
+
+/* ---------- phones and narrow screens: one column ---------- */
+@media (max-width: 900px) {
+  .hbar nav a:first-child { display: none; }
+  .stage { padding-top: 24px; }
+  .top { grid-template-columns: 1fr; gap: 28px; }
+  .hero h1 { white-space: normal; }
+  .origin { position: relative; left: auto; top: auto; transform: none; align-items: flex-start; }
+  .traits { grid-template-columns: 1fr; gap: 56px; }
+  .trait .vis { height: 240px; }
+  .case { width: 100%; transform: none; }
+  .case:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr, .vid .frame { animation: none; }
+  * { transition-duration: .01s !important; }
+}
+
+/* "Hola!" in Yael's handwriting, bold */
+.hola { font-family: var(--hand); font-weight: 400; letter-spacing: 0; -webkit-text-stroke: .045em currentColor; paint-order: stroke fill; display: inline-block; transform: rotate(-3deg); font-size: 1.12em; margin-right: .08em; }
+.gl-cap .flag { font-size: 1.1em; }
+
+/* body text: the Text cut of Neue Haas Grotesk (built for reading, sturdier than Display at small sizes); headings keep Display */
+:root { --ft: "neue-haas-grotesk-text", "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk Text", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+body { font-family: var(--ft); }
+h1, h2, h3, .chap-t, .statement, .stats b, .metric b, .lede, .ol-in h1, .ol-t h2, .trio b, .rd b, .q p, .job b, .rel-n b, .ln-wl b, .flow-svg text, .venn text { font-family: var(--f); }
+
+/* back to one font for everything: Neue Haas Grotesk Display */
+body { font-family: var(--f); }
+
+/* ============================================================
+   LAYOUT B: me on the left, the one case study on the right
+   ============================================================ */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(32px, 5vw, 88px); align-items: stretch; height: 100svh; min-height: 640px; padding-bottom: clamp(24px, 4vh, 44px); }
+.split .left { display: flex; flex-direction: column; min-height: 0; }
+.split .hero h1 { font-size: clamp(48px, min(5.2vw, 11vh), 96px); }
+.split .origin { left: auto; right: 0; top: -14px; transform: none; }
+.split .origin.open .globe { width: min(200px, 24vh); height: min(200px, 24vh); }
+.split .proof { margin-top: auto; }
+.split .tlabel { margin: 0 0 14px; padding-top: 0; }
+.split .traits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); }
+.split .trait .vis { height: clamp(120px, 20vh, 190px); }
+.split .trait .cap { margin-top: 12px; }
+.split .trait h2 { font-size: 16px; }
+.split .trait .cap p { font-size: 13px; }
+.split .vid .hint { font-size: 11px; top: 8px; right: 8px; }
+.split .vid .explain { font-size: 12px; padding: 9px 11px; }
+
+/* the case study: the biggest, clearest thing on the page */
+.split .right { position: relative; min-height: 0; padding-top: 6px; }
+.split .case { position: relative; inset: auto; width: 100%; height: 100%; transform: none; border-radius: 24px; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .4), 0 0 0 1px rgba(0, 0, 0, .08); }
+.split .case:hover, .split .case:focus-visible { transform: translateY(-6px); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .1); }
+.split .case-t { padding: clamp(18px, 2.6vh, 28px) clamp(22px, 2.2vw, 34px) clamp(22px, 3vh, 32px); }
+.case-top { display: flex; align-items: center; gap: 10px; }
+.split .case .badge { margin: 0; }
+.split .case .k { font-size: 14px; }
+.split .case b { font-size: clamp(48px, min(5vw, 9vh), 84px); margin-top: 6px; }
+.split .case p { font-size: clamp(15px, 1.15vw, 17px); color: var(--ink); max-width: 30em; margin-top: 10px; line-height: 1.4; }
+.case .meta { display: flex; gap: 18px; margin-top: 12px; font-size: 13px; color: var(--mute); }
+.case .meta span + span::before { content: "·"; margin-right: 18px; }
+.split .case .cta { margin-top: 18px; font-size: 15px; padding: 11px 20px; }
+
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; height: auto; min-height: 0; }
+  .split .origin { right: auto; }
+  .split .proof { margin-top: 40px; order: 2; }
+  .split .right { height: 70vh; order: -1; }
+  .split .traits { grid-template-columns: 1fr; }
+}
+/* globe sits under the intro, in the open space */
+.split .origin { position: relative; left: auto; right: auto; top: auto; transform: none; align-items: flex-start; margin-top: clamp(20px, 4vh, 40px); }
+.split .origin .gl-cap { margin-top: 10px; }
+.split .top:has(.origin.open) .hero { opacity: 1; }
+@media (max-width: 900px) {
+  .split { padding-top: 84px; gap: 36px; }
+  .split .left { display: contents; }
+  .split .top { order: 1; }
+  .split .right { order: 2; height: 78vh; }
+  .split .proof { order: 3; margin-top: 8px; }
+  .split .origin { margin-top: 20px; }
+}
+/* Peek cover: the Explore grid, full of products */
+.case-img.is-vid { background: #fff; }
+.case-img.is-vid video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: transform .8s var(--ease); }
+.case:hover .case-img.is-vid video { transform: scale(1.03); }
+.case-img.is-vid { background: #f2f2f0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 18px 18px 0; }
+.case-img.is-vid video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 14px 14px 0 0; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.case-img.is-vid video:nth-child(2) { transform: translateY(-8px); }
+.case:hover .case-img.is-vid video { transform: none; }
+/* Peek cover: her Explore recording */
+.case-img.is-cover { background: #fff; }
+.case-img.is-cover video { width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; transition: transform .8s var(--ease); }
+.case:hover .case-img.is-cover video { transform: scale(1.03); }
+.case-img.is-cover video { object-position: 0 0; }
+/* the case study owns the whole right half: edge to edge, no card */
+@media (min-width: 901px) {
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split .right { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; padding: 0; }
+  .split .case, .split .case:hover, .split .case:focus-visible { border-radius: 0; box-shadow: none; transform: none; border-left: 1px solid var(--line); }
+  .split .case-img { border-bottom: 1px solid var(--line); }
+  .split .case-img.is-cover video { padding-top: 64px; background: #fff; }
+  .split .case-t { padding: clamp(24px, 4vh, 44px) var(--pad) clamp(28px, 5vh, 52px) clamp(28px, 3.4vw, 56px); }
+}
+
+/* PR screenshots: still at rest; on hover they open out like petals, a little bigger */
+.pr { animation: none; transition: translate .7s cubic-bezier(.2, .8, .2, 1), rotate .7s cubic-bezier(.2, .8, .2, 1), scale .7s cubic-bezier(.2, .8, .2, 1); }
+.pr { transition: translate .6s cubic-bezier(.2, .8, .2, 1), rotate .6s cubic-bezier(.2, .8, .2, 1), scale .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
+.prs:hover .pr { --sx: -14px; translate: var(--sx) calc(var(--o) * 16px - 16px); rotate: calc(var(--r) * 2.2); scale: 1.08; }
+.prs:hover .pr:nth-child(even) { --sx: 22px; }
+.prs .pr:hover { scale: 1.34; rotate: calc(var(--r) * .5); z-index: 20 !important; box-shadow: 0 30px 60px -24px rgba(0,0,0,.35), 0 2px 10px rgba(0,0,0,.08); }
+.prs { z-index: 5; }
+
+/* Peek cover: the still composition, framed on the phones */
+.case-img:has(img[src*="peek-cover-v5"]) { background: #fff; padding: 84px 0 0; border-bottom: 0; }
+.case-img img[src*="peek-cover-v5"] { object-fit: cover; object-position: 50% 50%; }
+
+/* ============================================================
+   LAYOUT C: one screen. Me on top, then what I bring (left) and the work (right)
+   ============================================================ */
+@media (min-width: 901px) {
+  .hb { height: 100svh; min-height: 620px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(20px, 4vh, 44px); padding: clamp(80px, 11vh, 104px) var(--pad) clamp(24px, 4vh, 40px); overflow: hidden; }
+  .hb-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 88px); min-height: 0; }
+  .hb-col { display: flex; flex-direction: column; min-height: 0; }
+  .hb .traits { flex: 1; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: clamp(20px, 2.4vw, 40px); align-items: stretch; }
+  .hb .trait { display: flex; flex-direction: column; min-height: 0; }
+  .hb .trait .vis { flex: 1; min-height: 0; height: auto; }
+  .hb-case { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .hb .hb-media { flex: 1; min-height: 0; aspect-ratio: auto; }
+}
+.hb-hero { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.hb .hero h1 { font-size: clamp(52px, min(6.4vw, 12vh), 112px); white-space: nowrap; }
+.hb .hero .about { font-size: clamp(17px, min(1.5vw, 2.6vh), 23px); max-width: 30em; margin-top: clamp(10px, 1.8vh, 18px); }
+.hb .origin { position: relative; left: auto; top: auto; transform: none; align-items: center; flex-shrink: 0; }
+.hb .origin .globe { width: clamp(72px, 11vh, 104px); height: clamp(72px, 11vh, 104px); }
+.hb .origin.open .globe { width: clamp(140px, 22vh, 200px); height: clamp(140px, 22vh, 200px); }
+.hb .top:has(.origin.open) .hero { opacity: 1; }
+/* section labels: quiet, same voice as the rest of the site */
+.hb-h { font-size: 13px; color: var(--mute); margin: 0 0 clamp(12px, 2vh, 18px); }
+.hb .trait .cap { margin-top: 14px; }
+.hb .trait h2 { font-size: 18px; }
+.hb .trait .cap p { font-size: 13.5px; color: var(--ink); margin-top: 2px; }
+/* the case study: one big image, the name and a button underneath. No card */
+.hb-case { position: relative; inset: auto; width: 100%; transform: none; overflow: visible; background: none; border-radius: 0; box-shadow: none; }
+.hb-case:hover, .hb-case:focus-visible { transform: none; box-shadow: none; }
+.hb .hb-media { display: block; border-radius: 20px; overflow: hidden; background: #F2F2F4; border: 0; aspect-ratio: 1120 / 960; }
+.hb .hb-media video, .hb .hb-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform .8s var(--ease); }
+.hb-case:hover .hb-media video { transform: scale(1.02); }
+.hb .case-t { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; padding: clamp(14px, 2vh, 20px) 0 0; }
+.hb .case b { display: block; font-size: clamp(34px, min(3.4vw, 6vh), 56px); margin: 0; }
+.hb .case p { font-size: 14px; color: var(--ink); max-width: 30em; margin-top: 6px; line-height: 1.4; }
+.hb .case .cta { flex-shrink: 0; margin: 0; font-size: 15px; padding: 11px 20px; }
+@media (max-width: 900px) {
+  .hb { padding-top: 84px; }
+  .hb-hero { flex-direction: column; align-items: flex-start; }
+  .hb .hero h1 { white-space: normal; }
+  .hb-cols { display: flex; flex-direction: column; gap: 48px; margin-top: 40px; }
+  .hb-work { order: -1; }
+  .hb .traits { grid-template-columns: 1fr; gap: 48px; }
+  .hb .trait .vis { height: 240px; }
+  .hb .case-t { flex-direction: column; align-items: flex-start; }
+}
+.hb .hb-media video, .hb .hb-media img { object-fit: cover; object-position: 50% 50%; }
+.hb .trait .cap { min-height: 4.6em; }
+.hb .trait .cap p { min-height: 2.8em; }
+.hb .trait .cap p { min-height: 4.65em; }
+
+/* ============================================================
+   REFINE (Dec 4): same content, calmer structure
+   left: name, about, origin row, then a ruled "what I bring" block
+   right: the case study framed inside its column, divided by a hairline
+   ============================================================ */
+@media (min-width: 901px) {
+  .split .hero .about { max-width: 22em; font-size: clamp(18px, min(1.6vw, 2.8vh), 24px); line-height: 1.35; }
+  /* origin: the globe with the three places beside it, always visible */
+  .split .origin { flex-direction: row; align-items: center; gap: 22px; margin-top: clamp(24px, 4.4vh, 44px); }
+  .split .origin .globe, .split .origin.open .globe { width: clamp(76px, 11vh, 104px); height: clamp(76px, 11vh, 104px); }
+  .split .origin .gl-hint { display: none; }
+  .split .origin .gl-cap { margin: 0; gap: 22px; }
+  .split .origin .gl-cap li { opacity: 1; transform: none; font-size: 15px; }
+  /* what I bring: a hairline, a small spaced label, visuals sitting on soft panels */
+  .split .proof { border-top: 1px solid var(--line); padding-top: clamp(16px, 2.6vh, 26px); }
+  .split .tlabel { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin: 0 0 clamp(12px, 2vh, 18px); }
+  .split .trait .vis { background: #F4F4F2; border-radius: 12px; }
+  .split .trait .vid .frame { inset: 12px; }
+  .split .trait .prs .pr { width: 72%; margin: 10px 0 0 10px; }
+  .split .trait h2 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .split .trait .cap p { color: var(--mute); }
+  /* the case study: framed inside the right column, a hairline divides the two halves */
+  .split .right { padding: 84px var(--pad) clamp(28px, 4.4vh, 44px) clamp(32px, 3.4vw, 56px); border-left: 1px solid var(--line); }
+  .split .case, .split .case:hover, .split .case:focus-visible { border-left: 0; background: none; }
+  .split .case-img { border: 0; border-radius: 14px; background: #F4F4F2; }
+  .split .case-img:has(img[src*="peek-cover-v5"]) { padding: 0; }
+  .split .case-t { padding: clamp(18px, 3vh, 30px) 0 0; }
+  .split .case .k { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+}
+@media (min-width: 901px) { .split .trait .prs .pr.live { width: 46%; left: 48%; } }
+
+/* ============================================================
+   CLEANUP (Dec 4): one visual language. Soft gray panels, no lines, no capitals
+   where I'm from joins the things I bring: three items, same shape
+   ============================================================ */
+@media (min-width: 901px) {
+  .split .proof { border-top: 0; padding-top: 0; }
+  .split .tlabel, .split .case .k { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--mute); }
+  .split .right { border-left: 0; }
+  .split .case, .split .case:hover, .split .case:focus-visible { border-left: 0; }
+  .split .traits.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); }
+  .split .trait .vis { height: clamp(130px, 22vh, 210px); background: #F3F3F4; border-radius: 14px; }
+  .split .trait h2 { font-size: 16px; font-weight: 500; }
+  .split .trait .cap p { font-size: 13px; color: var(--mute); }
+  /* where I'm from: the globe alone, centered in its panel */
+  .split .trait .vis.origin { position: relative; display: grid; place-items: center; margin: 0; flex-direction: column; }
+  .split .trait .vis.origin .globe, .split .trait .vis.origin.open .globe { width: 72%; height: auto; aspect-ratio: 1; max-width: 170px; }
+  /* PRs and billing sit inside their panels */
+  .split .trait .prs .pr { width: 78%; margin: 8px 0 0 8px; }
+  .split .trait .prs .pr.live { width: 54%; left: 40%; }
+  .split .trait .vid .frame { inset: 10px; }
+  .split .vid .hint { display: none; }
+  /* Peek: the same calm gray panel as the case study cover */
+  .split .case-img.is-cover { background: #F2F2F4; border-radius: 14px; }
+  .split .case-img.is-cover video { padding: 0; object-fit: cover; object-position: 50% 50%; background: #F2F2F4; }
+}
+@media (min-width: 901px) {
+  .split .traits.three { align-items: start; }
+  .split .trait .vis { height: clamp(150px, 26vh, 240px); }
+  .split .vid .frame { animation: none; }
+  .split .trait .cap p { min-height: 3.1em; }
+  .split .case-img.is-cover video { object-fit: contain; }
+}
+@media (min-width: 901px) { .split .case-img.is-cover video { object-fit: cover; object-position: 50% 50%; } }
+
+/* ============================================================
+   EDITORIAL (Dec 4): no boxes, no rounded panels. Type leads, the work bleeds to the edges
+   ============================================================ */
+@media (min-width: 901px) {
+  /* left: the visuals float on the page itself */
+  .split .trait .vis { background: none; border-radius: 0; height: clamp(150px, 25vh, 240px); }
+  .split .trait .vis.origin .globe, .split .trait .vis.origin.open .globe { width: auto; height: 100%; max-width: none; }
+  .split .trait .vis.origin { place-items: center start; }
+  .split .trait .prs .pr { margin: 0; width: 84%; }
+  .split .trait .prs .pr.live { width: 58%; left: 38%; }
+  .split .trait .vid .frame { inset: 0; border-radius: 6px; }
+  .split .trait h2 { font-size: 19px; font-weight: 500; letter-spacing: -.02em; }
+  .split .trait .cap p { font-size: 14px; }
+  .split .tlabel { font-size: 14px; }
+  /* right: the case study runs edge to edge, top to bottom of its image */
+  .split .right { padding: 0; }
+  .split .case-img, .split .case-img.is-cover { border-radius: 0; background: #F2F2F4; }
+  .split .case-img.is-cover video { padding-top: 40px; }
+  .split .case-t { padding: clamp(24px, 4vh, 44px) var(--pad) clamp(28px, 5vh, 52px) clamp(28px, 3.4vw, 56px); }
+  .split .case .k { font-size: 14px; }
+}
+@media (min-width: 901px) { .split .trait .vis.origin .globe, .split .trait .vis.origin.open .globe { height: 82%; } .split .case-img.is-cover video { object-fit: contain; } }
+/* the top bar sits on white, and the Peek image starts below it */
+.hbar { background: var(--bg); }
+@media (min-width: 901px) {
+  .split .right { top: 64px; }
+  .split .case-img.is-cover video { padding-top: 0; }
+}
+@media (min-width: 901px) { .split .trait .vis { height: clamp(120px, 21vh, 230px); } .split .tlabel { margin-top: clamp(16px, 3vh, 32px); } }
+
+/* ============================================================
+   LAYOUT D: the name sits big at the bottom left; the work fans out above it like cards pulled from a deck
+   ============================================================ */
+.fanp { position: relative; height: 100svh; min-height: 640px; padding: 0; overflow: hidden; }
+.fan-intro { position: absolute; left: var(--pad); bottom: clamp(20px, 4vh, 44px); z-index: 2; }
+.fan-intro h1 { margin: 0; font-size: clamp(72px, min(10vw, 17vh), 176px); line-height: .86; letter-spacing: -.06em; font-weight: 500; }
+.fan-intro .about { max-width: 25em; font-size: clamp(15px, min(1.2vw, 2.2vh), 19px); line-height: 1.4; margin: 0 0 clamp(16px, 3vh, 32px); }
+.fan { position: absolute; inset: 0; }
+/* each card: placed along an arc that sweeps down to the right */
+.fan-i { position: absolute; margin: 0; display: block; color: var(--ink); transform: rotate(var(--r)); transform-origin: 50% 100%; transition: transform .7s var(--ease); }
+.fan-card { display: block; overflow: hidden; background: #fff; border-radius: 10px; box-shadow: 0 30px 60px -26px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.06); }
+.fan-card video, .fan-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fan-cap { display: block; margin-top: 12px; font-size: 13px; line-height: 1.35; color: var(--mute); max-width: 22em; }
+.fan-cap b { color: var(--ink); font-weight: 500; }
+.fan-cap i { font-style: normal; color: var(--ink); display: inline-block; transition: transform .4s var(--ease); }
+/* Peek: the biggest card, the one to open */
+.fan-case { left: 34%; top: 11%; width: clamp(300px, 30vw, 470px); --r: -6deg; z-index: 4; }
+.fan-case .fan-card { aspect-ratio: 1120 / 960; background: #F2F2F4; }
+.fan-case .fan-cap b { font-size: 15px; }
+.fan-case:hover { transform: rotate(-3deg) translateY(-8px); }
+.fan-case:hover .fan-cap i { transform: translateX(5px); }
+/* I ship code: a small stack of Slack messages */
+.fan-pr { left: 64%; top: 13%; width: clamp(200px, 17vw, 280px); --r: 7deg; z-index: 3; }
+.fan-pr .fan-card { background: none; box-shadow: none; overflow: visible; display: grid; }
+.fan-pr .fan-card img { grid-area: 1 / 1; height: auto; border-radius: 10px; background: #fff; box-shadow: 0 24px 50px -22px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.06); transition: transform .6s var(--ease); }
+.fan-pr .fan-card img:nth-child(1) { transform: translate(0, 0) rotate(0); z-index: 3; }
+.fan-pr .fan-card img:nth-child(2) { transform: translate(-10px, 34px) rotate(-4deg); z-index: 2; }
+.fan-pr .fan-card img:nth-child(3) { transform: translate(14px, 70px) rotate(3deg); z-index: 1; }
+.fan-pr:hover .fan-card img:nth-child(2) { transform: translate(-26px, 60px) rotate(-7deg); }
+.fan-pr:hover .fan-card img:nth-child(3) { transform: translate(30px, 124px) rotate(6deg); }
+.fan-pr .fan-cap { margin-top: 96px; }
+/* I think in systems: the billing page */
+.fan-sys { left: 72%; top: 47%; width: clamp(220px, 19vw, 300px); --r: 16deg; z-index: 2; }
+.fan-sys .fan-card { aspect-ratio: 16 / 11; }
+.fan-sys .fan-card video { object-position: top left; }
+/* where I'm from: the globe, last in the sweep */
+.fan-geo { left: 56%; top: 66%; width: clamp(120px, 11vw, 170px); --r: 0deg; z-index: 1; position: absolute; display: block; transform: none; }
+.fan-geo .globe { width: 100%; height: auto; aspect-ratio: 1; }
+.fan-geo.open .globe { width: 100%; height: auto; }
+.fan-geo .fan-cap { max-width: 14em; }
+.fan-i:hover { z-index: 6; }
+@media (max-width: 900px) {
+  .fanp { height: auto; overflow: visible; padding: 84px var(--pad) 40px; display: flex; flex-direction: column; gap: 40px; }
+  .fan, .fan-intro { position: static; }
+  .fan { display: flex; flex-direction: column; gap: 40px; }
+  .fan-i { position: static; width: 100% !important; transform: none !important; }
+  .fan-intro { order: -1; }
+}
+/* D, tuned: only the cards tilt; captions stay straight and readable */
+.fan-i, .fan-case:hover { transform: none; }
+.fan-card { transform: rotate(var(--r)); transition: transform .7s var(--ease), box-shadow .7s var(--ease); }
+.fan-i:hover .fan-card { transform: rotate(calc(var(--r) * .4)) translateY(-8px); }
+.fan-intro .about { max-width: 22em; }
+.fan-case { left: 40%; top: 11%; width: clamp(280px, min(29vw, 50vh), 460px); --r: -4deg; }
+.fan-pr { left: 70%; top: 12%; width: clamp(180px, 15vw, 250px); --r: 7deg; }
+.fan-pr .fan-card img:nth-child(3) { display: none; }
+.fan-pr .fan-card img:nth-child(2) { transform: translate(-12px, 30px) rotate(-4deg); }
+.fan-pr:hover .fan-card img:nth-child(2) { transform: translate(-24px, 56px) rotate(-7deg); }
+.fan-pr .fan-cap { margin-top: 64px; }
+.fan-sys { left: 75%; top: 43%; width: clamp(200px, 17vw, 280px); --r: 14deg; }
+.fan-geo { left: 66%; top: 70%; width: clamp(96px, 8vw, 130px); }
+.fan-geo .fan-cap { width: 15em; max-width: none; }
+.fan-sys .fan-cap { margin-top: 34px; }
+
+/* Dec 5: keep "Peek case study" in the top bar on small screens too */
+@media (max-width: 900px) {
+  .hbar nav a:first-child, #bar nav a:first-child { display: inline !important; }
+  .hbar nav, #bar nav { gap: 16px !important; }
+}
+@media (max-width: 420px) {
+  .hbar, #bar { font-size: 13px !important; }
+  .hbar nav, #bar nav { gap: 12px !important; }
+}
+.hbar a, #bar a { white-space: nowrap; }
+@media (max-width: 420px) { .hbar a, #bar a, #bar nav a { font-size: 13px !important; } .hbar, #bar { gap: 14px; } }
