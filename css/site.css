@@ -512,7 +512,7 @@ kbd { font: inherit; font-size: 11px; border: 1px solid var(--line); border-radi
 .brandv { position: relative; }
 .brandv .fig-browser .browser { max-height: 62vh; }
 .em-row { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; margin: -18% 4% 0; }
-.em-c .shot { aspect-ratio: 9 / 14; overflow: hidden; border-radius: 10px; background: var(--bg); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .35); }
+.em-c .shot { aspect-ratio: 9 / 19.5; overflow: hidden; border-radius: 10px; background: var(--bg); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .35); }
 .em-c .shot .m { width: 100%; height: 100%; object-fit: cover; object-position: top; box-shadow: none; }
 .em-c figcaption { color: var(--ink); font-weight: 500; }
 .beats .em-c[data-in] { transition-delay: calc(var(--k) * 90ms); }
@@ -575,7 +575,7 @@ kbd { font: inherit; font-size: 11px; border: 1px solid var(--line); border-radi
 .slides .brandv .fig-browser .browser { max-height: none; }
 .slides .brandv .fig-browser .browser .m { height: 42vh; width: 100%; object-fit: cover; object-position: top; }
 .slides .brandv .em-row { margin: -14vh 6% 0; }
-.slides .brandv .em-c .shot { aspect-ratio: auto; height: 24vh; }
+.slides .brandv .em-c .shot { aspect-ratio: 9 / 19.5; height: 24vh; }
 .slides .compare { margin-right: 64px; }
 
 /* ============================================================
