@@ -148,6 +148,11 @@ body.othp .dots,body.othp .hint{display:none}
 .oth .nst video,.oth .nst .ovp{width:100%}
 .oth .nst span{position:absolute;bottom:0;transform:translateX(-50%);font-size:15px;text-align:center;white-space:nowrap}
 .oth .nband{margin:120px calc(-1*max(5vw,20px));padding:8px max(5vw,20px) 40px}
+/* Dec 6: the Integrated platform band goes black. Its video and both screenshots were shot
+   on black, so against a white page they read as dark rectangles cut out of nothing. Giving
+   the band the same black lets the mockups sit in it instead of on top of it. */
+.oth .nband.inv{background:#0a0a0a;color:#f2f2f2;padding-bottom:24px}
+.oth .nband.inv .npill{border-color:#f2f2f2}
 .oth .nband .ndv{margin:96px 0}
 .oth .ncap{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
 .oth .ncap p{font-size:15px}
