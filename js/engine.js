@@ -32,7 +32,7 @@
       return '<div class="ph ' + cls + '"><span>Image to replace</span><small>' + esc(m.placeholder) + '</small></div>';
     }
     if (isVideo(m.src)) {
-      return '<video class="' + cls + '" src="' + m.src + '"' + (m.poster ? ' poster="' + m.poster + '" preload="auto"' : ' preload="metadata"') + ' muted loop playsinline aria-label="' + esc(m.alt) + '" data-autoplay></video>';
+      return '<video class="' + cls + '" src="' + m.src + '"' + (m.poster ? ' poster="' + m.poster + '" preload="auto"' : ' preload="none"') + ' muted loop playsinline aria-label="' + esc(m.alt) + '" data-autoplay></video>';
     }
     return '<img class="' + cls + '" src="' + m.src + '" alt="' + esc(m.alt) + '" loading="lazy" decoding="async">';
   }
@@ -459,7 +459,7 @@
       '<h1>' + s.title + '</h1><p class="cv2-lede">' + s.lede + '</p>' +
       '<div class="cv2-body">' + s.body.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
       '<div class="cv2-facts">' + facts + '</div>' +
-      '</div><div class="cv2-v">' + (s.visual.type === 'pk' ? '<span class="cpk" role="img" aria-label="' + s.visual.alt + '"><span class="cpk-desk"><span class="cpk-bar"><i></i><i></i><i></i></span><img src="media/home/desk-explore.webp" alt=""></span><span class="cpk-ph c1"><video src="media/home/ph-looking.mp4" poster="media/home/ph-looking.jpg" muted loop playsinline autoplay preload="auto"></video></span><span class="cpk-ph c2"><img src="media/home/ph-found.webp" alt=""></span><span class="cpk-ph c3"><img src="media/home/ph-review.webp" alt=""></span></span>' : media(s.visual, 'm')) + '</div></div>';
+      '</div><div class="cv2-v">' + (s.visual.type === 'pk' ? '<span class="cpk" role="img" aria-label="' + s.visual.alt + '"><span class="cpk-desk"><span class="cpk-bar"><i></i><i></i><i></i></span><img src="media/home/desk-explore.webp" alt="" fetchpriority="high"></span><span class="cpk-ph c1"><video src="media/home/ph-looking.mp4" poster="media/home/ph-looking.jpg" muted loop playsinline autoplay preload="auto"></video></span><span class="cpk-ph c2"><img src="media/home/ph-found.webp" alt=""></span><span class="cpk-ph c3"><img src="media/home/ph-review.webp" alt=""></span></span>' : media(s.visual, 'm')) + '</div></div>';
   };
   S.split = function (s) { return '<div class="inner split"><div class="txt">' + textBlock(s) + (s.points ? '<div class="trio">' + s.points.map(function (it) { return '<div data-r><b>' + it.t + '</b><p>' + it.d + '</p></div>'; }).join('') + '</div>' : '') + '</div><div class="vis">' + vis(s.visual) + metricHTML(s.metric) + '</div></div>'; };
   /* "after": a second set of words that takes over the same spot on a later beat */
@@ -975,5 +975,14 @@
   ST.sort(); ST.refresh();
   if (document.readyState !== 'complete') window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
   };
-  requestAnimationFrame(function () { setTimeout(startMotion, 0); });
+  /* Dec 6: GSAP is deferred so the page is built and drawn first; before, every script had to
+     arrive before anything appeared, which on a slow connection looked like the page was stuck.
+     So wait for it rather than giving up on the first try. Ten seconds, then let it be: without
+     GSAP the page still reads fine, just without motion. */
+  var waitForMotion = function (tries) {
+    if (window.gsap && window.ScrollTrigger) { startMotion(); return; }
+    if (tries > 300) return;
+    setTimeout(function () { waitForMotion(tries + 1); }, 32);
+  };
+  requestAnimationFrame(function () { setTimeout(function () { waitForMotion(0); }, 0); });
 })();
