@@ -5,7 +5,11 @@
    ============================================================ */
 (function () {
   'use strict';
-  var PDF = 'media/Yael-Gabriel-CV.pdf', IMG = 'media/cv.webp';
+  /* The ?v on the image is a cache buster. Browsers hold on to a file for as long as the URL stays
+     the same, so after a new CV goes up people who had seen the old one kept seeing it. Bump the
+     date whenever media/cv.webp is replaced and every browser fetches the new picture at once.
+     Don't put a ?v on the PDF: the click handler below matches links by their .pdf ending. */
+  var PDF = 'media/Yael-Gabriel-CV.pdf', IMG = 'media/cv.webp?v=2026-12-06';
   /* clickable areas on the CV image, in % of the page (measured from the PDF: 595 × 842 pt) */
   var W = 595, H = 842, pad = 3;
   /* Measured off the CV image: on all four lines the icon runs 356.9 to 367pt and the text starts
