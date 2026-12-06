@@ -44,8 +44,7 @@ window.CASE_STUDY = {
       ],
       facts: [
         { label: 'Growth', text: 'Owned end to end, by me. I found where shoppers dropped off and redesigned the join page.',
-          stats: [ { n: '80K', l: 'Members in Peek today' }, { n: '+56%', l: 'More new members joining every day since my join page redesign' } ],
-          jump: { to: 'result', label: 'Jump to the results' } },
+          stats: [ { n: '80K', l: 'Members in Peek today' }, { n: '+56%', l: 'More new members joining every day since my join page redesign' } ] },
         { label: 'Retention', text: 'Ongoing, with a PM and a lead developer. I designed the Peek web app, built its frontend, and use it to test what brings shoppers back.' }
       ],
       visual: { type: 'pk', alt: 'Three Peek app screens: the Explore tab, looking for your next match, and a product ready to try and review' }
@@ -308,15 +307,15 @@ window.CASE_STUDY = {
       id: 'opportunity', chapter: 'Retaining Peek members', layout: 'split', beats: 2, waits: { body: [0, 1] }, dot: 'The opportunity',
       title: 'With a home in place, what would make shoppers come back beyond free products?',
       body: [
-        'More visits only matter if brands value them too.',
-        'So we looked for where the two meet.'
+        'Returning needs to be valuable for shoppers and create value for brands.',
+        'So we looked for value exchanges that could serve both.'
       ],
       /* step 1: two separate circles. step 2: they come together and the overlap lights up */
       visual: { type: 'venn', joinAt: 1,
         alt: 'Two circles. Shoppers: something worth returning for. Brands: something worth paying for. Where they overlap: the opportunity.',
         left: { t: 'Shoppers', d: [ 'Something', 'worth', 'returning for.' ] },
         right: { t: 'Brands', d: [ 'Something', 'worth', 'paying for.' ] },
-        tags: { left: [ 'Discovery', 'Confidence', 'Rewards', 'Belonging', 'Visibility' ], right: [ 'Customer acquisition', 'Content' ] },
+        tags: { left: [ 'Discovery', 'Confidence', 'Rewards', 'Belonging', 'Visibility' ], right: [ 'Data', 'Content' ] },
         center: [ 'The', 'opportunity' ] }
     },
 
@@ -330,8 +329,8 @@ window.CASE_STUDY = {
       /* step 1: the two axes. step 2: the possible exchanges. step 3: the one we look at next.
          In cells: "!" = established today, "*" = the experiment shown next, "o" = a possible exchange, "" = none */
       visual: { type: 'vx', popAt: 0, hlAt: 1,
-        colsLabel: 'Things brands would pay for&nbsp;→<small>What shoppers give</small>', rowsLabel: 'Things shoppers would come back for&nbsp;↓<small>What shoppers get</small>',
-        cols: [ { t: 'Customer acquisition', s: 'What I want' }, { t: 'Content', s: 'What I thought or made' } ],
+        colsLabel: 'What shoppers give&nbsp;→<small>Things brands would pay for</small>', rowsLabel: 'What shoppers get&nbsp;↓<small>Things shoppers would come back for</small>',
+        cols: [ { t: 'Data', s: 'Who I am &amp; what I want' }, { t: 'Content', s: 'What I think &amp; create' } ],
         rows: [
           { t: 'Discovery', cells: [ 'o', '' ] },
           { t: 'Confidence', cells: [ 'o', '' ] },
@@ -345,14 +344,13 @@ window.CASE_STUDY = {
 
     {
       id: 'experiment', chapter: 'Retaining Peek members', layout: 'split', dot: 'The experiment',
-      kick: '<span class="ex-tag">Example</span> Experiment 01 · Rewards for data',
+      kick: '<span class="ex-tag">Example</span><span class="xp-status">Testing now</span> Experiment 01 · Rewards for data',
       title: 'Can future rewards motivate shoppers to share more about themselves?',
       question: { k: 'Research question',
         q: 'Can <mark data-k="reward">access to creator campaigns</mark> motivate shoppers to <mark data-k="data">share their social accounts</mark>?' },
       body: [
         'With content emerging as a commercial opportunity, we chose creator campaigns as our first test of this value exchange.',
-        '<span class="xf"><span><small>The test</small>A simple opt-in to future creator campaigns, measuring sign-up rate.</span><span><small>What this unlocks</small>An early signal of shoppers’ willingness to share data, and a potential creator pool to explore a new offering for brands.</span></span>',
-        '<span class="xp-status">Testing now</span>'
+        '<span class="xf"><span><small>The test</small>A simple opt-in to future creator campaigns, measuring sign-up rate.</span><span><small>What this unlocks</small>An early signal of shoppers’ willingness to share data, and a potential creator pool to explore a new offering for brands.</span></span>'
       ],
       /* the designed experience, in three moments */
       visual: { type: 'experiment',

@@ -450,9 +450,7 @@
     /* a clean split: the words on the left, one calm visual on the right */
     var facts = s.facts.map(function (f) {
       return '<div class="cv2-f"><span class="cv2-fl">' + f.label + '</span><p>' + f.text + '</p>' +
-        (f.stats ? '<div class="cv2-st">' + f.stats.map(function (x, k) { return '<div><b>' + x.n + '</b><span>' + x.l + '</span>' +
-          /* the jump link sits quietly under the last number (+56%), the result it leads to */
-          (f.jump && k === f.stats.length - 1 ? '<a class="cv2-jump" href="#' + f.jump.to + '">' + f.jump.label + ' <i aria-hidden="true">↓</i></a>' : '') + '</div>'; }).join('') + '</div>' : '') + '</div>';
+        (f.stats ? '<div class="cv2-st">' + f.stats.map(function (x) { return '<div><b>' + x.n + '</b><span>' + x.l + '</span></div>'; }).join('') + '</div>' : '') + '</div>';
     }).join('');
     return '<div class="inner cv2"><div class="cv2-t">' +
       '<h1>' + s.title + '</h1><p class="cv2-lede">' + s.lede + '</p>' +
@@ -588,14 +586,6 @@
     lb.classList.add('open');
   });
   lb.addEventListener('click', closeLb);
-  /* "Jump to the results": straight there, no long animated ride through the story */
-  root.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a.cv2-jump'); if (!a) return;
-    var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
-    e.preventDefault();
-    window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
-    history.replaceState(null, '', a.getAttribute('href'));
-  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 
   /* ---------- arrows hint (Dec 5): no full screen veil. On entry the hint bottom right is bigger and

@@ -1291,7 +1291,8 @@ mark.hl-y { background: linear-gradient(transparent 55%, #FFF3A8 55%, #FFF3A8 92
 .vx thead tr.vx-ax th, .vx thead th.corner { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.25; }
 .vx thead tr.vx-ax th { padding-bottom: 10px; }
 .vx thead tr.vx-ax th small, .vx thead th.corner small { font-size: 12px; font-weight: 400; color: var(--mute); margin-top: 3px; }
-.xp-status { display: inline-block; font-size: 13px; color: var(--mute); background: #f1f1ef; border-radius: 999px; padding: 5px 12px; }
+/* Dec 6 (comment): the status pill sits beside the Example badge in the kick line, cut to its size */
+.xp-status { display: inline-block; margin-right: 8px; padding: 1px 8px; border: 1px solid transparent; border-radius: 99px; font-size: 11px; font-weight: 500; color: var(--mute); background: #f1f1ef; vertical-align: 1px; }
 /* venn: the need leads, the group is the small label */
 .vn-t { font-size: 15px; font-weight: 400; letter-spacing: 0; fill: var(--mute) !important; }
 .vn-d { font-size: 23px; font-weight: 500; letter-spacing: -.02em; fill: var(--ink) !important; }
@@ -1796,12 +1797,6 @@ mark, mark.hl-y, .reread mark, #stands mark.hl-y {
   .hs-dots.used span { opacity: 0; }
 }
 
-/* Dec 5: "Jump to the results" under the growth numbers, for readers in a hurry */
-.cv2-jump { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(0,0,0,.25); transition: text-decoration-color .2s ease; }
-.cv2-jump:hover { text-decoration-color: currentColor; }
-.cv2-jump span { display: inline-block; transition: transform .25s cubic-bezier(.22,1,.36,1); }
-.cv2-jump:hover span { transform: translateY(2px); }
-
 /* Dec 5 (comment): cover phones match the homepage: hairline border, no black frame; a bit smaller, side by side with a gap */
 .cpk-ph { border: 0 !important; border-radius: 14px; width: 16.5%; box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 24px 44px -22px rgba(0,0,0,.35) !important; }
 .cpk-ph.c1 { left: 16%; } .cpk-ph.c2 { left: 34.5%; } .cpk-ph.c3 { left: 53%; }
@@ -1849,14 +1844,8 @@ mark, mark.hl-y, .reread mark, #stands mark.hl-y {
 .rch-h { gap: 10px; }
 .rch-h b { font-size: clamp(44px, 3.8vw, 56px); line-height: .9; letter-spacing: -.04em; }
 .rch-h span { font-size: 16px; line-height: 1.4; color: var(--ink); }
-/* Dec 5 (comment): the jump link is small and quiet, under the +56% */
-.cv2-st .cv2-jump { display: inline-flex; gap: 4px; margin-top: 8px; font-size: 12px; font-weight: 400; color: var(--mute); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(0,0,0,.2); }
-.cv2-st .cv2-jump:hover { color: var(--ink); text-decoration-color: currentColor; }
-.cv2-st .cv2-jump i { font-style: normal; display: inline-block; transition: transform .25s cubic-bezier(.22,1,.36,1); }
-.cv2-st .cv2-jump:hover i { transform: translateY(2px); }
 /* Dec 5 (comment): cover phones sit 40px higher */
 
 /* Dec 5 (comment): phones overlap the bottom of the desktop (not sticking out at the top), and the whole cover visual sits higher */
 .cv2-v .cpk-ph { top: 48%; margin-top: 0; }
 @media (min-width: 901px) { .cv2-v .cpk { top: -80px; } }
-.cv2-st .cv2-jump { white-space: nowrap; }
