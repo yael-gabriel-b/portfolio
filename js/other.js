@@ -4,14 +4,72 @@
    ============================================================ */
 (function () {
   'use strict';
-  /* videos only play while on screen */
+  /* ---------- videos wait to be asked (Dec 6) ----------
+     They used to start on their own as you scrolled past them, and that forced them to be
+     silent: no browser will auto-play anything with sound. So each one now rests on its
+     poster behind a quiet play button. The four films — Nomads, SOMA and the two Voice
+     Painters — are marked data-sound and play with the soundtrack they were made with.
+     The short animation loops have no sound to give, so they just loop once asked. */
+  var vids = [].slice.call(document.querySelectorAll('video'));
+
+  vids.forEach(function (v) {
+    var sound = v.hasAttribute('data-sound');
+
+    /* a shell around the video, so the button has something to sit on */
+    var shell = document.createElement('div');
+    shell.className = 'ovp' + (sound ? ' snd' : '');
+    v.parentNode.insertBefore(shell, v);
+    shell.appendChild(v);
+    v.removeAttribute('autoplay');
+    v.muted = !sound;
+
+    var go = document.createElement('button');
+    go.type = 'button';
+    go.className = 'ovp-go';
+    go.setAttribute('aria-label', 'Play video');
+    var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.8v10.4L17 12z"/></svg>';
+    var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5h2.2v11H9zm3.8 0H15v11h-2.2z"/></svg>';
+    go.innerHTML = ICON_PLAY;
+    shell.appendChild(go);
+
+    var sb = null;
+    if (sound) {
+      sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = 'ovp-snd';
+      sb.setAttribute('aria-label', 'Turn the sound off');
+      sb.textContent = 'Sound on';
+      shell.appendChild(sb);
+      sb.addEventListener('click', function (e) {
+        e.stopPropagation();
+        v.muted = !v.muted;
+        sb.textContent = v.muted ? 'Sound off' : 'Sound on';
+        sb.setAttribute('aria-label', v.muted ? 'Turn the sound on' : 'Turn the sound off');
+      });
+    }
+
+    var start = function () {
+      /* one at a time, so two soundtracks never talk over each other */
+      vids.forEach(function (o) { if (o !== v) o.pause(); });
+      v.preload = 'auto';
+      shell.classList.add('wait');
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { shell.classList.remove('wait'); });
+    };
+
+    go.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (v.paused) start(); else v.pause(); });
+    v.addEventListener('click', function () { if (v.paused) start(); else v.pause(); });
+    /* while it runs the button means pause, so it has to look like pause */
+    v.addEventListener('playing', function () { shell.classList.remove('wait'); shell.classList.add('on'); go.innerHTML = ICON_PAUSE; go.setAttribute('aria-label', 'Pause video'); });
+    v.addEventListener('pause', function () { shell.classList.remove('on', 'wait'); go.innerHTML = ICON_PLAY; go.setAttribute('aria-label', 'Play video'); });
+    v.addEventListener('ended', function () { shell.classList.remove('on', 'wait'); go.innerHTML = ICON_PLAY; go.setAttribute('aria-label', 'Play video again'); try { v.currentTime = 0; } catch (err) {} });
+  });
+
+  /* scrolled out of sight, it stops: nothing should go on playing to an empty room */
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
-    });
-  }, { threshold: 0.25 });
-  document.querySelectorAll('video').forEach(function (v) { v.muted = true; io.observe(v); });
+    es.forEach(function (e) { if (!e.isIntersecting && !e.target.paused) e.target.pause(); });
+  }, { threshold: 0.2 });
+  vids.forEach(function (v) { io.observe(v); });
 
   /* slideshows: one slide at a time */
   document.querySelectorAll('.ss').forEach(function (ss) {
