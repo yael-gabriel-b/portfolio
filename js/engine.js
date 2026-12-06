@@ -294,6 +294,9 @@
   };
 
   /* two circles that come together; where they overlap is the opportunity */
+  /* A tag flies down and lands on its matrix row or column, found by matching text. Give a tag
+     { t: 'what it reads', to: 'the heading it lands on' } when the two are not the same wording. */
+  var vnTag = function (x) { return typeof x === 'object' ? '<i data-to="' + esc(x.to) + '">' + x.t + '</i>' : '<i>' + x + '</i>'; };
   V.venn = function (v) {
     var R = 150, cy = 170, side = function (c, cx, cls) {
       return '<g class="' + cls + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '"/>' +
@@ -305,7 +308,7 @@
       '<g class="vn-lens"><circle cx="370" cy="' + cy + '" r="' + R + '" clip-path="url(#vn-clip)"/>' +
       '<text class="vn-o" x="300" y="' + (cy - 4) + '">' + v.center[0] + '</text><text class="vn-o" x="300" y="' + (cy + 20) + '">' + v.center[1] + '</text></g>' +
       side(v.left, 230, 'vn-l') + side(v.right, 370, 'vn-r') + '</svg></div>' +
-      (v.tags ? '<div class="vn-tags" data-r><em class="vn-ax vn-ax-c">Things brands would pay for&nbsp;→</em><em class="vn-ax vn-ax-r">Things shoppers would come back for&nbsp;↓</em><span class="vn-tl">' + v.tags.left.map(function (x) { return '<i>' + x + '</i>'; }).join('') + '</span><span class="vn-tr">' + v.tags.right.map(function (x) { return '<i>' + x + '</i>'; }).join('') + '</span></div>' : '') + '</div>';
+      (v.tags ? '<div class="vn-tags" data-r><em class="vn-ax vn-ax-c">Things brands would pay for&nbsp;→</em><em class="vn-ax vn-ax-r">Things shoppers would come back for&nbsp;↓</em><span class="vn-tl">' + v.tags.left.map(vnTag).join('') + '</span><span class="vn-tr">' + v.tags.right.map(vnTag).join('') + '</span></div>' : '') + '</div>';
   };
 
   /* the value exchange matrix: axes first, then the possible exchanges, then the one we test first */
@@ -861,33 +864,71 @@
     };
     ST.addEventListener('refresh', collect);
 
-    /* opportunity → matrix: the Venn's tags fly down and land in the matrix (shoppers become its rows) */
-    var flyTags = function (y, target, dur) {
-      var opp = document.getElementById('opportunity'), mx = document.getElementById('matrix');
-      if (!opp || !mx) return;
-      var mTop = mx.getBoundingClientRect().top + y;
-      if (Math.abs(target - mTop) > 8) return;
-      var or = opp.getBoundingClientRect(); if (or.top > window.innerHeight / 2 || or.bottom < window.innerHeight / 2) return;
-      var dy = target - y, rowsTh = [].slice.call(mx.querySelectorAll('tbody th')), ax = mx.querySelector('.vx-ax th[colspan]') || mx.querySelector('thead th');
-      var clones = [];
-      opp.querySelectorAll('.vn-tags i').forEach(function (t, k) {
-        var r = t.getBoundingClientRect(); if (!r.width) return;
-        var txt = t.textContent.trim(), shopper = !!t.closest('.vn-tl');
-        var colsTh = [].slice.call(mx.querySelectorAll('thead tr:not(.vx-ax) th')); var dest = (shopper ? rowsTh : colsTh).filter(function (th) { return th.textContent.trim().indexOf(txt) === 0; })[0] || (shopper ? null : ax), onCol = !shopper && dest !== ax;
+    /* opportunity → matrix: the Venn's badges fly down and land in the matrix (shoppers become its rows).
+       Where each badge sits is remembered while the opportunity slide is on screen, so the flight can
+       play when the matrix arrives however the reader got there: by arrow key or by plain scrolling.
+       Dec 6: scrolling used not to play it at all, because only the arrow keys called it. */
+    var tagSpots = null, flown = false, flewAt = 0;
+    var snapTags = function () {
+      var opp = document.getElementById('opportunity'); if (!opp) return;
+      var r = opp.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < vh * 0.35 || r.top > vh * 0.65) return;
+      var list = [];
+      opp.querySelectorAll('.vn-tags i').forEach(function (t) {
+        var b = t.getBoundingClientRect(); if (!b.width) return;
+        list.push({ txt: t.textContent.trim(), aim: t.getAttribute('data-to') || t.textContent.trim(),
+          shopper: !!t.closest('.vn-tl'), left: b.left, top: b.top, w: b.width });
+      });
+      if (list.length) tagSpots = list;
+    };
+    /* dy is how far the page still has to travel: on a keyed step the scroll is mid flight, on a
+       free scroll it is already there, so dy is 0. */
+    var flyTags = function (dy, dur) {
+      var mx = document.getElementById('matrix'); if (!mx || !tagSpots) return;
+      flewAt = Date.now();
+      var rowsTh = [].slice.call(mx.querySelectorAll('tbody th')),
+        colsTh = [].slice.call(mx.querySelectorAll('thead tr:not(.vx-ax) th')),
+        ax = mx.querySelector('.vx-ax th[colspan]') || mx.querySelector('thead th');
+      tagSpots.forEach(function (sp, k) {
+        var dest = (sp.shopper ? rowsTh : colsTh).filter(function (th) { return th.textContent.trim().indexOf(sp.aim) === 0; })[0] || (sp.shopper ? null : ax);
         if (!dest) return;
+        var land = sp.shopper || dest !== ax;
         var d = dest.getBoundingClientRect(), c = document.createElement('span');
-        if ((shopper || onCol) && dest.firstChild) { var rg = document.createRange(); rg.selectNodeContents(dest.firstChild); var tr = rg.getBoundingClientRect(); if (tr.width) d = tr; }
-        c.className = 'fly-tag'; c.textContent = txt;
-        c.style.left = r.left + 'px'; c.style.top = r.top + 'px';
-        document.body.appendChild(c); clones.push(c);
-        if (shopper || onCol) dest.classList.add('fly-wait');
+        if (land && dest.firstChild) { var rg = document.createRange(); rg.selectNodeContents(dest.firstChild); var tr = rg.getBoundingClientRect(); if (tr.width) d = tr; }
+        c.className = 'fly-tag'; c.textContent = sp.txt;
+        c.style.left = sp.left + 'px'; c.style.top = sp.top + 'px';
+        document.body.appendChild(c);
+        if (land) dest.classList.add('fly-wait');
         var tl = gsap.timeline({ onComplete: function () { c.remove(); dest.classList.remove('fly-wait'); } });
-        var land = shopper || onCol, fs = land ? parseFloat(getComputedStyle(dest).fontSize) : 13, padT = parseFloat(getComputedStyle(c).paddingTop) + 1, padL = parseFloat(getComputedStyle(c).paddingLeft) + 1;
-        tl.to(c, { left: land ? d.left - padL : d.left + d.width / 2 - r.width / 2, top: land ? d.top - dy - padT : d.top - dy + 6, fontSize: fs, duration: dur + 0.35, ease: 'power3.inOut', delay: k * 0.025 }, 0);
+        var fs = land ? parseFloat(getComputedStyle(dest).fontSize) : 13, padT = parseFloat(getComputedStyle(c).paddingTop) + 1, padL = parseFloat(getComputedStyle(c).paddingLeft) + 1;
+        tl.to(c, { left: land ? d.left - padL : d.left + d.width / 2 - sp.w / 2, top: land ? d.top - dy - padT : d.top - dy + 6, fontSize: fs, duration: dur + 0.35, ease: 'power3.inOut', delay: k * 0.025 }, 0);
         if (land) tl.to(c, { borderColor: 'rgba(0,0,0,0)', backgroundColor: 'rgba(255,255,255,0)', duration: 0.3 }, dur);
         else tl.to(c, { autoAlpha: 0, scale: 0.6, duration: 0.35 }, dur - 0.05);
       });
     };
+    /* a keyed step onto the matrix plays it while the page is still travelling */
+    var armFly = function (y, target, dur) {
+      var mx = document.getElementById('matrix'); if (!mx || flown) return;
+      var mTop = mx.getBoundingClientRect().top + y;
+      if (Math.abs(target - mTop) > 8) return;
+      flown = true; flyTags(target - y, dur);
+    };
+    /* and a plain scroll plays it as the matrix settles; going back up arms it again */
+    var onFlyScroll = function () {
+      var mx = document.getElementById('matrix'); if (!mx) return;
+      var r = mx.getBoundingClientRect(), vh = window.innerHeight;
+      if (!flown && tagSpots && r.top < vh * 0.3 && r.bottom > vh * 0.5) { flown = true; flyTags(0, 0.55); }
+      /* armed again only well after the flight, so a keyed step (which fires it while the matrix is
+         still a screen below) does not re-arm and play it a second time */
+      else if (flown && r.top > vh * 0.8 && Date.now() - flewAt > 1500) flown = false;
+      snapTags();
+    };
+    var flyTick = false;
+    window.addEventListener('scroll', function () {
+      if (flyTick) return; flyTick = true;
+      requestAnimationFrame(function () { flyTick = false; onFlyScroll(); });
+    }, { passive: true });
+    onFlyScroll();
     var moving = false, queued = 0;
     var go = function (dir) {
       if (moving || lb.classList.contains('open') || !stops.length) return;
@@ -897,7 +938,7 @@
       if (target == null) return;
       moving = true;
       var o = { y: y }, dur = Math.min(0.8, 0.5 + Math.abs(target - y) / 5000);
-      if (dir > 0) flyTags(y, target, dur);
+      if (dir > 0) armFly(y, target, dur);
       gsap.to(o, { y: target, duration: dur, ease: 'power2.inOut', overwrite: true,
         onUpdate: function () { window.scrollTo(0, o.y); },
         onComplete: function () {

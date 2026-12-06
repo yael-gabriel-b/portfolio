@@ -315,7 +315,7 @@ window.CASE_STUDY = {
         alt: 'Two circles. Shoppers: something worth returning for. Brands: something worth paying for. Where they overlap: the opportunity.',
         left: { t: 'Shoppers', d: [ 'Something', 'worth', 'returning for.' ] },
         right: { t: 'Brands', d: [ 'Something', 'worth', 'paying for.' ] },
-        tags: { left: [ 'Discovery', 'Confidence', 'Rewards', 'Belonging', 'Visibility' ], right: [ 'Data', 'Content' ] },
+        tags: { left: [ 'Discovery', 'Confidence', 'Rewards', 'Belonging', 'Visibility' ], right: [ { t: 'Data (Customer Acquisition)', to: 'Data' }, 'Content' ] },
         center: [ 'The', 'opportunity' ] }
     },
 
