@@ -8,21 +8,25 @@
 <link rel="preload" href="fonts/yael-hand.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/cover.css">
-<script src="js/cv.js"></script>
+<script src="js/cv.js" defer></script>
 </head>
 <body>
 <main id="home"></main>
 
 <!-- 1. content (edit this) -->
 <script src="content/home.js"></script>
-<!-- 2. motion library (GSAP, bundled locally) -->
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/cobe.min.js"></script>
-<!-- 3. builds the page from the content -->
+<!-- 2. builds the page from the content. Kept first and undeferred so the words and pictures are
+     on screen as early as possible. -->
 <script src="js/home.js"></script>
-<script src="js/vendor/d3-array.min.js"></script>
-<script src="js/vendor/d3-geo.min.js"></script>
-<script src="js/vendor/land-110m.js"></script>
-<script src="js/earth.js"></script>
+<!-- 3. Dec 6: everything below is deferred, so it is fetched after the page has been drawn instead
+     of before. The globe alone is about 115 KB; it used to hold up the whole page, which on a slow
+     connection looked like nothing was loading. home.js now waits for each of these and picks up
+     when it lands. -->
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/cobe.min.js" defer></script>
+<script src="js/vendor/d3-array.min.js" defer></script>
+<script src="js/vendor/d3-geo.min.js" defer></script>
+<script src="js/vendor/land-110m.js" defer></script>
+<script src="js/earth.js" defer></script>
 </body>
 </html>

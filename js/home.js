@@ -199,14 +199,24 @@
     '</section>';
 
   syncVids();
-  var g = window.gsap;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var desktop = window.matchMedia('(min-width: 900px)').matches;
 
+  /* Dec 6: the motion library and the globe library are now fetched after the page rather than
+     before it, so the words and pictures are on screen while those are still arriving. The page
+     used to stay blank until every script had landed. Each of the two blocks below waits for its
+     own library and starts when it lands; if one never arrives, that part is simply still. */
+  var builtAt = Date.now();
+  var waitFor = function (have, run, tries) {
+    if (have()) { run(true); return; }
+    if (tries > 300) { run(false); return; } /* about ten seconds, then carry on without it */
+    setTimeout(function () { waitFor(have, run, tries + 1); }, 32);
+  };
+
   /* ---------- the globe: born, raised, based ---------- */
-  (function () {
+  waitFor(function () { return !!window.createGlobe; }, function (ready) {
     var btn = root.querySelector('.globe'), cv = btn && btn.querySelector('canvas');
-    if (!cv || !window.createGlobe) { if (btn) btn.closest('.origin').classList.add('no-globe'); return; }
+    if (!cv || !ready) { if (btn) btn.closest('.origin').classList.add('no-globe'); return; }
     var earth = document.body.classList.contains('cv-c') && !document.body.classList.contains('cv-o');
     var dark = earth || document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
     var pts = H.origin.map(function (p) { return [p.lat, p.lng]; });
@@ -228,7 +238,10 @@
     btn.addEventListener('focus', function () { setOpen(true); });
     btn.addEventListener('blur', function () { setOpen(false); });
     btn.addEventListener('click', function () { setOpen(!open); });
-  })();
+  }, 0);
+
+  waitFor(function () { return !!window.gsap; }, function () {
+  var g = window.gsap;
 
   /* ---------- opening the case study: the card grows to fill the screen ---------- */
   root.querySelectorAll('[data-open]').forEach(function (a) {
@@ -245,7 +258,10 @@
   });
   window.addEventListener('pageshow', function () { document.querySelectorAll('.wipe').forEach(function (w) { w.remove(); }); });
 
-  if (!g || reduce) return;
+  /* The opening slides the page in from nothing. Worth it when the library is there straight away,
+     but once the reader can already see the page, hiding it to slide it back in looks worse than
+     no animation at all, so past a quarter of a second it is skipped. */
+  if (!g || reduce || Date.now() - builtAt > 250) return;
 
   /* ---------- the opening ---------- */
   var tl = g.timeline({ defaults: { ease: 'power3.out' } });
@@ -255,6 +271,7 @@
     .from('.cap', { autoAlpha: 0, duration: 0.6, stagger: 0.1 }, '-=0.5');
   /* Peek arrives first and biggest: it is the thing to open */
   g.from('.case', { y: 60, autoAlpha: 0, duration: 1.1, ease: 'power3.out', delay: 0.25, clearProps: 'transform' });
+  }, 0);
 })();
 
 (function(){var f=document.querySelector('.cv-o .tr-sys');if(!f)return;var v=f.querySelector('video');if(!v)return;if(window.matchMedia('(hover: none)').matches){v.autoplay=true;var q=v.play();if(q&&q.catch)q.catch(function(){});return;}v.pause();
