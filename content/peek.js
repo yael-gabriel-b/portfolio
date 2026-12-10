@@ -269,7 +269,7 @@ window.CASE_STUDY = {
       visual: { type: 'screens', size: 'large', jobs: true, jobsLabel: 'The job', items: [
         { src: 'media/tab-explore-v2.mp4', alt: 'Dragging around the Explore grid and expressing interest', label: 'Explore', title: 'Discover what’s available.', note: 'Browse what brands are offering and express interest.', delay: .5 },
         { src: 'media/tab-invites-v2.mp4', alt: 'Receiving an invitation and managing participation in the Invites tab', label: 'Invites', title: 'See what we’ve found for you.', note: 'Receive opportunities and manage participation.', delay: 1 },
-        { src: 'media/tab-profile-v2.mp4', alt: 'Sharing and updating interests in the Profile tab', label: 'Profile', title: 'Tell us who you are.', note: 'Share and manage your preferences.', delay: 1.5 }
+        { src: 'media/tab-profile-v4.mp4', alt: 'Sharing and updating interests in the Profile tab', label: 'Profile', title: 'Tell us who you are.', note: 'Share and manage your preferences.', delay: 1.5 }
       ] }
     },
 
@@ -357,7 +357,7 @@ window.CASE_STUDY = {
         moments: [
           { t: 'The offer', d: 'An invitation to future creator campaigns.', src: 'media/xp/offer.webp', alt: 'Invites tab with a card: Enjoy making content? Join our creator list. Add social accounts' },
           { t: 'The exchange', d: 'Sharing their social accounts.', src: 'media/xp/exchange.webp', alt: 'Sheet: Add your socials, Instagram, Facebook and TikTok handles' },
-          { t: 'The confirmation', d: 'A Creator badge on their profile.', src: 'media/xp/payoff-profile.webp', alt: 'Dana’s profile: Socials with a Creator badge, Instagram @dana' }
+          { t: 'The confirmation', d: 'A Creator badge on their profile.', src: 'media/xp/payoff-profile-v2.webp', alt: 'Dana’s profile: a Creator badge, earned Dec 10, unlocking photo and video campaigns' }
         ] }
     },
 
