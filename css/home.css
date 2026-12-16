@@ -13,13 +13,15 @@
   --f: "neue-haas-grotesk-display", "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --hand: "Yael Hand", "Segoe Print", cursive;
   --pad: max(5vw, 20px);
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);  /* Dec 16: Emil's strong ease-out (was .2,.7,.2,1) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --float: 0 24px 50px -22px rgba(0, 0, 0, .35), 0 2px 8px rgba(0, 0, 0, .06);
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--f); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 var(--f); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 p { margin: 0; }
 img, video { display: block; max-width: 100%; }
@@ -28,15 +30,15 @@ img, video { display: block; max-width: 100%; }
 .hbar { position: absolute; inset: 0 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); font-size: 14px; z-index: 5; }
 .hbar .brand { font-weight: 500; }
 .hbar nav { display: flex; gap: 24px; color: var(--mute); }
-.hbar nav a:hover { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {.hbar nav a:hover { color: var(--ink); }}
 
 
 /* ---------- the one screen ---------- */
 .stage { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: clamp(84px, 11vh, 110px) var(--pad) 28px; }
 .top { position: relative; }
 .hero { transition: opacity .5s; }
-.hero h1 { font-size: clamp(52px, min(6.2vw, 13vh), 112px); line-height: .9; letter-spacing: -.055em; font-weight: 500; margin: 0; white-space: nowrap; }
-.hero .about { font-size: clamp(17px, min(1.6vw, 2.9vh), 23px); line-height: 1.35; letter-spacing: -.01em; margin-top: clamp(14px, 2.4vh, 24px); max-width: 24em; }
+.hero h1 { font-size: clamp(48px, min(6.2vw, 13vh), 112px); line-height: .9; letter-spacing: -.055em; font-weight: 500; margin: 0; white-space: nowrap; }
+.hero .about { font-size: clamp(18px, min(1.6vw, 2.9vh), 24px); line-height: 1.35; letter-spacing: -.01em; margin-top: clamp(14px, 2.4vh, 24px); max-width: 24em; }
 
 /* the globe: top, centered; hover shows where I'm from */
 .origin { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; }
@@ -49,13 +51,13 @@ img, video { display: block; max-width: 100%; }
 .gl-cap { list-style: none; margin: 8px 0 0; padding: 0; display: flex; gap: 18px; font-size: 14px; font-weight: 500; }
 .gl-cap li { opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--ease); }
 .gl-cap li:nth-child(2) { transition-delay: .08s; } .gl-cap li:nth-child(3) { transition-delay: .16s; }
-.gl-cap small { display: block; font-size: 11px; font-weight: 400; color: var(--mute); }
+.gl-cap small { display: block; font-size: 12px; font-weight: 400; color: var(--mute); }
 .origin.open .gl-cap li { opacity: 1; transform: none; }
 .origin.open .gl-hint { opacity: 0; }
 .origin.no-globe .globe { display: none; }
 .origin.no-globe .gl-cap li { opacity: 1; transform: none; }
 
-.tlabel { font-size: 13px; color: var(--mute); margin: auto 0 18px; padding-top: clamp(20px, 4vh, 48px); }
+.tlabel { font-size: 14px; color: var(--mute); margin: auto 0 18px; padding-top: clamp(20px, 4vh, 48px); }
 
 /* ---------- the three things: no boxes, visuals float ---------- */
 .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 72px); align-items: end; }
@@ -76,10 +78,10 @@ img, video { display: block; max-width: 100%; }
 .vid .frame { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; box-shadow: var(--float); animation: bob 7s ease-in-out -2s infinite; background: #fff; }
 .vid video { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .vid .hint { position: absolute; top: 12px; right: 12px; font-size: 12px; background: rgba(255, 255, 255, .92); color: #0a0a0a; border-radius: 99px; padding: 3px 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, .1); transition: opacity .3s; }
-.vid .explain { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(255, 255, 255, .96); color: #0a0a0a; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.4;
+.vid .explain { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(255, 255, 255, .96); color: #0a0a0a; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.4;
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .25); opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .5s var(--ease); }
-.vid:hover .explain, .vid:focus-within .explain { opacity: 1; transform: none; }
-.vid:hover .hint, .vid:focus-within .hint { opacity: 0; }
+.vid:focus-within .explain { opacity: 1; transform: none; } @media (hover: hover) and (pointer: fine) {.vid:hover .explain { opacity: 1; transform: none; }}
+.vid:focus-within .hint { opacity: 0; } @media (hover: hover) and (pointer: fine) {.vid:hover .hint { opacity: 0; }}
 .vid:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 16px; }
 
 /* 3. I think in product: the case study itself, peeking in from the right edge */
@@ -92,15 +94,15 @@ img, video { display: block; max-width: 100%; }
 .case-t { display: flex; flex-direction: column; padding: 18px 24px 22px; }
 .case .badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #31690B; background: #E4FFC7; border-radius: 99px; padding: 3px 10px; font-weight: 600; margin-bottom: 10px; }
 .case .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.case .k { font-size: 13px; color: var(--mute); }
-.case b { font-size: clamp(36px, 3.6vw, 56px); line-height: .9; letter-spacing: -.05em; font-weight: 500; margin-top: 4px; }
+.case .k { font-size: 14px; color: var(--mute); }
+.case b { font-size: clamp(32px, 3.89vw, 56px); line-height: .9; letter-spacing: -.05em; font-weight: 500; margin-top: 4px; }
 .case p { font-size: 14px; color: var(--mute); margin-top: 8px; max-width: 20em; }
 /* a clear button: this card opens */
 .case .cta { align-self: flex-start; margin-top: 14px; font-size: 14px; font-weight: 500; display: inline-flex; gap: 8px; background: var(--ink); color: #fff; border-radius: 99px; padding: 9px 16px; }
 .case .cta i { font-style: normal; transition: transform .4s var(--ease); }
-.case:hover, .case:focus-visible { transform: rotate(-1deg) translateX(-14px); box-shadow: 0 40px 70px -24px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .1); }
-.case:hover .case-img img { transform: scale(1.03); }
-.case:hover .cta i { transform: translateX(5px); }
+.case:focus-visible { transform: rotate(-1deg) translateX(-14px); box-shadow: 0 40px 70px -24px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .1); } @media (hover: hover) and (pointer: fine) {.case:hover { transform: rotate(-1deg) translateX(-14px); box-shadow: 0 40px 70px -24px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .1); }}
+@media (hover: hover) and (pointer: fine) {.case:hover .case-img img { transform: scale(1.03); }}
+@media (hover: hover) and (pointer: fine) {.case:hover .cta i { transform: translateX(5px); }}
 
 /* opening the case study: the black card fills the screen */
 .wipe { position: fixed; z-index: 20; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); border-radius: 22px; pointer-events: none; }
@@ -115,7 +117,7 @@ img, video { display: block; max-width: 100%; }
   .traits { grid-template-columns: 1fr; gap: 56px; }
   .trait .vis { height: 240px; }
   .case { width: 100%; transform: none; }
-  .case:hover { transform: none; }
+  @media (hover: hover) and (pointer: fine) {.case:hover { transform: none; }}
 }
 @media (prefers-reduced-motion: reduce) {
   .pr, .vid .frame { animation: none; }
@@ -148,24 +150,24 @@ body { font-family: var(--f); }
 .split .trait .vis { height: clamp(120px, 20vh, 190px); }
 .split .trait .cap { margin-top: 12px; }
 .split .trait h2 { font-size: 16px; }
-.split .trait .cap p { font-size: 13px; }
-.split .vid .hint { font-size: 11px; top: 8px; right: 8px; }
+.split .trait .cap p { font-size: 14px; }
+.split .vid .hint { font-size: 12px; top: 8px; right: 8px; }
 .split .vid .explain { font-size: 12px; padding: 9px 11px; }
 
 /* the case study: the biggest, clearest thing on the page */
 .split .right { position: relative; min-height: 0; padding-top: 6px; }
 .split .case { position: relative; inset: auto; width: 100%; height: 100%; transform: none; border-radius: 24px; display: grid; grid-template-rows: minmax(0, 1fr) auto;
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .4), 0 0 0 1px rgba(0, 0, 0, .08); }
-.split .case:hover, .split .case:focus-visible { transform: translateY(-6px); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .1); }
+.split .case:focus-visible { transform: translateY(-6px); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .1); } @media (hover: hover) and (pointer: fine) {.split .case:hover { transform: translateY(-6px); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .1); }}
 .split .case-t { padding: clamp(18px, 2.6vh, 28px) clamp(22px, 2.2vw, 34px) clamp(22px, 3vh, 32px); }
 .case-top { display: flex; align-items: center; gap: 10px; }
 .split .case .badge { margin: 0; }
 .split .case .k { font-size: 14px; }
-.split .case b { font-size: clamp(48px, min(5vw, 9vh), 84px); margin-top: 6px; }
-.split .case p { font-size: clamp(15px, 1.15vw, 17px); color: var(--ink); max-width: 30em; margin-top: 10px; line-height: 1.4; }
-.case .meta { display: flex; gap: 18px; margin-top: 12px; font-size: 13px; color: var(--mute); }
+.split .case b { font-size: clamp(48px, min(5vw, 9vh), 80px); margin-top: 6px; }
+.split .case p { font-size: clamp(16px, 1.25vw, 18px); color: var(--ink); max-width: 30em; margin-top: 10px; line-height: 1.4; }
+.case .meta { display: flex; gap: 18px; margin-top: 12px; font-size: 14px; color: var(--mute); }
 .case .meta span + span::before { content: "·"; margin-right: 18px; }
-.split .case .cta { margin-top: 18px; font-size: 15px; padding: 11px 20px; }
+.split .case .cta { margin-top: 18px; font-size: 16px; padding: 11px 20px; }
 
 @media (max-width: 900px) {
   .split { grid-template-columns: 1fr; height: auto; min-height: 0; }
@@ -189,21 +191,21 @@ body { font-family: var(--f); }
 /* Peek cover: the Explore grid, full of products */
 .case-img.is-vid { background: #fff; }
 .case-img.is-vid video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: transform .8s var(--ease); }
-.case:hover .case-img.is-vid video { transform: scale(1.03); }
+@media (hover: hover) and (pointer: fine) {.case:hover .case-img.is-vid video { transform: scale(1.03); }}
 .case-img.is-vid { background: #f2f2f0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 18px 18px 0; }
 .case-img.is-vid video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 14px 14px 0 0; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
 .case-img.is-vid video:nth-child(2) { transform: translateY(-8px); }
-.case:hover .case-img.is-vid video { transform: none; }
+@media (hover: hover) and (pointer: fine) {.case:hover .case-img.is-vid video { transform: none; }}
 /* Peek cover: her Explore recording */
 .case-img.is-cover { background: #fff; }
 .case-img.is-cover video { width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; transition: transform .8s var(--ease); }
-.case:hover .case-img.is-cover video { transform: scale(1.03); }
+@media (hover: hover) and (pointer: fine) {.case:hover .case-img.is-cover video { transform: scale(1.03); }}
 .case-img.is-cover video { object-position: 0 0; }
 /* the case study owns the whole right half: edge to edge, no card */
 @media (min-width: 901px) {
   .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .split .right { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; padding: 0; }
-  .split .case, .split .case:hover, .split .case:focus-visible { border-radius: 0; box-shadow: none; transform: none; border-left: 1px solid var(--line); }
+  .split .case, .split .case:focus-visible { border-radius: 0; box-shadow: none; transform: none; border-left: 1px solid var(--line); } @media (hover: hover) and (pointer: fine) {.split .case:hover { border-radius: 0; box-shadow: none; transform: none; border-left: 1px solid var(--line); }}
   .split .case-img { border-bottom: 1px solid var(--line); }
   .split .case-img.is-cover video { padding-top: 64px; background: #fff; }
   .split .case-t { padding: clamp(24px, 4vh, 44px) var(--pad) clamp(28px, 5vh, 52px) clamp(28px, 3.4vw, 56px); }
@@ -212,9 +214,9 @@ body { font-family: var(--f); }
 /* PR screenshots: still at rest; on hover they open out like petals, a little bigger */
 .pr { animation: none; transition: translate .7s cubic-bezier(.2, .8, .2, 1), rotate .7s cubic-bezier(.2, .8, .2, 1), scale .7s cubic-bezier(.2, .8, .2, 1); }
 .pr { transition: translate .6s cubic-bezier(.2, .8, .2, 1), rotate .6s cubic-bezier(.2, .8, .2, 1), scale .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
-.prs:hover .pr { --sx: -14px; translate: var(--sx) calc(var(--o) * 16px - 16px); rotate: calc(var(--r) * 2.2); scale: 1.08; }
-.prs:hover .pr:nth-child(even) { --sx: 22px; }
-.prs .pr:hover { scale: 1.34; rotate: calc(var(--r) * .5); z-index: 20 !important; box-shadow: 0 30px 60px -24px rgba(0,0,0,.35), 0 2px 10px rgba(0,0,0,.08); }
+@media (hover: hover) and (pointer: fine) {.prs:hover .pr { --sx: -14px; translate: var(--sx) calc(var(--o) * 16px - 16px); rotate: calc(var(--r) * 2.2); scale: 1.08; }}
+@media (hover: hover) and (pointer: fine) {.prs:hover .pr:nth-child(even) { --sx: 22px; }}
+@media (hover: hover) and (pointer: fine) {.prs .pr:hover { scale: 1.34; rotate: calc(var(--r) * .5); z-index: 20 !important; box-shadow: 0 30px 60px -24px rgba(0,0,0,.35), 0 2px 10px rgba(0,0,0,.08); }}
 .prs { z-index: 5; }
 
 /* Peek cover: the still composition, framed on the phones */
@@ -235,27 +237,27 @@ body { font-family: var(--f); }
   .hb .hb-media { flex: 1; min-height: 0; aspect-ratio: auto; }
 }
 .hb-hero { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
-.hb .hero h1 { font-size: clamp(52px, min(6.4vw, 12vh), 112px); white-space: nowrap; }
-.hb .hero .about { font-size: clamp(17px, min(1.5vw, 2.6vh), 23px); max-width: 30em; margin-top: clamp(10px, 1.8vh, 18px); }
+.hb .hero h1 { font-size: clamp(48px, min(6.4vw, 12vh), 112px); white-space: nowrap; }
+.hb .hero .about { font-size: clamp(18px, min(1.5vw, 2.6vh), 24px); max-width: 30em; margin-top: clamp(10px, 1.8vh, 18px); }
 .hb .origin { position: relative; left: auto; top: auto; transform: none; align-items: center; flex-shrink: 0; }
 .hb .origin .globe { width: clamp(72px, 11vh, 104px); height: clamp(72px, 11vh, 104px); }
 .hb .origin.open .globe { width: clamp(140px, 22vh, 200px); height: clamp(140px, 22vh, 200px); }
 .hb .top:has(.origin.open) .hero { opacity: 1; }
 /* section labels: quiet, same voice as the rest of the site */
-.hb-h { font-size: 13px; color: var(--mute); margin: 0 0 clamp(12px, 2vh, 18px); }
+.hb-h { font-size: 14px; color: var(--mute); margin: 0 0 clamp(12px, 2vh, 18px); }
 .hb .trait .cap { margin-top: 14px; }
 .hb .trait h2 { font-size: 18px; }
-.hb .trait .cap p { font-size: 13.5px; color: var(--ink); margin-top: 2px; }
+.hb .trait .cap p { font-size: 14px; color: var(--ink); margin-top: 2px; }
 /* the case study: one big image, the name and a button underneath. No card */
 .hb-case { position: relative; inset: auto; width: 100%; transform: none; overflow: visible; background: none; border-radius: 0; box-shadow: none; }
-.hb-case:hover, .hb-case:focus-visible { transform: none; box-shadow: none; }
+.hb-case:focus-visible { transform: none; box-shadow: none; } @media (hover: hover) and (pointer: fine) {.hb-case:hover { transform: none; box-shadow: none; }}
 .hb .hb-media { display: block; border-radius: 20px; overflow: hidden; background: #F2F2F4; border: 0; aspect-ratio: 1120 / 960; }
 .hb .hb-media video, .hb .hb-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform .8s var(--ease); }
-.hb-case:hover .hb-media video { transform: scale(1.02); }
+@media (hover: hover) and (pointer: fine) {.hb-case:hover .hb-media video { transform: scale(1.02); }}
 .hb .case-t { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; padding: clamp(14px, 2vh, 20px) 0 0; }
-.hb .case b { display: block; font-size: clamp(34px, min(3.4vw, 6vh), 56px); margin: 0; }
+.hb .case b { display: block; font-size: clamp(32px, min(3.4vw, 6vh), 56px); margin: 0; }
 .hb .case p { font-size: 14px; color: var(--ink); max-width: 30em; margin-top: 6px; line-height: 1.4; }
-.hb .case .cta { flex-shrink: 0; margin: 0; font-size: 15px; padding: 11px 20px; }
+.hb .case .cta { flex-shrink: 0; margin: 0; font-size: 16px; padding: 11px 20px; }
 @media (max-width: 900px) {
   .hb { padding-top: 84px; }
   .hb-hero { flex-direction: column; align-items: flex-start; }
@@ -283,18 +285,18 @@ body { font-family: var(--f); }
   .split .origin .globe, .split .origin.open .globe { width: clamp(76px, 11vh, 104px); height: clamp(76px, 11vh, 104px); }
   .split .origin .gl-hint { display: none; }
   .split .origin .gl-cap { margin: 0; gap: 22px; }
-  .split .origin .gl-cap li { opacity: 1; transform: none; font-size: 15px; }
+  .split .origin .gl-cap li { opacity: 1; transform: none; font-size: 16px; }
   /* what I bring: a hairline, a small spaced label, visuals sitting on soft panels */
   .split .proof { border-top: 1px solid var(--line); padding-top: clamp(16px, 2.6vh, 26px); }
   .split .tlabel { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin: 0 0 clamp(12px, 2vh, 18px); }
   .split .trait .vis { background: #F4F4F2; border-radius: 12px; }
   .split .trait .vid .frame { inset: 12px; }
   .split .trait .prs .pr { width: 72%; margin: 10px 0 0 10px; }
-  .split .trait h2 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .split .trait h2 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
   .split .trait .cap p { color: var(--mute); }
   /* the case study: framed inside the right column, a hairline divides the two halves */
   .split .right { padding: 84px var(--pad) clamp(28px, 4.4vh, 44px) clamp(32px, 3.4vw, 56px); border-left: 1px solid var(--line); }
-  .split .case, .split .case:hover, .split .case:focus-visible { border-left: 0; background: none; }
+  .split .case, .split .case:focus-visible { border-left: 0; background: none; } @media (hover: hover) and (pointer: fine) {.split .case:hover { border-left: 0; background: none; }}
   .split .case-img { border: 0; border-radius: 14px; background: #F4F4F2; }
   .split .case-img:has(img[src*="peek-cover-v5"]) { padding: 0; }
   .split .case-t { padding: clamp(18px, 3vh, 30px) 0 0; }
@@ -308,13 +310,13 @@ body { font-family: var(--f); }
    ============================================================ */
 @media (min-width: 901px) {
   .split .proof { border-top: 0; padding-top: 0; }
-  .split .tlabel, .split .case .k { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--mute); }
+  .split .tlabel, .split .case .k { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--mute); }
   .split .right { border-left: 0; }
-  .split .case, .split .case:hover, .split .case:focus-visible { border-left: 0; }
+  .split .case, .split .case:focus-visible { border-left: 0; } @media (hover: hover) and (pointer: fine) {.split .case:hover { border-left: 0; }}
   .split .traits.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); }
   .split .trait .vis { height: clamp(130px, 22vh, 210px); background: #F3F3F4; border-radius: 14px; }
   .split .trait h2 { font-size: 16px; font-weight: 500; }
-  .split .trait .cap p { font-size: 13px; color: var(--mute); }
+  .split .trait .cap p { font-size: 14px; color: var(--mute); }
   /* where I'm from: the globe alone, centered in its panel */
   .split .trait .vis.origin { position: relative; display: grid; place-items: center; margin: 0; flex-direction: column; }
   .split .trait .vis.origin .globe, .split .trait .vis.origin.open .globe { width: 72%; height: auto; aspect-ratio: 1; max-width: 170px; }
@@ -347,7 +349,7 @@ body { font-family: var(--f); }
   .split .trait .prs .pr { margin: 0; width: 84%; }
   .split .trait .prs .pr.live { width: 58%; left: 38%; }
   .split .trait .vid .frame { inset: 0; border-radius: 6px; }
-  .split .trait h2 { font-size: 19px; font-weight: 500; letter-spacing: -.02em; }
+  .split .trait h2 { font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
   .split .trait .cap p { font-size: 14px; }
   .split .tlabel { font-size: 14px; }
   /* right: the case study runs edge to edge, top to bottom of its image */
@@ -372,21 +374,21 @@ body { font-family: var(--f); }
 .fanp { position: relative; height: 100svh; min-height: 640px; padding: 0; overflow: hidden; }
 .fan-intro { position: absolute; left: var(--pad); bottom: clamp(20px, 4vh, 44px); z-index: 2; }
 .fan-intro h1 { margin: 0; font-size: clamp(72px, min(10vw, 17vh), 176px); line-height: .86; letter-spacing: -.06em; font-weight: 500; }
-.fan-intro .about { max-width: 25em; font-size: clamp(15px, min(1.2vw, 2.2vh), 19px); line-height: 1.4; margin: 0 0 clamp(16px, 3vh, 32px); }
+.fan-intro .about { max-width: 25em; font-size: clamp(16px, min(1.2vw, 2.2vh), 20px); line-height: 1.4; margin: 0 0 clamp(16px, 3vh, 32px); }
 .fan { position: absolute; inset: 0; }
 /* each card: placed along an arc that sweeps down to the right */
 .fan-i { position: absolute; margin: 0; display: block; color: var(--ink); transform: rotate(var(--r)); transform-origin: 50% 100%; transition: transform .7s var(--ease); }
 .fan-card { display: block; overflow: hidden; background: #fff; border-radius: 10px; box-shadow: 0 30px 60px -26px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.06); }
 .fan-card video, .fan-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.fan-cap { display: block; margin-top: 12px; font-size: 13px; line-height: 1.35; color: var(--mute); max-width: 22em; }
+.fan-cap { display: block; margin-top: 12px; font-size: 14px; line-height: 1.35; color: var(--mute); max-width: 22em; }
 .fan-cap b { color: var(--ink); font-weight: 500; }
 .fan-cap i { font-style: normal; color: var(--ink); display: inline-block; transition: transform .4s var(--ease); }
 /* Peek: the biggest card, the one to open */
 .fan-case { left: 34%; top: 11%; width: clamp(300px, 30vw, 470px); --r: -6deg; z-index: 4; }
 .fan-case .fan-card { aspect-ratio: 1120 / 960; background: #F2F2F4; }
-.fan-case .fan-cap b { font-size: 15px; }
-.fan-case:hover { transform: rotate(-3deg) translateY(-8px); }
-.fan-case:hover .fan-cap i { transform: translateX(5px); }
+.fan-case .fan-cap b { font-size: 16px; }
+@media (hover: hover) and (pointer: fine) {.fan-case:hover { transform: rotate(-3deg) translateY(-8px); }}
+@media (hover: hover) and (pointer: fine) {.fan-case:hover .fan-cap i { transform: translateX(5px); }}
 /* I ship code: a small stack of Slack messages */
 .fan-pr { left: 64%; top: 13%; width: clamp(200px, 17vw, 280px); --r: 7deg; z-index: 3; }
 .fan-pr .fan-card { background: none; box-shadow: none; overflow: visible; display: grid; }
@@ -394,8 +396,8 @@ body { font-family: var(--f); }
 .fan-pr .fan-card img:nth-child(1) { transform: translate(0, 0) rotate(0); z-index: 3; }
 .fan-pr .fan-card img:nth-child(2) { transform: translate(-10px, 34px) rotate(-4deg); z-index: 2; }
 .fan-pr .fan-card img:nth-child(3) { transform: translate(14px, 70px) rotate(3deg); z-index: 1; }
-.fan-pr:hover .fan-card img:nth-child(2) { transform: translate(-26px, 60px) rotate(-7deg); }
-.fan-pr:hover .fan-card img:nth-child(3) { transform: translate(30px, 124px) rotate(6deg); }
+@media (hover: hover) and (pointer: fine) {.fan-pr:hover .fan-card img:nth-child(2) { transform: translate(-26px, 60px) rotate(-7deg); }}
+@media (hover: hover) and (pointer: fine) {.fan-pr:hover .fan-card img:nth-child(3) { transform: translate(30px, 124px) rotate(6deg); }}
 .fan-pr .fan-cap { margin-top: 96px; }
 /* I think in systems: the billing page */
 .fan-sys { left: 72%; top: 47%; width: clamp(220px, 19vw, 300px); --r: 16deg; z-index: 2; }
@@ -406,7 +408,7 @@ body { font-family: var(--f); }
 .fan-geo .globe { width: 100%; height: auto; aspect-ratio: 1; }
 .fan-geo.open .globe { width: 100%; height: auto; }
 .fan-geo .fan-cap { max-width: 14em; }
-.fan-i:hover { z-index: 6; }
+@media (hover: hover) and (pointer: fine) {.fan-i:hover { z-index: 6; }}
 @media (max-width: 900px) {
   .fanp { height: auto; overflow: visible; padding: 84px var(--pad) 40px; display: flex; flex-direction: column; gap: 40px; }
   .fan, .fan-intro { position: static; }
@@ -415,15 +417,15 @@ body { font-family: var(--f); }
   .fan-intro { order: -1; }
 }
 /* D, tuned: only the cards tilt; captions stay straight and readable */
-.fan-i, .fan-case:hover { transform: none; }
+.fan-i { transform: none; } @media (hover: hover) and (pointer: fine) {.fan-case:hover { transform: none; }}
 .fan-card { transform: rotate(var(--r)); transition: transform .7s var(--ease), box-shadow .7s var(--ease); }
-.fan-i:hover .fan-card { transform: rotate(calc(var(--r) * .4)) translateY(-8px); }
+@media (hover: hover) and (pointer: fine) {.fan-i:hover .fan-card { transform: rotate(calc(var(--r) * .4)) translateY(-8px); }}
 .fan-intro .about { max-width: 22em; }
 .fan-case { left: 40%; top: 11%; width: clamp(280px, min(29vw, 50vh), 460px); --r: -4deg; }
 .fan-pr { left: 70%; top: 12%; width: clamp(180px, 15vw, 250px); --r: 7deg; }
 .fan-pr .fan-card img:nth-child(3) { display: none; }
 .fan-pr .fan-card img:nth-child(2) { transform: translate(-12px, 30px) rotate(-4deg); }
-.fan-pr:hover .fan-card img:nth-child(2) { transform: translate(-24px, 56px) rotate(-7deg); }
+@media (hover: hover) and (pointer: fine) {.fan-pr:hover .fan-card img:nth-child(2) { transform: translate(-24px, 56px) rotate(-7deg); }}
 .fan-pr .fan-cap { margin-top: 64px; }
 .fan-sys { left: 75%; top: 43%; width: clamp(200px, 17vw, 280px); --r: 14deg; }
 .fan-geo { left: 66%; top: 70%; width: clamp(96px, 8vw, 130px); }
@@ -436,8 +438,8 @@ body { font-family: var(--f); }
   .hbar nav, #bar nav { gap: 16px !important; }
 }
 @media (max-width: 420px) {
-  .hbar, #bar { font-size: 13px !important; }
+  .hbar, #bar { font-size: 14px !important; }
   .hbar nav, #bar nav { gap: 12px !important; }
 }
 .hbar a, #bar a { white-space: nowrap; }
-@media (max-width: 420px) { .hbar a, #bar a, #bar nav a { font-size: 13px !important; } .hbar, #bar { gap: 14px; } }
+@media (max-width: 420px) { .hbar a, #bar a, #bar nav a { font-size: 14px !important; } .hbar, #bar { gap: 14px; } }

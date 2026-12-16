@@ -248,12 +248,16 @@
     a.addEventListener('click', function (e) {
       if (!g || reduce || e.metaKey || e.ctrlKey) return;
       e.preventDefault();
-      var r = a.getBoundingClientRect(), w = document.createElement('div');
+      /* Dec 16: the card opens with a clip-path reveal (compositor-friendly) in 400ms, not by animating left/top/width/height for 600ms */
+      var r = a.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, w = document.createElement('div');
+      var go = function () { window.location.href = a.getAttribute('href'); };
       w.className = 'wipe';
-      w.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+      w.style.cssText = 'left:0;top:0;width:100%;height:100%;border-radius:0;box-shadow:none';
       document.body.appendChild(w);
-      g.to(w, { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight, borderRadius: 0, duration: 0.6, ease: 'power3.inOut',
-        onComplete: function () { window.location.href = a.getAttribute('href'); } });
+      if (!w.animate) { go(); return; }
+      w.animate([{ clipPath: 'inset(' + r.top + 'px ' + (W - r.right) + 'px ' + (H - r.bottom) + 'px ' + r.left + 'px round 22px)' },
+                 { clipPath: 'inset(0px 0px 0px 0px round 0px)' }],
+                { duration: 400, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' }).onfinish = go;
     });
   });
   window.addEventListener('pageshow', function () { document.querySelectorAll('.wipe').forEach(function (w) { w.remove(); }); });

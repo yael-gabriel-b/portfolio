@@ -628,7 +628,7 @@
       m.type = 'button'; m.className = 'dch';
       m.innerHTML = '<b>' + (++chN) + '</b><span>' + nm + '</span>';
       m.setAttribute('aria-label', 'Chapter ' + chN + ': ' + nm);
-      m.addEventListener('click', function () { document.getElementById(s.id).scrollIntoView({ behavior: 'smooth' }); });
+      m.addEventListener('click', function () { document.getElementById(s.id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
       dots.appendChild(m); chMarks[s.chapter] = m;
     }
     var b = document.createElement('button');
@@ -641,7 +641,7 @@
     if (i && s.chapter !== prevCh && !s.chapter) b.className = 'newch';
     b.className = (b.className + ' sd' + (s.layout === 'chapter' ? ' chd' : '')).trim();
     prevCh = s.chapter;
-    b.addEventListener('click', function () { document.getElementById(s.id).scrollIntoView({ behavior: 'smooth' }); });
+    b.addEventListener('click', function () { document.getElementById(s.id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     dots.appendChild(b);
   });
   document.body.appendChild(dots);
@@ -703,6 +703,11 @@
     window.addEventListener('keydown', onInput, true);
     window.addEventListener('wheel', onInput, { capture: true, passive: true });
     setTimeout(collapse, 5000);
+    /* Dec 17: the keys step aside on the last slide, so they never sit on top of "Take a look →" */
+    var foot = document.querySelector('.st-foot');
+    if (foot && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { k.classList.toggle('off', es[0].isIntersecting); }).observe(foot);
+    }
   })();
 
   /* jobs first, then the real screens: plays each time the phones come into view */
@@ -821,7 +826,7 @@
       if (!els.length) return;
       /* the cover arrives as one piece: a single soft fade, nothing staggered */
       if (sec.id === 'top') return; /* already on screen at first paint: no fade */
-      var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 80%', toggleActions: 'play none none reverse' } });
+      var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 80%', once: true } });
       els.forEach(function (e, k) {
         /* data-delay lets a visual set its own timing (e.g. phones arriving one after the other) */
         var t = e.dataset.delay != null ? +e.dataset.delay : k * 0.08;
@@ -833,7 +838,7 @@
 
     /* charts: bars grow once when the chart comes into view, then badges land */
     root.querySelectorAll('[data-chart]').forEach(function (ch) {
-      var isF = ch.classList.contains('funnel'), ST = { trigger: ch, start: 'top 75%', toggleActions: 'play none none reverse' };
+      var isF = ch.classList.contains('funnel'), ST = { trigger: ch, start: 'top 75%', once: true };
       /* funnel: the reader gets a moment with the title, then the bars rise slowly, then the drop line draws */
       if (isF) {
         gsap.from(ch.querySelectorAll('.cb'), { scaleY: 0, transformOrigin: '50% 100%', duration: 1.4, delay: 0.7, ease: 'power2.out', stagger: 0.09, scrollTrigger: ST });
@@ -841,22 +846,22 @@
         gsap.from(ch.querySelectorAll('.fgap'), { autoAlpha: 0, duration: 0.9, delay: 2.2, ease: 'power2.out', scrollTrigger: ST });
       }
       if (!isF) gsap.from(ch.querySelectorAll('.cb, .dbar'), { scaleY: 0, transformOrigin: '50% 100%', duration: 1.1, ease: 'power3.out', stagger: 0.012,
-        scrollTrigger: { trigger: ch, start: 'top 75%', toggleActions: 'play none none reverse' } });
+        scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
       /* funnel: the green line draws itself and its end points land, after the bars have risen */
       var dl = ch.querySelector('.fdrop line');
       if (dl) {
-        gsap.fromTo(dl, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 1.3, delay: 2.4, ease: 'power2.inOut', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', toggleActions: 'play none none reverse' } });
+        gsap.fromTo(dl, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 1.3, delay: 2.4, ease: 'power2.inOut', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
         var cs = ch.querySelectorAll('.fdrop circle');
-        gsap.fromTo(cs[0], { opacity: 0 }, { opacity: 1, duration: 0.3, delay: 2.3, immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', toggleActions: 'play none none reverse' } });
-        gsap.fromTo(cs[1], { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.4, delay: 3.6, ease: 'back.out(2)', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', toggleActions: 'play none none reverse' } });
+        gsap.fromTo(cs[0], { opacity: 0 }, { opacity: 1, duration: 0.3, delay: 2.3, immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
+        gsap.fromTo(cs[1], { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.4, delay: 3.6, ease: 'back.out(2)', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
       }
       if (!isF) gsap.from(ch.querySelectorAll('.lift, .dmark, .fgap'), { autoAlpha: 0, y: 8, scale: 0.8, duration: 0.6, delay: 0.9, ease: 'back.out(2)',
-        scrollTrigger: { trigger: ch, start: 'top 75%', toggleActions: 'play none none reverse' } });
+        scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
     });
 
     /* "how it works" is a journey: a path draws while the phones arrive one by one */
     root.querySelectorAll('.journey').forEach(function (j) {
-      var tl = gsap.timeline({ scrollTrigger: { trigger: j, start: 'top 75%', toggleActions: 'play none none reverse' } });
+      var tl = gsap.timeline({ scrollTrigger: { trigger: j, start: 'top 75%', once: true } });
       tl.from(j.querySelector('.path'), { scaleX: 0, transformOrigin: '0 50%', duration: 1.8, ease: 'power2.inOut' }, 0)
         .from(j.querySelectorAll('[data-j]'), { y: 48, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.22 }, 0.05);
     });
@@ -864,12 +869,12 @@
     /* the sticker lands on top of the chapter title */
     root.querySelectorAll('[data-pop]').forEach(function (st) {
       gsap.fromTo(st, { scale: 0.5, rotation: -24, autoAlpha: 0 }, { scale: 1, rotation: -9, autoAlpha: 1, duration: 0.7, ease: 'back.out(1.8)', delay: 0.5,
-        scrollTrigger: { trigger: st.closest('.s'), start: 'top 60%', toggleActions: 'play none none reverse' } });
+        scrollTrigger: { trigger: st.closest('.s'), start: 'top 60%', once: true } });
     });
 
     /* "only from changing the design": a highlighter swipe, then a handwritten nudge to read it again */
     root.querySelectorAll('.reread').forEach(function (r) {
-      var tl = gsap.timeline({ scrollTrigger: { trigger: r, start: 'top 70%', toggleActions: 'play none none reverse' } });
+      var tl = gsap.timeline({ scrollTrigger: { trigger: r, start: 'top 70%', once: true } });
       tl.fromTo(r.querySelector('mark'), { backgroundSize: '0% 38%' }, { backgroundSize: '100% 38%', duration: 1.1, ease: 'power2.inOut' }, 0.9)
         .from(r.querySelector('.reread-note'), { autoAlpha: 0, y: -6, rotation: -10, duration: 0.6, ease: 'back.out(2)' }, 1.9);
     });
@@ -877,7 +882,7 @@
     /* "no reason to come back": the journey stacks up */
     root.querySelectorAll('[data-stack]').forEach(function (st) {
       gsap.from(st.querySelectorAll('.st-c:not(.st-end)'), { x: -40, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12,
-        scrollTrigger: { trigger: st, start: 'top 75%', toggleActions: 'play none none reverse' } });
+        scrollTrigger: { trigger: st, start: 'top 75%', once: true } });
     });
   });
 
@@ -923,7 +928,7 @@
         onToggle: function (self) { active = self.isActive; holdDot(i, active ? Math.max(cur, 0) : null, n); },
         onUpdate: function (self) { set(Math.min(n - 1, Math.floor(self.progress * n * 0.999))); } });
       steps.forEach(function (s, k) {
-        s.addEventListener('click', function () { window.scrollTo({ top: t.start + (t.end - t.start) * (k + 0.5) / n, behavior: 'smooth' }); });
+        s.addEventListener('click', function () { window.scrollTo({ top: t.start + (t.end - t.start) * (k + 0.5) / n, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
       });
       set(0);
     });
