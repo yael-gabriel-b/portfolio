@@ -107,6 +107,59 @@ figcaption { font-size: 13px; color: var(--mute); margin-top: 12px; }
 .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 .browser-bar span { flex: 1; text-align: center; margin-right: 40px; }
 .browser .m { width: 100%; }
+
+/* Dec 16: the landing page sits inside the browser window and the reader scrolls it
+   themselves. It used to be a video: the window cropped it, so the bottom of every frame was
+   cut off, and it ran at its own speed whether or not you had finished looking. */
+
+/* a window shaped like a screen. The viewport is 16:9 and the chrome bar sits above it, so the
+   whole thing lands near a laptop's 16:10 — it was 2.25:1 before, far wider and shorter than
+   any screen. The width follows from the height, so the frame shrinks rather than overflowing. */
+.browser.screen { width: min(100%, calc(40vh * 16 / 9)); margin-inline: auto; }
+.site-scroll {
+  aspect-ratio: 16 / 9; background: var(--bg);
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, .28) transparent;
+}
+/* the slide rules give every picture in a browser a fixed height; this one earns its own */
+.slides .browser .site-scroll.m,
+.slides .fig-browser .browser .site-scroll.m,
+.slides .brandv .fig-browser .browser .site-scroll.m,
+.slides #look .brandv .fig-browser .browser .site-scroll.m { height: auto; max-height: none; width: 100%; }
+.site-scroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.site-scroll::-webkit-scrollbar { width: 9px; }
+.site-scroll::-webkit-scrollbar-track { background: transparent; }
+.site-scroll::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .26); border-radius: 99px; border: 2px solid transparent; background-clip: content-box; }
+.site-scroll::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, .42); background-clip: content-box; }
+.site-plate, .site-rest { display: block; width: 100%; height: auto; }
+
+/* the hero: a captured sky with the real products flying through it, as they do on the site.
+   The depth, the speed and the fading are driven from engine.js, which measured them off the
+   live page; the box here is the site's own 220px in a 1024px sky. */
+.site-sky { position: relative; overflow: hidden; perspective: 600px; }
+.site-fly { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; }
+.site-fly span {
+  position: absolute; left: 50%; top: 50%; width: 21.5%; aspect-ratio: 1;
+  transform: translate3d(-50%, -50%, 0); opacity: 0; will-change: transform, opacity;
+}
+.site-fly img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .13)); }
+
+/* macOS hides its scrollbars until you scroll, so the window needs to say so itself.
+   The hint sits outside the scrolling part and leaves the moment the reader scrolls. */
+.site-win { position: relative; }
+.site-hint {
+  position: absolute; right: 12px; bottom: 12px; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px; border-radius: 99px;
+  font-size: 11px; font-weight: 500; letter-spacing: .02em;
+  color: #fff; background: rgba(10, 10, 10, .62);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: opacity .45s var(--ease);
+}
+.site-hint i { font-style: normal; animation: site-nudge 1.9s var(--ease) infinite; }
+.site-win.scrolled .site-hint { opacity: 0; }
+@keyframes site-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) { .site-hint i { animation: none; } }
 .ph { width: 100%; height: 100%; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 16px; border: 1px dashed var(--line); color: var(--mute); font-size: 13px; }
 .phone .ph { border: 0; min-height: 0; }
 .ph small { font-size: 12px; }
@@ -1849,3 +1902,10 @@ mark, mark.hl-y, .reread mark, #stands mark.hl-y {
 /* Dec 5 (comment): phones overlap the bottom of the desktop (not sticking out at the top), and the whole cover visual sits higher */
 .cv2-v .cpk-ph { top: 48%; margin-top: 0; }
 @media (min-width: 901px) { .cv2-v .cpk { top: -80px; } }
+
+/* Dec 16: nicer line breaks. Titles and short lines balance their line lengths; body text avoids a lone
+   last word. The left edge stays aligned; only where lines break changes. */
+h1, h2, h3, h4, h5, h6, figcaption, blockquote, .cvc-line, .cvc-tr b { text-wrap: balance; }
+p, li, dd, figcaption span { text-wrap: pretty; }
+/* Dec 16: chapter titles ("Growing Peek", "Retaining Peek members", "The brand") about a third smaller */
+.chap-t { font-size: clamp(52px, 7.4vw, 112px) !important; line-height: .9 !important; }

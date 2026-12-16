@@ -804,3 +804,108 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
   .cv-o .tr-pr .prs img:nth-child(3) { transform: translateY(-124%) scale(.9) !important; }
   .cv-o .tr-int .ints img:nth-child(1), .cv-o .tr-int .ints img:nth-child(2), .cv-o .tr-int .ints img:nth-child(3) { display: block !important; position: absolute !important; inset: auto auto 0 0 !important; width: 70% !important; height: auto !important; aspect-ratio: 4 / 3; }
 }
+
+/* Dec 16: the Peek card on the home cover copies the case study hero (.cpk): same desktop frame
+   and phone proportions, phones hanging below the frame's bottom edge. The whole picture is sized
+   from the image area's height so the phones fit, starts a little in from the left and runs past
+   the card's right edge, where the card crops it. */
+.cv-o .cvo-case { overflow: hidden !important; }
+.cv-o .cvo-case .cvo-img { position: relative !important; overflow: hidden !important; clip-path: none !important; padding: 0 !important; display: block !important; container-type: size; }
+.cv-o .cvo-case .pk { --w: calc(100cqw - 40px); position: absolute !important; top: 20px !important; left: calc((100cqw - var(--w)) / 2) !important; width: var(--w) !important; max-width: none !important; margin: 0 !important; transform: none !important; aspect-ratio: 1800 / 1015 !important; }
+.cv-o .cvo-case .pk-desk { position: absolute !important; left: 0 !important; top: 0 !important; bottom: auto !important; width: 100% !important; display: flex !important; flex-direction: column !important; border-radius: 12px !important; overflow: hidden !important; transform: none !important; background: #fff !important; box-shadow: 0 18px 36px -22px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.06) !important; }
+.cv-o .cvo-case .pk-desk img { display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 1800 / 989 !important; object-fit: cover !important; object-position: top left !important; }
+.cv-o .cvo-case .pk-ph { position: absolute !important; top: 67% !important; bottom: auto !important; width: 15% !important; height: auto !important; aspect-ratio: 440 / 954 !important; transform: none !important; border: 0 !important; border-radius: 12px !important; overflow: hidden !important; background: #fff !important; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 14px 28px -18px rgba(0,0,0,.12) !important; transition: none !important; }
+.cv-o .cvo-case .pk-ph img, .cv-o .cvo-case .pk-ph video { display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top !important; }
+.cv-o .cvo-case .pk-ph.p1 { left: 25.5% !important; right: auto !important; z-index: 2; }
+.cv-o .cvo-case .pk-ph.p2 { left: 42.5% !important; right: auto !important; z-index: 3; }
+.cv-o .cvo-case .pk-ph.p3 { left: 59.5% !important; right: auto !important; z-index: 2; }
+.cv-o .cvo-case:hover .pk-ph { transform: none !important; }
+/* Dec 16: no hover subtitle under "I ship code" */
+.cv-o .tr-pr figcaption span { display: none !important; }
+/* Dec 16: the Peek card's subtitle uses the card's full width */
+.cv-o .cvo-case .cvc-line { max-width: none !important; }
+/* Dec 16: below 1181px the Peek card stacks and nothing gives the picture area a height, so it collapsed
+   to zero. Give it one from its width, tall enough for the desktop frame and the phones under it. */
+@media (max-width: 1180px) {
+  .cv-o .cvo-case .cvo-img { flex: none !important; height: auto !important; aspect-ratio: 1 / .68 !important; }
+}
+@media (max-width: 600px) {
+  .cv-o .cvo-case .pk { --w: calc(100cqw - 32px); top: 16px !important; }
+
+}
+/* Dec 16: the home Peek card shows the desktop only, no phones */
+.cv-o .cvo-case .pk-ph { display: none !important; }
+@media (max-width: 1180px) { .cv-o .cvo-case .cvo-img { aspect-ratio: 1 / .6 !important; } }
+/* Dec 16: "I ship code" fills the same height as the other two pictures at rest (three messages
+   stacked, full width), and fans out further on hover. */
+@media (min-width: 1181px) and (hover: hover) {
+  .cv-o .tr-pr .prs img { width: 100% !important; }
+  .cv-o .tr-pr .prs img:nth-child(1) { transform: none; }
+  .cv-o .tr-pr .prs img:nth-child(2) { transform: translateY(-68%) scale(.97); opacity: 1 !important; }
+  .cv-o .tr-pr .prs img:nth-child(3) { transform: translateY(-136%) scale(.94); opacity: 1 !important; }
+  .cv-o .tr-pr .prs img:nth-child(n+4) { transform: translateY(-136%) scale(.94); opacity: 0 !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(2) { transform: translateY(-115%) !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(3) { transform: translateY(-230%) !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(4) { transform: translateY(-345%) !important; opacity: 1 !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(5) { transform: translateY(-460%) !important; opacity: 1 !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(n+6) { transform: translateY(-460%) !important; opacity: 0 !important; }
+}
+/* Dec 16: the three trait pictures fill identical boxes, edge to edge. */
+@media (min-width: 1181px) and (hover: hover) {
+  .cv-o .cvo-traits .tv { height: auto !important; aspect-ratio: 5 / 3 !important; position: relative !important; }
+  .cv-o .tr-sys .sysv { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+  .cv-o .tr-sys .sysv video { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top left !important; }
+  .cv-o .tr-int .tv img { position: absolute !important; top: auto !important; right: auto !important; width: 72% !important; height: 80% !important; object-fit: cover !important; margin: 0 !important; }
+  .cv-o .tr-int:not(:hover) .tv img { transform: none !important; }
+  .cv-o .tr-int .tv img:nth-child(1) { left: 0 !important; bottom: 0 !important; z-index: 3; }
+  .cv-o .tr-int .tv img:nth-child(2) { left: 14% !important; bottom: 10% !important; z-index: 2; }
+  .cv-o .tr-int .tv img:nth-child(3) { left: 28% !important; bottom: 20% !important; z-index: 1; }
+  .cv-o .tr-pr .prs { display: block !important; padding: 0 !important; }
+  .cv-o .tr-pr .prs img { position: absolute !important; left: 0 !important; top: auto !important; width: 100% !important; transform: none !important; }
+  .cv-o .tr-pr .prs img:nth-child(1) { bottom: 0 !important; z-index: 6; opacity: 1 !important; }
+  .cv-o .tr-pr .prs img:nth-child(2) { bottom: 26% !important; z-index: 5; opacity: 1 !important; }
+  .cv-o .tr-pr .prs img:nth-child(3) { bottom: 52% !important; z-index: 4; opacity: 1 !important; }
+  .cv-o .tr-pr .prs img:nth-child(4) { bottom: 76% !important; z-index: 3; opacity: 1 !important; }
+  .cv-o .tr-pr .prs img:nth-child(n+5) { bottom: 76% !important; opacity: 0 !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(2) { transform: translateY(-26%) !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(3) { transform: translateY(-52%) !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(4) { transform: translateY(-78%) !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(5) { transform: translateY(-104%) !important; opacity: 1 !important; }
+}
+/* Dec 16: compact Peek card: no "Product strategy + design" label, the picture area is exactly as tall
+   as the desktop frame (it sits in the flow now), and the card is only as tall as its content. */
+.cv-o .cvo-case .cvc-k { display: none !important; }
+.cv-o .cvo-case { align-self: center !important; height: auto !important; }
+.cv-o .cvo-case .cvo-img { flex: none !important; height: auto !important; aspect-ratio: auto !important; container-type: inline-size !important; padding: 20px 20px 0 !important; }
+.cv-o .cvo-case .pk { position: relative !important; top: auto !important; left: auto !important; width: 100% !important; aspect-ratio: auto !important; height: auto !important; }
+.cv-o .cvo-case .pk-desk { position: relative !important; }
+.cv-o .cvo-case .cvo-info { padding-top: 18px !important; }
+@media (max-width: 1180px) { .cv-o .cvo-case .cvo-img { aspect-ratio: auto !important; } }
+@media (max-width: 600px) { .cv-o .cvo-case .cvo-img { padding: 16px 16px 0 !important; } }
+/* Dec 16: the equal trait boxes apply at every width, not only on wide screens. */
+.cv-o .cvo-traits .tv { height: auto !important; aspect-ratio: 5 / 3 !important; position: relative !important; overflow: visible !important; padding: 0 !important; }
+.cv-o .tr-sys .sysv { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; }
+.cv-o .tr-sys .sysv video { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top left !important; }
+.cv-o .tr-int .tv img { display: block !important; position: absolute !important; top: auto !important; right: auto !important; width: 72% !important; height: 80% !important; object-fit: cover !important; margin: 0 !important; }
+.cv-o .tr-int .tv img:nth-child(1) { left: 0 !important; bottom: 0 !important; z-index: 3; }
+.cv-o .tr-int .tv img:nth-child(2) { left: 14% !important; bottom: 10% !important; z-index: 2; }
+.cv-o .tr-int .tv img:nth-child(3) { left: 28% !important; bottom: 20% !important; z-index: 1; }
+.cv-o .tr-int:not(:hover) .tv img { transform: none !important; }
+.cv-o .tr-pr .prs { display: block !important; padding: 0 !important; }
+.cv-o .tr-pr .prs img { display: block !important; position: absolute !important; left: 0 !important; right: auto !important; top: auto !important; width: 100% !important; height: auto !important; padding: 0 !important; transform: none !important; }
+.cv-o .tr-pr .prs img:nth-child(1) { bottom: 0 !important; z-index: 6; opacity: 1 !important; }
+.cv-o .tr-pr .prs img:nth-child(2) { bottom: 26% !important; z-index: 5; opacity: 1 !important; }
+.cv-o .tr-pr .prs img:nth-child(3) { bottom: 52% !important; z-index: 4; opacity: 1 !important; }
+.cv-o .tr-pr .prs img:nth-child(4) { bottom: 76% !important; z-index: 3; opacity: 1 !important; }
+.cv-o .tr-pr .prs img:nth-child(n+5) { bottom: 76% !important; opacity: 0 !important; }
+@media (min-width: 1181px) and (hover: hover) {
+  .cv-o .tr-pr:hover .prs img:nth-child(2) { transform: translateY(-26%) !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(3) { transform: translateY(-52%) !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(4) { transform: translateY(-78%) !important; }
+  .cv-o .tr-pr:hover .prs img:nth-child(5) { transform: translateY(-104%) !important; opacity: 1 !important; }
+}
+
+/* Dec 16: nicer line breaks. Titles and short lines balance their line lengths; body text avoids a lone
+   last word. The left edge stays aligned; only where lines break changes. */
+h1, h2, h3, h4, h5, h6, figcaption, blockquote, .cvc-line, .cvc-tr b { text-wrap: balance; }
+p, li, dd, figcaption span { text-wrap: pretty; }

@@ -553,3 +553,8 @@ html.qmod-lock { overflow: hidden; }
   /* no hover on a touch screen, so the sound switch stays put */
   .ovp.snd .ovp-snd { opacity: 1; }
 }
+
+/* Dec 16: nicer line breaks. Titles and short lines balance their line lengths; body text avoids a lone
+   last word. The left edge stays aligned; only where lines break changes. */
+h1, h2, h3, h4, h5, h6, figcaption, blockquote, .cvc-line, .cvc-tr b { text-wrap: balance; }
+p, li, dd, figcaption span { text-wrap: pretty; }

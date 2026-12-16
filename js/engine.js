@@ -69,9 +69,98 @@
       '<div class="flow" style="--n:' + v.flow.length + '">' + flow + '</div></div></figure></div>';
   };
 
-  /* the landing page, then the emails land on top of it */
+  /* Dec 16: a website shown as a video was cropped to the frame, so the bottom of every frame
+     was cut off, and the compression showed. The page is a picture now, inside a window the
+     reader scrolls themselves, at a real screen's proportions.
+
+     The hero is the exception. On the real site it is a sky with products flying out of it, so
+     freezing it would lose the thing that makes it. The sky was captured on its own, and the
+     flight below is the site's own, measured off it: perspective 1.172 times the width, boxes
+     220px in a 1024px sky, about a quarter of a width travelled per second, a slow sideways
+     drift, fading in far away and out again as they pass, and each one painted in front of
+     whatever is further off. Everything is a fraction of the sky, so it holds at any size. */
+  var FLY_SRC = ['silver-bag', 'sunglasses', 'camera', 'lipgloss', 'suitcase', 'phone-case', 'lamp', 'chair'];
+
+  function siteWindow(m) {
+    if (!m.scroll) return media(m, 'm');
+    var fly = FLY_SRC.map(function (f) {
+      return '<span><img src="media/lp/' + f + '.webp" alt="" loading="lazy" decoding="async"></span>';
+    }).join('');
+    return '<div class="site-win">' +
+      '<div class="site-scroll m" tabindex="0" role="group" aria-label="' + esc(m.alt) + '. Scroll to see the whole page.">' +
+        '<div class="site-sky">' +
+          '<img class="site-plate" src="' + m.hero + '" alt="' + esc(m.alt) + '" loading="lazy" decoding="async">' +
+          '<div class="site-fly" aria-hidden="true">' + fly + '</div>' +
+        '</div>' +
+        '<img class="site-rest" src="' + m.rest + '" alt="" loading="lazy" decoding="async">' +
+      '</div>' +
+      '<span class="site-hint" aria-hidden="true">Scroll <i>\u2193</i></span>' +
+    '</div>';
+  }
+
+  /* the flight itself */
+  var FAR = -0.90, NEAR = 0.95, SOLID_IN = -0.62, FADE_OUT = 0.45;
+
+  function flyField(win) {
+    var sky = win.querySelector('.site-sky');
+    var els = [].slice.call(win.querySelectorAll('.site-fly span'));
+    if (!sky || !els.length) return null;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+
+    /* a fresh place to come from, and a wait before it sets off, so the sky is never
+       the same twice and never evenly full the way a looping animation would be */
+    var place = function (it, z) {
+      it.x = rnd(0.50, 0.88); it.y = rnd(0.16, 0.76);
+      it.dx = rnd(-0.005, 0.030); it.dy = rnd(-0.005, 0.030);
+      it.vz = rnd(0.21, 0.31);
+      it.z = z;
+    };
+    els.forEach(function (el, i) {
+      el._f = {};
+      place(el._f, -6 + (i / els.length) * (NEAR + 6));
+    });
+
+    var running = false, last = 0, w = 0, h = 0;
+    var draw = function (dt) {
+      var nw = sky.clientWidth, nh = sky.clientHeight;
+      if (!nw) return;
+      if (nw !== w) { w = nw; sky.style.perspective = (1.172 * w) + 'px'; }
+      h = nh;
+      els.forEach(function (el) {
+        var f = el._f;
+        f.z += f.vz * dt; f.x += f.dx * dt; f.y += f.dy * dt;
+        /* a long wait out of sight before it comes round again: the real sky holds two to
+           six at a time, never all of them at once */
+        if (f.z > NEAR) place(f, rnd(-5.5, -1.3));
+        var o = f.z < SOLID_IN ? (f.z - FAR) / (SOLID_IN - FAR)
+              : f.z > FADE_OUT ? (NEAR - f.z) / (NEAR - FADE_OUT) : 1;
+        el.style.opacity = o < 0 ? 0 : o > 1 ? 1 : o;
+        el.style.zIndex = Math.round(1000 - f.z * 400);
+        el.style.transform = 'translate3d(calc(-50% + ' + ((f.x - 0.5) * w).toFixed(1) + 'px), ' +
+          'calc(-50% + ' + ((f.y - 0.5) * h).toFixed(1) + 'px), ' + (f.z * w).toFixed(1) + 'px)';
+      });
+    };
+    var frame = function (t) {
+      if (!running || !win.isConnected) { running = false; return; }
+      var dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
+      last = t;
+      draw(dt);
+      requestAnimationFrame(frame);
+    };
+    draw(0);
+    return {
+      /* it only flies while someone can see it */
+      set: function (on) {
+        if (still) return;
+        if (on && !running) { running = true; last = 0; requestAnimationFrame(frame); }
+        else if (!on) running = false;
+      }
+    };
+  }
+
   V.brand = function (v) {
-    return '<div class="brandv"><figure class="fig fig-browser" data-r data-media><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>' + esc(v.site.url) + '</span></div>' + media(v.site, 'm') + '</div></figure>' +
+    return '<div class="brandv"><figure class="fig fig-browser" data-r data-media><div class="browser' + (v.site.scroll ? ' screen' : '') + '"><div class="browser-bar"><i></i><i></i><i></i><span>' + esc(v.site.url) + '</span></div>' + siteWindow(v.site) + '</div></figure>' +
       '<div class="em-row" style="--n:' + v.emails.length + '">' + v.emails.map(function (e, k) {
         return '<figure class="em-c" ' + at(v.emailsAt) + ' style="--k:' + k + '"><div class="shot">' + media(e, 'm') + '</div>' + (v.captions === false ? '' : '<figcaption>' + e.label + '</figcaption>') + '</figure>';
       }).join('') + '</div></div>';
@@ -403,9 +492,9 @@
       '<div class="rch-h" data-r><b>' + v.n + '</b><span>' + v.t + '</span></div>' +
       '<div class="rch-g" data-r aria-hidden="true">' + d + '</div>' +
       '<div class="rch-lg" data-r><span class="o">' + v.legend[0] + '</span><span>' + v.legend[1] + '</span></div>' +
-      '<div class="rch-did" data-r><span class="rch-l">' + v.did.label + '</span>' +
+      (!v.did ? '' : '<div class="rch-did" data-r><span class="rch-l">' + v.did.label + '</span>' +
         v.did.items.map(function (it) { return '<span class="rch-ph"><img src="' + it.src + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async"></span><i class="rch-ar" aria-hidden="true">→</i>'; }).join('') +
-        '<b class="rch-end">' + v.did.end + '</b></div>' +
+        '<b class="rch-end">' + v.did.end + '</b></div>') +
       '</div>';
   };
 
@@ -635,6 +724,21 @@
     });
   }, { threshold: 0.2 });
   root.querySelectorAll('video[data-autoplay]').forEach(function (v) { v.muted = true; vio.observe(v); });
+
+  /* the hero only flies while someone can see it */
+  var hio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.target._fly) e.target._fly.set(e.isIntersecting && !veiled); });
+  }, { threshold: 0.15 });
+  root.querySelectorAll('.site-win').forEach(function (e) { e._fly = flyField(e); hio.observe(e); });
+
+  /* the website window: the "Scroll" hint goes once the reader has taken the point */
+  root.querySelectorAll('.site-scroll').forEach(function (sc) {
+    var win = sc.closest('.site-win');
+    if (!win) return;
+    sc.addEventListener('scroll', function () {
+      if (sc.scrollTop > 8) win.classList.add('scrolled');
+    }, { passive: true });
+  });
 
   /* beats: set a section's state */
   function setBeat(sec, b) {
@@ -951,7 +1055,7 @@
        Only the arrow, Page and Space keys step one stop at a time. */
     var obs = null;
     var onKey = function (e) {
-      if (e.target.closest && e.target.closest('input, textarea')) return;
+      if (e.target.closest && e.target.closest('input, textarea, .site-scroll')) return;
       var k = e.key;
       if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); if (moving) queued = 1; else go(1); }
       else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); if (moving) queued = -1; else go(-1); }

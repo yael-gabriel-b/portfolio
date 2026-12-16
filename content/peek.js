@@ -78,7 +78,7 @@ window.CASE_STUDY = {
         { src: 'media/joining-v3.mp4', alt: 'Joined Peek: Looking for your next match, with the product lens moving', label: '03 Joined' },
         { src: 'media/webapp-match-v2.webp', alt: 'Web app: We found you a match, a free sample of Milk RX Hand Renewal Cream. Apply to get it', label: '04 Get matched', note: '<b>30 min</b> average time for a campaign to fill' },
         { src: 'media/webapp-picked-v2.webp', alt: 'Picked for a product: the order is being prepared', label: '05 Get picked' },
-        { src: 'media/review.mp4', alt: 'Writing a review with photos and videos', label: '06 Review it', note: '<b>91%</b> of members who got a sample left a review' }
+        { src: 'media/review-stars.webp', alt: 'Rating the product: five stars', label: '06 Review it', note: '<b>91%</b> of members who got a sample left a review' }
       ] }
     },
 
@@ -202,7 +202,7 @@ window.CASE_STUDY = {
     {
       id: 'held', chapter: 'Growing Peek', layout: 'split',
       kick: 'It held over time',
-      title: '56% more new members every day, <span class="reread"><mark>only from changing the design</mark><span class="reread-note"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M6 30 C 10 18, 18 10, 30 6"/><path d="M22 4 L 31 5.5 L 28 14"/></svg>read that again.<br>yes, just design.</span></span>',
+      title: '56% more new members every day, <span class="reread"><mark>only from changing the design</mark><span class="reread-note"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M6 30 C 10 18, 18 10, 30 6"/><path d="M22 4 L 31 5.5 L 28 14"/></svg>yes, just design.</span></span>',
       body: [ 'No new reward, no new product. Only the page changed. We opened variant B to everyone, and it held: from about 400 to over 600 new members a day.' ],
       visual: { type: 'daily',
         legend: { pre: 'Before the test', test: 'A/B test', post: 'Variant B for everyone' },
@@ -232,12 +232,7 @@ window.CASE_STUDY = {
       ],
       /* Dec 5: one screen, no steps. The 62% is the hero; the sampling journey shrinks to a small strip */
       visual: { type: 'reach', hollow: 62, n: '62%', t: 'of 80K members haven’t had a sampling opportunity yet',
-        legend: [ 'No opportunity yet', 'Had one' ],
-        did: { label: 'The 38% who did:', end: 'Then what?', items: [
-          { src: 'media/email-apply.webp', alt: 'Peek email: We found something for you' },
-          { src: 'media/email-picked.webp', alt: 'Peek email: You’re in, the product is on its way' },
-          { src: 'media/review-stars.webp', alt: 'Rating the product: five stars' }
-        ] } }
+        legend: [ 'No opportunity yet', 'Had one' ] }
     },
 
     {
@@ -268,7 +263,7 @@ window.CASE_STUDY = {
       /* the three phones show the real screens; hover a phone to see its job */
       visual: { type: 'screens', size: 'large', jobs: true, jobsLabel: 'The job', items: [
         { src: 'media/tab-explore-v2.mp4', alt: 'Dragging around the Explore grid and expressing interest', label: 'Explore', title: 'Discover what’s available.', note: 'Browse what brands are offering and express interest.', delay: .5 },
-        { src: 'media/tab-invites-v2.mp4', alt: 'Receiving an invitation and managing participation in the Invites tab', label: 'Invites', title: 'See what we’ve found for you.', note: 'Receive opportunities and manage participation.', delay: 1 },
+        { src: 'media/tab-invites-v2.mp4', alt: 'Receiving an invitation and managing participation in the Matches tab', label: 'Matches', title: 'See what we’ve found for you.', note: 'Receive opportunities and manage participation.', delay: 1 },
         { src: 'media/tab-profile-v4.mp4', alt: 'Sharing and updating interests in the Profile tab', label: 'Profile', title: 'Tell us who you are.', note: 'Share and manage your preferences.', delay: 1.5 }
       ] }
     },
@@ -281,9 +276,9 @@ window.CASE_STUDY = {
     },
 
     {
-      id: 'invites', chapter: 'Retaining Peek members', layout: 'stacked', dot: 'One Invites tab',
+      id: 'invites', chapter: 'Retaining Peek members', layout: 'stacked', dot: 'One Matches tab',
       kick: 'Infrastructure for experimentation',
-      title: 'One Invites tab, same building blocks, any kind of invitation',
+      title: 'One Matches tab, same building blocks, any kind of invitation',
       body: [
         'Sampling was the first invitation, not the only one. I designed a shared structure for invitations, allowing different product teams to test new offerings without redesigning the experience.',
         '<b>Teams can experiment independently. Shoppers always know where to go.</b>'
@@ -294,11 +289,11 @@ window.CASE_STUDY = {
         title: '',
         rows: [ 'From', 'You get', 'Action', 'Journey' ],
         cols: [
-          { label: 'Sampling', status: 'Testing', src: 'media/invites/sampling-v3.webp', alt: 'Invites tab: we found you a match, a free sample of Milk RX Hand Cream by Beekman 1802, Apply to get it', vals: [ 'Brand', 'Free product', 'Apply', 'Apply → Try → Review' ] },
-          { label: 'Interview', status: 'Future', src: 'media/invites/interview-v3.webp', alt: 'Invites tab: a paid interview with LifePro for $30, Book a time', vals: [ 'Peek', 'Gift card', 'Book', 'Book → Talk → Reward' ] },
-          { label: 'Gift card', status: 'Testing', src: 'media/invites/gift-card-v3.webp', alt: 'Invites tab: review it for a $25 Bec + Bridge gift card, Claim gift card', vals: [ 'Brand', 'Gift card', 'Claim', 'Claim → Use' ] },
-          { label: 'Early access', status: 'Future', src: 'media/invites/early-access-v3.webp', alt: 'Invites tab: be first to try the Omorovicza Elixir Serum Mini, Get early access', vals: [ 'Brand', 'Early access', 'Unlock', 'Unlock → Use' ] },
-          { label: 'Perk', status: 'Testing', src: 'media/invites/perk-v3.webp', alt: 'Invites tab: a welcome gift perk, up to 40% off Booking.com, Claim my 30% off', vals: [ 'Peek', 'A benefit', 'Unlock', 'Unlock → Use' ] }
+          { label: 'Sampling', status: 'Testing', src: 'media/invites/sampling-v3.webp', alt: 'Matches tab: we found you a match, a free sample of Milk RX Hand Cream by Beekman 1802, Apply to get it', vals: [ 'Brand', 'Free product', 'Apply', 'Apply → Try → Review' ] },
+          { label: 'Interview', status: 'Future', src: 'media/invites/interview-v3.webp', alt: 'Matches tab: a 30 min call with Built, Book a time', vals: [ 'Peek', 'Gift card', 'Book', 'Book → Talk → Reward' ] },
+          { label: 'Gift card', status: 'Testing', src: 'media/invites/gift-card-v3.webp', alt: 'Matches tab: review it for a $25 Kestrel & Fen gift card, Claim gift card', vals: [ 'Brand', 'Gift card', 'Claim', 'Claim → Use' ] },
+          { label: 'Early access', status: 'Future', src: 'media/invites/early-access-v3.webp', alt: 'Matches tab: be first to try the Omorovicza Elixir Serum Mini, Get early access', vals: [ 'Brand', 'Early access', 'Unlock', 'Unlock → Use' ] },
+          { label: 'Gifts', status: 'Testing', src: 'media/invites/perk-v3.webp', alt: 'Matches tab: Gifts from Peek, Disney+ and Hulu for $2.99/mo for 4 months, Claim on Disney+', vals: [ 'Peek', 'A benefit', 'Unlock', 'Unlock → Use' ] }
         ] }
     },
 
@@ -355,7 +350,7 @@ window.CASE_STUDY = {
       /* the designed experience, in three moments */
       visual: { type: 'experiment',
         moments: [
-          { t: 'The offer', d: 'An invitation to future creator campaigns.', src: 'media/xp/offer.webp', alt: 'Invites tab with a card: Enjoy making content? Join our creator list. Add social accounts' },
+          { t: 'The offer', d: 'An invitation to future creator campaigns.', src: 'media/xp/offer.webp', alt: 'Matches tab with a card: Enjoy making content? Join our creator list. Add social accounts' },
           { t: 'The exchange', d: 'Sharing their social accounts.', src: 'media/xp/exchange.webp', alt: 'Sheet: Add your socials, Instagram, Facebook and TikTok handles' },
           { t: 'The confirmation', d: 'A Creator badge on their profile.', src: 'media/xp/payoff-profile-v2.webp', alt: 'Dana’s profile: a Creator badge, earned Dec 10, unlocking photo and video campaigns' }
         ] }
@@ -421,7 +416,7 @@ window.CASE_STUDY = {
       link: { href: 'https://sampling.yotpo.com/#/community', label: 'Visit the landing page ↗' },
       /* the landing page and the emails arrive together */
       visual: { type: 'brand', emailsAt: 0, captions: false,
-        site: { src: 'media/landing-page.mp4', alt: 'Peek’s landing page: the animated hero, then scrolling to the footer', url: 'sampling.yotpo.com' },
+        site: { hero: 'media/landing-hero.webp', rest: 'media/landing-rest.webp', scroll: true, alt: 'Peek’s landing page, from the hero down to the footer', url: 'sampling.yotpo.com' },
         emails: [
           { label: 'Invite to apply', src: 'media/brand-email-invite.webp', alt: 'The Peek email inviting a member to apply for a product' },
           { label: 'You’re selected', src: 'media/brand-email-selected.webp', alt: 'The Peek email confirming the product is on its way' },
