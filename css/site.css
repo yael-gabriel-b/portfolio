@@ -1959,3 +1959,17 @@ p.cv2-lede, span.note b, li.step b, p.list-t, span b, div.fval, span.sticker b, 
 /* 6. big titles are bold (700) on both pages: the page title and chapter titles, like "I’m Yael" and the
       home card's "Peek". Section titles stay 500. */
 .cv2 h1, .chap-t { font-weight: 700 !important; }
+
+/* Dec 17: header metrics, quieter and tidier. Smaller numbers that sit under the
+   "Growth" label instead of outshouting it, two equal columns, labels on at most two lines. */
+.cv2-st { display: grid !important; grid-template-columns: auto 1fr; gap: 32px !important; margin-top: 16px !important; }
+.cv2-st b { font-size: clamp(24px, 2vw, 28px) !important; font-weight: 500 !important; letter-spacing: -.03em !important; line-height: 1 !important; font-variant-numeric: tabular-nums; }
+.cv2-st span { margin-top: 6px !important; font-size: 12px !important; line-height: 1.4 !important; max-width: 34ch !important; text-wrap: pretty; }
+
+/* Dec 17: weight hierarchy for the Peek case study. Each step is lighter than the one above it:
+   page and chapter titles 700, section titles 600, subtitles and emphasis 500
+   (bold phrases, card titles, highlights, numbers), body text 400.
+   So a subtitle never outweighs the title it sits under. */
+h2:not(.chap-t), h2:not(.chap-t) :is(mark, b, strong, span) { font-weight: 600 !important; }
+:is(b, strong, mark, .fval):not(:is(h1, h2, .chap-t, .t-next, svg) *) { font-weight: 500 !important; }
+.cv2-st b { font-weight: 600 !important; }

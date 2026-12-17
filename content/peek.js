@@ -43,8 +43,8 @@ window.CASE_STUDY = {
         'My work here is a constant dance between <strong class="sb">product strategy and hands on design</strong>. On the product side, I decide what’s worth building and what isn’t. On the design side, I turn it into something real, then learn from how members use it.'
       ],
       facts: [
-        { label: 'Growth', text: 'Owned end to end, by me. I found where shoppers dropped off and redesigned the join page.' },
-        /* Dec 17: the 80K and +56% stats live on the Chapter one slide only, so Growth and Retention stay even */
+        { label: 'Growth', text: 'Owned end to end, by me. I found where shoppers dropped off and redesigned the join page.',
+          stats: [ { n: '80K', l: 'Members in Peek today' }, { n: '+56%', l: 'New members joining daily since my redesign' } ] },
         { label: 'Retention', text: 'Ongoing, with a PM and a lead developer. I designed the Peek web app, built its frontend, and use it to test what brings shoppers back.' }
       ],
       visual: { type: 'pk', alt: 'Three Peek app screens: the Explore tab, looking for your next match, and a product ready to try and review' }
@@ -104,7 +104,7 @@ window.CASE_STUDY = {
     {
       id: 'growing', chapter: 'Growing Peek', layout: 'chapter',
       kick: 'Chapter one', title: 'Growing Peek',
-      stats: [ { n: '80K', l: 'Members in Peek today' }, { n: '+56%', l: 'More new members joining every day since my join page redesign' } ]
+      stats: [ { n: '80K', l: 'Members in Peek today' }, { n: '+56%', l: 'New members joining daily since my redesign' } ]
     },
 
     {
