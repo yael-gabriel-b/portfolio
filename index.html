@@ -11,7 +11,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="brand" href="#top">Yael Gabriel</a><nav aria-label="Main"><a href="peek.html">Peek</a><a href="moderation.html">Reviews Moderation</a><a class="hide-s" href="other.html">Other cool stuff</a><a class="hide-s" href="media/Yael-Gabriel-CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>
+<header class="bar"><a class="brand" href="#top">Yael Gabriel</a><div class="geo"><button type="button" class="globe" aria-label="Where I’m from: Born in Venezuela, raised in Costa Rica, based in Tel Aviv."><canvas width="640" height="640"></canvas></button><ol class="gl-cap"><li><small>Born</small>🇻🇪 Venezuela</li><li><small>Raised</small>🇨🇷 Costa Rica</li><li><small>Based</small>🇮🇱 Tel Aviv</li></ol></div><nav aria-label="Main"><a href="peek.html">Peek</a><a href="moderation.html">Reviews Moderation</a><a class="hide-s" href="other.html">Other cool stuff</a><a class="hide-s" href="media/Yael-Gabriel-CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>
 <main id="main">
 <section class="frame hm hero" id="top">
   <p class="corner tl"></p>
@@ -23,9 +23,12 @@
       <div class="things" aria-label="A few things about me">
       <div class="tiles">
         <figure tabindex="0" class="tile t-prs rv" style="--i:3"><span class="tv"><img src="media/mod/pr1.webp" alt="Slack message: sent a PR, link blurred" width="900" height="148" loading="lazy" decoding="async"><img src="media/mod/pr2.webp" alt="Slack message: sent a PR, link blurred" width="900" height="112" loading="lazy" decoding="async"><img src="media/mod/pr3.webp" alt="Slack message: sent a PR, link blurred" width="900" height="111" loading="lazy" decoding="async"><img src="media/mod/pr4.webp" alt="Slack message: sent a PR, link blurred" width="900" height="115" loading="lazy" decoding="async"><img src="media/mod/pr5.webp" alt="Slack message: sent a PR, link blurred" width="900" height="151" loading="lazy" decoding="async"><img src="media/mod/pr6.webp" alt="Slack message: sent a PR, link blurred" width="900" height="126" loading="lazy" decoding="async"></span><span class="tc"><b>I ship code</b><span>My PRs for Reviews Moderation, Yotpo’s first project built design to code.</span></span></figure>
-        <figure tabindex="0" class="tile t-sys rv" style="--i:4"><span class="tv"><video src="media/home/billing-modular.mp4" muted loop playsinline autoplay preload="metadata" aria-label="The modular billing page, moving between products"></video></span><span class="tc"><b>I think in systems</b><span>Yotpo’s billing page. Every product gets its own, built from the same blocks. <details class="explain"><summary>What is this?</summary><p>Yotpo sells several products, and each one bills differently. Instead of designing a page per product, I designed the blocks once (plan, usage, payment). Every new product’s billing is assembled from them, not redesigned.</p></details></span></span></figure>
+        <figure tabindex="0" class="tile t-sys rv" style="--i:4"><span class="tv"><video src="media/home/billing-modular.mp4" muted loop playsinline autoplay preload="metadata" aria-label="The modular billing page, moving between products"></video><button type="button" class="tv-open" data-open-film aria-label="Watch full screen: The modular billing page, moving between products"></button></span><span class="tc"><b>I think in systems</b><span>Yotpo’s billing page. Every product gets its own, built from the same blocks. <details class="explain"><summary>What is this?</summary><p>Yotpo sells several products, and each one bills differently. Instead of designing a page per product, I designed the blocks once (plan, usage, payment). Every new product’s billing is assembled from them, not redesigned.</p></details></span></span></figure>
         <a href="other.html" class="tile t-int rv" style="--i:5"><span class="tv"><img src="media/other/nomads-s2.webp" alt="Nomads in the City" width="961" height="814" loading="lazy" decoding="async"><img src="media/other/spec-c1.webp" alt="Speculative design" width="1172" height="829" loading="lazy" decoding="async"><img src="media/other/gv-h1.webp" alt="Green Valley" width="1080" height="829" loading="lazy" decoding="async"></span><span class="tc"><b>I’m interdisciplinary</b><span>Other cool stuff</span></span></a>
       </div></div></div></div>
+      <dialog class="film" aria-label="The modular billing page, moving between products"><figure><video src="media/home/billing-modular.mp4" muted loop playsinline preload="none"></video>
+        <figcaption><b>I think in systems</b><span>Yotpo’s billing page. Every product gets its own, built from the same blocks.</span><span>Yotpo sells several products, and each one bills differently. Instead of designing a page per product, I designed the blocks once (plan, usage, payment). Every new product’s billing is assembled from them, not redesigned.</span></figcaption></figure>
+        <button type="button" class="film-x" aria-label="Close">Close</button></dialog>
 </section>
 <section class="frame hm work" id="work">
   <p class="corner tl"></p>
@@ -46,6 +49,8 @@
       <div class="foot rv" style="--i:2"><p class="contact"><span>Let’s talk</span><a href="tel:+972587870349">+972 58 787 0349</a><a href="mailto:yaelgabriel25@gmail.com">yaelgabriel25@gmail.com</a><a href="https://www.linkedin.com/in/yael-gabriel/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
 </section>
 </main>
+<script src="js/vendor/cobe.min.js" defer></script>
+<script>window.ORIGIN = [[10.48,-66.9],[9.93,-84.08],[32.08,34.78]];</script>
 <script src="js/study.js"></script>
 </body>
 </html>

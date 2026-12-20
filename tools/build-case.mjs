@@ -281,9 +281,12 @@ for (const s of C.sections) {
       <div class="things" aria-label="${HOME.traitsLabel}">
       <div class="tiles">
         ${tile('t-prs', prs.images.filter((im) => !im.live).map((im) => media(im.src, im.alt)).join(''), prs, 3)}
-        ${tile('t-sys', `<video src="${sys.src}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(sys.alt)}"></video>`, { title: sys.title, text: `${sys.text} <details class="explain"><summary>${sys.hint}</summary><p>${sys.explain}</p></details>` }, 4)}
+        ${tile('t-sys', `<video src="${sys.src}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(sys.alt)}"></video><button type="button" class="tv-open" data-open-film aria-label="Watch full screen: ${esc(sys.alt)}"></button>`, { title: sys.title, text: `${sys.text} <details class="explain"><summary>${sys.hint}</summary><p>${sys.explain}</p></details>` }, 4)}
         ${tile('t-int', ints.map(([src, alt]) => media(src, alt)).join(''), { title: 'I’m interdisciplinary', text: HOME.other.title }, 5, HOME.other.href)}
-      </div></div></div></div>` });
+      </div></div></div></div>
+      <dialog class="film" aria-label="${esc(sys.alt)}"><figure><video src="${sys.src}" muted loop playsinline preload="none"></video>
+        <figcaption><b>${sys.title}</b><span>${sys.text}</span><span>${sys.explain}</span></figcaption></figure>
+        <button type="button" class="film-x" aria-label="Close">Close</button></dialog>` });
     continue;
   }
 
@@ -364,7 +367,10 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="brand" href="${C.homeHref}">${C.homeLabel}</a><nav aria-label="Main">${nav}</nav></header>
+<header class="bar"><a class="brand" href="${C.homeHref}">${C.homeLabel}</a>${C.home ? (() => {
+  const from = HOME.origin.map((o, k) => `${k ? o.k.toLowerCase() : o.k} in ${o.place}`).join(', ') + '.';
+  return `<div class="geo"><button type="button" class="globe" aria-label="Where I’m from: ${from}"><canvas width="640" height="640"></canvas></button><ol class="gl-cap">${HOME.origin.map((o) => `<li><small>${o.k}</small>${o.flag ? o.flag + ' ' : ''}${o.place}</li>`).join('')}</ol></div>`;
+})() : ''}<nav aria-label="Main">${nav}</nav></header>
 <main id="main">
 ${frames.map((f, i) => `<section class="frame ${f.cls}"${f.id ? ` id="${f.id}"` : ''}>
   <p class="corner tl">${f.tl || ''}</p>
@@ -373,7 +379,7 @@ ${frames.map((f, i) => `<section class="frame ${f.cls}"${f.id ? ` id="${f.id}"` 
   ${f.body}
 </section>`).join('\n')}
 </main>
-<script src="js/study.js"></script>
+${C.home ? '<script src="js/vendor/cobe.min.js" defer></script>\n<script>window.ORIGIN = ' + JSON.stringify(HOME.origin.map((o) => [o.lat, o.lng])) + ';</script>\n' : ''}<script src="js/study.js"></script>
 </body>
 </html>`;
 fs.writeFileSync(OUT, html);

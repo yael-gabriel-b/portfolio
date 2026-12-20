@@ -81,4 +81,48 @@
       li.addEventListener('blur', () => on(null));
     });
   });
+  // the billing film: click the small video and it opens full screen with its explanation
+  const film = document.querySelector('dialog.film');
+  if (film) {
+    document.body.appendChild(film); // out of the faded, animated frame, so nothing shows through
+    const v = film.querySelector('video');
+    const close = () => film.close();
+    document.querySelectorAll('[data-open-film]').forEach((b) => b.addEventListener('click', () => {
+      film.showModal(); v.currentTime = 0; v.play().catch(() => {});
+    }));
+    film.querySelector('.film-x').addEventListener('click', close);
+    film.addEventListener('click', (e) => { if (e.target === film) close(); });
+    film.addEventListener('close', () => v.pause());
+  }
+  // the globe in the top bar (homepage): where I'm from. It turns slowly; hover, focus or tap opens
+  // born, raised and based underneath and turns to the route.
+  const geo = document.querySelector('.bar .geo');
+  if (geo) {
+    const btn = geo.querySelector('.globe'), cv = btn.querySelector('canvas');
+    const reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let open = false;
+    const setOpen = (v) => { open = v; geo.classList.toggle('open', v); };
+    const start = (tries = 0) => {
+      if (!window.createGlobe) { if (tries < 300) setTimeout(() => start(tries + 1), 32); else geo.classList.add('no-globe'); return; }
+      const pts = window.ORIGIN || [];
+      const TARGET = 5.75; let phi = TARGET;
+      try {
+        window.createGlobe(cv, { devicePixelRatio: 2, width: 640, height: 640, phi, theta: 0.3, dark: 0, diffuse: 2.2, scale: 1, mapSamples: 14000, mapBrightness: 1.2,
+          baseColor: [1, 1, 1], markerColor: [0.04, 0.04, 0.04], glowColor: [1.1, 1.1, 1.1],
+          markers: pts.map((p, i) => ({ location: p, size: i === pts.length - 1 ? 0.07 : 0.05 })),
+          arcs: pts.slice(1).map((p, i) => ({ from: pts[i], to: p })), arcColor: [0.04, 0.04, 0.04], arcWidth: 0.6, arcHeight: 0.25, markerElevation: 0.01,
+          onRender: (st) => {
+            if (open) { const d = ((TARGET - phi) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; phi += d * 0.08; }
+            else if (!reduceM) phi += 0.004;
+            st.phi = phi;
+          } });
+      } catch (e) { geo.classList.add('no-globe'); }
+    };
+    start();
+    btn.addEventListener('mouseenter', () => setOpen(true));
+    geo.addEventListener('mouseleave', () => setOpen(false));
+    btn.addEventListener('focus', () => setOpen(true));
+    btn.addEventListener('blur', () => setOpen(false));
+    btn.addEventListener('click', () => setOpen(!open));
+  }
 })();

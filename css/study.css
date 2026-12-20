@@ -589,7 +589,7 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
    then the work. Every block starts on the same left edge and ends on the same right edge. */
 .hello { display: grid; justify-items: start; font-weight: 500; }
 .hello .name { font-size: min(14vw, 20svh); line-height: .8; letter-spacing: -.065em; margin-left: -.04em; white-space: nowrap; }
-.hello .hola { font-family: var(--f-hand); font-weight: 400; font-size: min(4vw, 6svh); letter-spacing: 0; line-height: 1; margin: 0 0 .1em .1em; transform: rotate(-4deg); }
+.hello .hola { font-family: var(--f-hand); font-weight: 400; font-size: min(6.4vw, 10svh); letter-spacing: 0; line-height: 1; margin: 0 0 .1em .1em; transform: rotate(-4deg); }
 .hm .band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6); align-items: start; margin-top: var(--s6); }
 .hm .band .lede { font-size: var(--lead); line-height: 1.35; letter-spacing: -.015em; max-width: 22em; }
 .hm.hero .list-t { margin: 0 0 var(--s3); }
@@ -616,6 +616,36 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .t-int .tv img:nth-child(1) { left: 8%; rotate: -6deg; } .t-int .tv img:nth-child(2) { left: 30%; z-index: 2; top: 10%; } .t-int .tv img:nth-child(3) { left: 52%; rotate: 6deg; }
 .t-int .tc > span { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) { .t-int:hover .tc > span { color: var(--ink); text-decoration-color: var(--ink); } .t-int:hover .tv img:nth-child(1) { transform: translateX(-6px); } .t-int:hover .tv img:nth-child(3) { transform: translateX(6px); } }
+/* the globe, centred in the homepage's top bar: born, raised and based open under it */
+.bar .geo { position: absolute; left: 50%; top: 10px; translate: -50% 0; display: grid; justify-items: center; gap: var(--s2); z-index: 2; }
+.bar .globe { all: unset; display: block; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; transition: width var(--d-in) var(--ease), height var(--d-in) var(--ease); }
+.bar .globe canvas { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.bar .globe:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.bar .geo.open .globe { width: 72px; height: 72px; }
+.bar .gl-cap { list-style: none; margin: 0; padding: var(--s2) var(--s4); display: flex; gap: var(--s5); white-space: nowrap; pointer-events: none; background: #fff; border-radius: 10px; box-shadow: var(--card);
+  font-size: var(--meta); opacity: 0; translate: 0 -6px; transition: opacity var(--d-fast) var(--ease), translate var(--d-fast) var(--ease); }
+.bar .gl-cap li { text-align: center; }
+.bar .gl-cap small { display: block; font-size: 12px; color: var(--mute); }
+.bar .geo.open .gl-cap { opacity: 1; translate: 0 0; }
+.bar .geo.no-globe { display: none; }
+@media (max-width: 559px) { .bar .geo { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bar .globe, .bar .gl-cap { transition: none; } }
+/* the billing tile opens its film full screen */
+.tv-open { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: none; cursor: zoom-in; border-radius: inherit; }
+.tv-open:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+dialog.film { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: var(--s6) var(--pad-x); border: 0; background: #fff; display: none; }
+dialog.film[open] { display: grid; place-items: center; animation: film-in var(--d-in) var(--ease); }
+dialog.film::backdrop { background: transparent; }
+dialog.film figure { margin: 0; display: grid; gap: var(--s4); width: min(100%, 1200px, calc((100dvh - 260px) * 16 / 9)); }
+dialog.film video { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: var(--card); background: #fff; }
+dialog.film figcaption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4px var(--s5); font-size: var(--small); line-height: 1.5; }
+dialog.film figcaption b { font-weight: 500; grid-row: span 2; }
+dialog.film figcaption span { color: var(--mute); }
+.film-x { position: fixed; top: var(--s4); right: var(--pad-x); border: 0; background: none; font: inherit; font-size: var(--small); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; cursor: pointer; padding: var(--s1); }
+.film-x:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+@keyframes film-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { dialog.film[open] { animation: none; } }
+@media (max-width: 560px) { dialog.film figcaption { grid-template-columns: minmax(0, 1fr); } dialog.film figcaption b { grid-row: auto; } }
 /* "What is this?" runs on as part of the line above; its answer opens underneath */
 .tile .explain { display: inline; }
 .tile .explain summary { display: inline; width: auto; }
@@ -643,7 +673,7 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
   /* phones: the three things swipe sideways instead of stacking, so the work comes sooner */
   .hm .band { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
   .hello .name { font-size: 21vw; }
-  .hello .hola { font-size: 7vw; }
+  .hello .hola { font-size: 11vw; }
   .tiles { display: flex; gap: var(--s3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); margin-inline: calc(var(--pad-x) * -1); padding: 4px var(--pad-x) 12px; scrollbar-width: none; }
   .tiles::-webkit-scrollbar { display: none; }
   .tile { flex: 0 0 56%; scroll-snap-align: start; }
