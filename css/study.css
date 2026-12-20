@@ -582,16 +582,19 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 /* ============ HOMEPAGE: the original order and hierarchy, in the case-study type and spacing ============ */
 .frame.hm { min-height: 0; align-items: start; }
 .hm .corner { display: none; }
-.hm.hero { padding-top: 104px; padding-bottom: 0; }
+.hm.hero { padding-top: 96px; padding-bottom: 0; }
 .hm .inner { max-width: var(--max); margin: 0 auto; width: 100%; }
 /* the hello on the left, the about line beside it: one band, so the work shows on the first screen */
-.hm .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: end; }
-.hello { display: grid; justify-items: start; font-size: clamp(56px, 6.4vw, 96px); font-weight: 500; line-height: .92; letter-spacing: -.055em; }
-.hello .hola { font-family: var(--f-hand); font-weight: 400; font-size: .5em; letter-spacing: 0; line-height: 1; margin: 0 0 .06em .04em; transform: rotate(-4deg); }
-.hm .me .lede { margin: 0 0 .3em; font-size: var(--lead); line-height: 1.35; letter-spacing: -.015em; max-width: 30em; }
-.hm.hero .list-t { margin-top: var(--s6); margin-bottom: var(--s3); }
+/* one grid for the whole page: the name oversized across the width, then one band (about | the three things),
+   then the work. Every block starts on the same left edge and ends on the same right edge. */
+.hello { display: grid; justify-items: start; font-weight: 500; }
+.hello .name { font-size: min(14vw, 20svh); line-height: .8; letter-spacing: -.065em; margin-left: -.04em; white-space: nowrap; }
+.hello .hola { font-family: var(--f-hand); font-weight: 400; font-size: min(4vw, 6svh); letter-spacing: 0; line-height: 1; margin: 0 0 .1em .1em; transform: rotate(-4deg); }
+.hm .band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6); align-items: start; margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); }
+.hm .band .lede { font-size: var(--lead); line-height: 1.35; letter-spacing: -.015em; max-width: 22em; }
+.hm.hero .list-t { margin: 0 0 var(--s3); }
 /* the three things are small: a side note to the work, never its equal */
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); max-width: 820px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
 .tile { display: grid; align-content: start; gap: var(--s3); margin: 0; text-decoration: none; color: inherit; }
 .tile .tv { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: var(--card); }
 .tile .tc { display: grid; gap: 2px; font-size: var(--meta); line-height: 1.45; }
@@ -629,7 +632,9 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 
 @media (max-width: 960px) {
   /* phones: the three things swipe sideways instead of stacking, so the work comes sooner */
-  .hm .me { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .hm .band { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .hello .name { font-size: 21vw; }
+  .hello .hola { font-size: 7vw; }
   .tiles { display: flex; gap: var(--s3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); margin-inline: calc(var(--pad-x) * -1); padding: 4px var(--pad-x) 12px; scrollbar-width: none; }
   .tiles::-webkit-scrollbar { display: none; }
   .tile { flex: 0 0 56%; scroll-snap-align: start; }

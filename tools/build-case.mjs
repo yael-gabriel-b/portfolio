@@ -276,14 +276,14 @@ for (const s of C.sections) {
     const ints = [['media/other/nomads-s2.webp', 'Nomads in the City'], ['media/other/spec-c1.webp', 'Speculative design'], ['media/other/gv-h1.webp', 'Green Valley']];
     const tile = (cls, vis, t, d, href) => `<${href ? `a href="${href}"` : 'figure'} class="tile ${cls} rv" style="--i:${d}"><span class="tv">${vis}</span><span class="tc"><b>${t.title}</b><span>${t.text}</span></span></${href ? 'a' : 'figure'}>`;
     frame({ id: s.id, cls: 'hm hero', body: `<div class="inner">
-      <div class="me"><h1 class="hello"><span class="hola rv">${hola.replace(/<[^>]+>/g, '')}</span><span class="rv" style="--i:1">${name}</span></h1>
-        <p class="lede rv" style="--i:2">${HOME.about}</p></div>
-      <p class="list-t rv" style="--i:3">${HOME.traitsLabel}</p>
+      <h1 class="hello"><span class="hola rv">${hola.replace(/<[^>]+>/g, '')}</span><span class="name rv" style="--i:1">${name}</span></h1>
+      <div class="band"><p class="lede rv" style="--i:2">${HOME.about}</p>
+      <div class="things"><p class="list-t rv" style="--i:3">${HOME.traitsLabel}</p>
       <div class="tiles">
         ${tile('t-prs', prs.images.filter((im) => !im.live).map((im) => media(im.src, im.alt)).join(''), prs, 3)}
         ${tile('t-sys', `<video src="${sys.src}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(sys.alt)}"></video>`, { title: sys.title, text: sys.text }, 4).replace('</figure>', `<details class="explain"><summary>${sys.hint}</summary><p>${sys.explain}</p></details></figure>`)}
         ${tile('t-int', ints.map(([src, alt]) => media(src, alt)).join(''), { title: 'I’m interdisciplinary', text: HOME.other.title }, 5, HOME.other.href)}
-      </div></div>` });
+      </div></div></div></div>` });
     continue;
   }
 
