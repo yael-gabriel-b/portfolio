@@ -247,7 +247,7 @@ window.CASE_STUDY = {
     {
       id: 'tested', layout: 'stacked', dot: 'Usability testing',
       kick: 'Usability testing',
-      title: 'Four features worked as designed.<br class="br-d"> The two that brands missed, I fixed or cut.',
+      title: 'Four features worked as designed. The two that brands missed, I fixed or cut.',
       body: [],
       visual: { type: 'dots', levels: [ 'Saw', 'Understood', 'Used correctly' ], who: [ 'A', 'B', 'C', 'D', 'E' ], notesTitle: 'What changed', notesAt: 1,
         rows: [

@@ -686,7 +686,7 @@
 @media (min-width: 901px) {
   /* pain points 2 and 3: wider screenshots (the side labels keep their room) */
   :is(#views, #pending) .an-multi { gap: 40px !important; }
-  :is(#views, #pending) .an-multi .an-p { width: clamp(300px, min(calc((100vw - 380px) / 2), calc((100vh - 440px - var(--tv-x)) * 1.84)), 720px) !important; }
+  :is(#views, #pending) .an-multi .an-p { width: clamp(240px, min(calc((100vw - 504px) / 2), calc((100vh - 440px - var(--tv-x)) * 1.84)), 720px) !important; }
   /* pain point 4, each photo */
   #photos .sx-shot { width: min(100%, clamp(232px, calc((100vh - 470px - var(--tv-x)) * .94), 400px)) !important; }
 }
@@ -732,3 +732,56 @@
   .slides #case :is(#clutter, #views, #pending, #media, #photos) { align-items: flex-start !important; padding-top: 96px !important; }
   .slides #case #photos { padding-top: calc(96px + var(--pp-kick, 48px)) !important; }
 }
+
+/* Dec 20: the side labels never reach the section dots. Pain points 2 and 3: each screenshot is
+   (screen − 504px) / 2 wide, which leaves room for a label on each side plus the dots. Pain point 1
+   between 1280 and 1440: a little narrower and closer together, for the same reason */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  #clutter { --w1: 20vw; --w2: 29vw; --g: 120px; }
+  #clutter .an-p:first-child { width: var(--w1) !important; }
+  #clutter .an-p:last-child { width: var(--w2) !important; }
+  #clutter .an-multi { gap: var(--g) !important; }
+}
+@media (min-width: 1700px) { :is(#views, #pending) .an-multi .an-p { width: min(calc((100vw - 560px) / 2), 680px) !important; } }
+
+/* ===== Dec 20: one column for every section's words =====
+   The eyebrow, the title and the paragraph share one width, var(--measure): 560px from 1440 up,
+   a little less on smaller laptops. Every section reads as the same structure, stacked or side by side. */
+#case .s:not(#top) .txt > :is(h2, .kick) { max-width: var(--measure) !important; }
+
+/* Dec 20: "The problem" starts at the same spot as the pain points (no vertical centring), and the
+   old page takes the room that frees up */
+@media (min-width: 901px) {
+  .slides #case #problem { align-items: flex-start !important; padding-top: 96px !important; }
+}
+@media (min-width: 1181px) {
+  #problem .anat { max-width: calc(min(1100px, (100vh - 408px - var(--tv-x)) * 1.3) + 440px) !important; }
+}
+
+/* ===== Dec 20: one rhythm for every section, taken from "Each photo" (the reference):
+   eyebrow → title as before, title → paragraph 16px, words → visual 72px (the visual's own top
+   offset, such as a label row, sits inside that). Desktop only; phones keep their tighter stack. */
+@media (min-width: 901px) {
+  #case .s:not(#top) .txt > h2 + p { margin-top: 16px !important; }
+  #case .s:not(#top) .inner > .txt + .vis.wide { margin-top: 72px !important; }
+}
+
+/* Dec 20: "balance" made each paragraph and title as narrow as it could while keeping its line
+   count, so one section read 306px wide and the next 490. Every title and paragraph now fills the
+   shared column; "pretty" only stops a single word from being left alone on the last line. */
+#case .s:not(#top) .txt > :is(h2, p) { text-wrap: pretty !important; }
+/* Dec 20: section titles in even steps instead of a fluid size (35.7px at 1280 broke the even-size rule):
+   28 on phones and tablets, 36 on laptops, 40 from 1400 up. Pain point titles stay 28. */
+@media (max-width: 900px) { #case .s .txt h2, #findings .txt h2 { font-size: 28px !important; } }
+@media (min-width: 901px) { #case .s .txt h2, #findings .txt h2 { font-size: 36px !important; } }
+@media (min-width: 1400px) { #case .s .txt h2, #findings .txt h2 { font-size: 40px !important; } }
+@media (min-width: 901px) { #case :is(#clutter,#views,#pending,#media,#photos) .txt h2 { font-size: 28px !important; } }
+
+/* Dec 20: no rule above a comparison table's first row: the screenshots above already separate it.
+   The rows between rows stay. (.sx tables: the first label cell and the value cells after it;
+   the pain point 1–3 tables: the list's own top edge.) */
+#case .sx > .sx-rl:not(.sx-rl ~ .sx-rl),
+#case .sx > .sx-rl:not(.sx-rl ~ .sx-rl) + .sx-v,
+#case .sx > .sx-rl:not(.sx-rl ~ .sx-rl) + .sx-v + .sx-v,
+#case .sx > .sx-rl:not(.sx-rl ~ .sx-rl) + .sx-v + .sx-v + .sx-v { border-top: 0 !important; }
+#case .s .list.card { border-top: 0 !important; }

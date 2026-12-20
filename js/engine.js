@@ -1045,11 +1045,13 @@
       var Q = C.reveal === 'quick';
       els.forEach(function (e, k) {
         /* data-delay lets a visual set its own timing (e.g. phones arriving one after the other) */
-        var t = e.dataset.delay != null ? +e.dataset.delay : k * (Q ? 0.04 : 0.08);
+        var t = e.dataset.delay != null ? +e.dataset.delay : k * (Q ? 0.07 : 0.08);
         if (Q) {
-          if (e.hasAttribute('data-media')) tl.from(e, { y: 16, autoAlpha: 0, duration: 0.5, ease: 'expo.out' }, t + 0.05);
-          else if (/^H[123]$/.test(e.tagName)) tl.from(e, { y: 8, autoAlpha: 0, duration: 0.45, ease: 'expo.out' }, t);
-          else tl.from(e, { autoAlpha: 0, duration: 0.4, ease: 'power2.out' }, t);
+          /* Dec 20: visible but quick. The words land first, then the screenshot rises into place,
+             so the eye goes title → image; the callouts follow as the section's beats */
+          if (e.hasAttribute('data-media')) tl.from(e, { y: 48, scale: 0.98, autoAlpha: 0, duration: 0.9, ease: 'expo.out' }, t + 0.15);
+          else if (/^H[123]$/.test(e.tagName)) tl.from(e, { y: 24, autoAlpha: 0, duration: 0.7, ease: 'expo.out' }, t);
+          else tl.from(e, { y: 12, autoAlpha: 0, duration: 0.6, ease: 'power2.out' }, t);
           return;
         }
         if (e.hasAttribute('data-media')) tl.from(e, { y: 64, scale: 0.97, autoAlpha: 0, duration: 1.2, ease: 'power3.out' }, t + 0.1);
@@ -1136,7 +1138,7 @@
            page reloaded already scrolled past it, which stopped the rest of the page's motion */
         var bio = new IntersectionObserver(function (es) {
           if (!es[0].isIntersecting) return; bio.disconnect();
-          for (var k = 1; k < n; k++) (function (k) { setTimeout(function () { setBeat(sec, k); }, (auto || 320) + (k - 1) * 380); })(k);
+          for (var k = 1; k < n; k++) (function (k) { setTimeout(function () { setBeat(sec, k); }, (auto || 700) + (k - 1) * 380); })(k);
         }, { rootMargin: '0px 0px -30% 0px' });
         bio.observe(sec);
         return;

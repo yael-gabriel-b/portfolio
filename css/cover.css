@@ -1155,3 +1155,14 @@ body.cv-h .cvo { padding-bottom: 0 !important; }
   }
   body.cv-h .tr-sys:hover .sysv video, body.cv-h .tr-sys:focus-visible .sysv video { object-fit: cover !important; object-position: top left !important; }
 }
+/* Dec 20: on desktop the work screen is exactly one window tall (under the top bar). Each half
+   stacks its screenshot and its name as one group, centred in the half, so the "Read case study"
+   buttons sit in the middle of the screen instead of at its bottom edge. The screenshot gives up
+   height when the window is short, so the group always fits. */
+@media (min-width: 861px) {
+  .hc-cases { height: calc(100svh - 64px) !important; min-height: 520px !important; }
+  .hc-card { display: flex !important; flex-direction: column !important; justify-content: center !important; height: 100%; }
+  .hc-img { flex: none !important; padding-top: 0 !important; padding-bottom: clamp(8px, 2vh, 24px) !important; }
+  .hc-frame img { height: min(calc(100cqw * 989 / 1800), calc(100svh - 64px - 20px - 330px)) !important; }
+  .hc-info { padding-top: clamp(16px, 3vh, 32px) !important; padding-bottom: 0 !important; }
+}
