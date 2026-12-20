@@ -48,7 +48,7 @@ window.CASE_STUDY = {
       id: 'anatomy', layout: 'stacked', dot: 'The page',
       kick: 'The page',
       title: 'Moderation is where brands decide which reviews go live on their store',
-      body: [ 'Every review lands on this page, and about <b class="ink">13K people</b> open it every month. They come for one main job: decide. A few side jobs support it.' ],
+      body: [ 'Every review lands on this page, and about <b class="ink">13K people open it every month</b>. They come for one main job: decide. A few side jobs support it.' ],
       /* the jobs to be done, on the page: the main job first, then what happens around it. x, y = the point; lx, ly = the label, in % of the screenshot */
       visual: { type: 'anatomy', src: 'media/mod/page-desk-published.webp', alt: 'The Manage Reviews page, with the jobs marked on it: the main job, getting to what is waiting (the Pending tabs) and deciding (the status on each card), and around it, finding reviews with saved Views and acting on them with reply, tag and share',
         items: [
