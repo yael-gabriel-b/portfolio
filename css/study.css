@@ -602,8 +602,8 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .tile .tc > span { color: var(--mute); }
 /* each thing shows its title; the line under it and "What is this?" appear on hover or focus. Space is kept, so nothing moves */
 @media (hover: hover) and (pointer: fine) {
-  .tile .tc > span, .tile .explain { opacity: 0; translate: 0 -4px; transition: opacity var(--d-fast) var(--ease), translate var(--d-fast) var(--ease); }
-  .tile:is(:hover, :focus-visible, :focus-within) .tc > span, .tile:is(:hover, :focus-visible, :focus-within) .explain, .tile .explain[open] { opacity: 1; translate: 0 0; }
+  .tile .tc > span { opacity: 0; translate: 0 -4px; transition: opacity var(--d-fast) var(--ease), translate var(--d-fast) var(--ease); }
+  .tile:is(:hover, :focus-visible, :focus-within) .tc > span, .tile .tc > span:has(.explain[open]) { opacity: 1; translate: 0 0; }
 }
 .tile:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; border-radius: 10px; }
 /* the PRs: a small messy pile */
@@ -616,7 +616,10 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .t-int .tv img:nth-child(1) { left: 8%; rotate: -6deg; } .t-int .tv img:nth-child(2) { left: 30%; z-index: 2; top: 10%; } .t-int .tv img:nth-child(3) { left: 52%; rotate: 6deg; }
 .t-int .tc > span { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) { .t-int:hover .tc > span { color: var(--ink); text-decoration-color: var(--ink); } .t-int:hover .tv img:nth-child(1) { transform: translateX(-6px); } .t-int:hover .tv img:nth-child(3) { transform: translateX(6px); } }
-.hm .explain { margin-top: -4px; }
+/* "What is this?" runs on as part of the line above; its answer opens underneath */
+.tile .explain { display: inline; }
+.tile .explain summary { display: inline; width: auto; }
+.tile .explain p { margin-top: var(--s1); }
 /* selected work: two cards side by side */
 .hm.work { padding-top: var(--s5); padding-bottom: var(--s6); }
 /* the work is the main thing: its heading reads as a heading, not a small label */

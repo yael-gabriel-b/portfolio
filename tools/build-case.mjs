@@ -281,7 +281,7 @@ for (const s of C.sections) {
       <div class="things" aria-label="${HOME.traitsLabel}">
       <div class="tiles">
         ${tile('t-prs', prs.images.filter((im) => !im.live).map((im) => media(im.src, im.alt)).join(''), prs, 3)}
-        ${tile('t-sys', `<video src="${sys.src}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(sys.alt)}"></video>`, { title: sys.title, text: sys.text }, 4).replace('</figure>', `<details class="explain"><summary>${sys.hint}</summary><p>${sys.explain}</p></details></figure>`)}
+        ${tile('t-sys', `<video src="${sys.src}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(sys.alt)}"></video>`, { title: sys.title, text: `${sys.text} <details class="explain"><summary>${sys.hint}</summary><p>${sys.explain}</p></details>` }, 4)}
         ${tile('t-int', ints.map(([src, alt]) => media(src, alt)).join(''), { title: 'I’m interdisciplinary', text: HOME.other.title }, 5, HOME.other.href)}
       </div></div></div></div>` });
     continue;
