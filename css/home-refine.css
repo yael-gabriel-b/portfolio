@@ -18,7 +18,7 @@
 /* ---------- the hero: an oversized name, everything on one centred axis ---------- */
 html body.cv-h .cvo-me h1 { font-size: clamp(72px, 13vw, 184px) !important; font-weight: 500 !important; line-height: .84 !important; letter-spacing: -.065em !important; }
 html body.cv-h .cvo-me h1 .hola { font-size: .42em !important; letter-spacing: 0 !important; -webkit-text-stroke: 0 !important; margin-bottom: .06em !important; }
-html body.cv-h .cvo-intro { font-size: var(--lead) !important; line-height: 1.35 !important; letter-spacing: -.015em !important; font-weight: 400 !important; color: var(--ink) !important;
+html body.cv-h .cvo-intro { font-size: var(--body) !important; line-height: 1.55 !important; letter-spacing: -.005em !important; font-weight: 400 !important; color: var(--ink) !important;
   text-align: center !important; max-width: 30em !important; margin-left: auto !important; margin-right: auto !important; }
 
 /* ---------- the three things: one card surface, the system's small type ---------- */
@@ -68,5 +68,5 @@ html body .hc-card:focus-visible { outline: 1px solid var(--ink) !important; out
 
 @media (max-width: 860px) {
   html body .hc-t b { font-size: 28px !important; }
-  html body.cv-h .cvo-intro { font-size: 20px !important; }
+  html body.cv-h .cvo-intro { font-size: 16px !important; }
 }
