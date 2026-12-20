@@ -1,0 +1,76 @@
+(() => {
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+  document.querySelectorAll('.rv, .grow, .late, .draw, .compare, .cover, .venn').forEach((el) => io.observe(el));
+
+  // pause videos that are off screen
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vo = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target; if (e.isIntersecting && !reduce) { v.play && v.play().catch(() => {}); } else { v.pause(); }
+  }), { threshold: 0.1 });
+  document.querySelectorAll('video').forEach((v) => { if (reduce) v.removeAttribute('autoplay'); vo.observe(v); });
+
+  // variant B: a line from each box to its note, drawn from where things really are
+  const NS = 'http://www.w3.org/2000/svg';
+  const draw = (cmp) => {
+    const svg = cmp.querySelector('.leads');
+    svg.textContent = '';
+    if (getComputedStyle(svg).display === 'none') return;
+    const c = cmp.getBoundingClientRect();
+    const phoneB = cmp.querySelector('.fig-b .phone').getBoundingClientRect();
+    const elbow = phoneB.right - c.left + 20;
+    cmp.querySelectorAll('.fig-b .box').forEach((box, k) => {
+      const n = box.dataset.n;
+      const li = cmp.querySelector(`.notes li[data-n="${n}"] .num`);
+      if (!li) return;
+      const b = box.getBoundingClientRect(), t = li.getBoundingClientRect();
+      const x1 = b.right - c.left, y1 = b.top + b.height / 2 - c.top;
+      const x2 = t.left - c.left - 10, y2 = t.top + t.height / 2 - c.top;
+      const g = document.createElementNS(NS, 'g'); g.dataset.n = n;
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', `M${x1},${y1} H${elbow} L${x2 - 16},${y2} H${x2}`);
+      p.style.setProperty('--i', k);
+      const dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('cx', x1); dot.setAttribute('cy', y1); dot.setAttribute('r', 2.5);
+      g.append(p, dot); svg.append(g);
+    });
+  };
+  // annotations on a screen: dotted leader lines through the given points (in % of the phone)
+  const drawAn = (an) => {
+    const svg = an.querySelector('.an-svg');
+    svg.textContent = '';
+    if (getComputedStyle(svg).display === 'none') return;
+    const c = an.getBoundingClientRect(), ph = an.querySelector('.phone').getBoundingClientRect();
+    an.querySelectorAll('.an-path').forEach((el) => {
+      const pts = el.dataset.pts.split(' ').map((pair) => {
+        const [x, y] = pair.split(',').map(Number);
+        return `${(ph.left - c.left + ph.width * x / 100).toFixed(1)},${(ph.top - c.top + ph.height * y / 100).toFixed(1)}`;
+      }).join(' ');
+      const pl = document.createElementNS(NS, 'polyline');
+      pl.setAttribute('points', pts); svg.append(pl);
+    });
+  };
+  const all = () => { document.querySelectorAll('.compare[data-link]').forEach(draw); document.querySelectorAll('.an').forEach(drawAn); };
+  addEventListener('resize', all);
+  addEventListener('load', all);
+  document.fonts && document.fonts.ready.then(all);
+  all();
+
+  // pointing at a change lights up its box on both screens, and its line
+  document.querySelectorAll('.compare[data-link]').forEach((cmp) => {
+    const on = (n) => {
+      cmp.classList.toggle('dim', !!n);
+      cmp.querySelectorAll('.boxes').forEach((b) => b.classList.toggle('dim', !!n));
+      cmp.querySelectorAll('[data-n]').forEach((p) => p.classList.toggle('is-on', p.dataset.n === n));
+    };
+    cmp.querySelectorAll('.notes li').forEach((li) => {
+      li.tabIndex = 0;
+      li.addEventListener('pointerenter', () => on(li.dataset.n));
+      li.addEventListener('pointerleave', () => on(null));
+      li.addEventListener('focus', () => on(li.dataset.n));
+      li.addEventListener('blur', () => on(null));
+    });
+  });
+})();

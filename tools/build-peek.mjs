@@ -1,0 +1,253 @@
+// Builds peek.html from content/peek.js, word for word. Run from the repo root:
+//   node tools/build-peek.mjs content/peek.js peek.html && node tools/check-content.mjs content/peek.js peek.html
+// Styles: css/peek.css · behaviour: js/peek.js
+// Only layout and interaction are decided here; every string comes from the content file.
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const [, , SRC, OUT] = process.argv;
+const ctx = { window: {} };
+vm.runInNewContext(fs.readFileSync(SRC, 'utf8'), ctx);
+const C = ctx.window.CASE_STUDY;
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+// UI only: the content's inline pill becomes the system pill.
+const ui = (h) => String(h ?? '').replace(/<i class="k-pill">/g, '<i class="pill ink k-pill">');
+const isVid = (src) => /\.mp4$/.test(src);
+const media = (src, alt, extra = '') => isVid(src)
+  ? `<video src="${src}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(alt)}"${extra}></video>`
+  : `<img src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
+const phone = (src, alt, inner = '', ar = '') => `<div class="phone"><div class="shot"${ar ? ` style="--ar:${ar}"` : ''}>${media(src, alt)}${inner}</div></div>`;
+const screen = (src, alt) => `<div class="screen">${media(src, alt)}</div>`;
+const paras = (b) => (b || []).map((p) => `<p>${ui(p)}</p>`).join('');
+
+let frames = [];
+const frame = ({ tl = '', tr = '', br = '', cls = '', body, id = '' }) => frames.push({ tl, tr, br, cls, body, id });
+
+const chapterShort = (ch) => (ch && C.chapterNames[ch]) || 'Peek';
+const chapters = ['Growing Peek', 'Retaining Peek members', 'The Peek brand'];
+
+// ---------- the phone crop math, for boxes on 560 x 1503 invite screens ----------
+const VIS = (560 * 19.5 / 9) / 1503; // share of the screen a 9:19.5 phone shows
+const fit = ([x, y, w, h]) => [x, +(y / VIS).toFixed(1), w, +(h / VIS).toFixed(1)];
+
+// ---------- visuals ----------
+const V = {};
+
+V.pk = (v) => `<div class="devices">
+  <div class="screen">${media('media/home/desk-explore.webp', '')}</div>
+  <div class="phone"><div class="shot"><video src="media/home/ph-looking.mp4" poster="media/home/ph-looking.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></div></div>
+  <div class="phone"><div class="shot">${media('media/home/ph-found.webp', '')}</div></div>
+  <div class="phone"><div class="shot">${media('media/home/ph-review.webp', '')}</div></div>
+  <span class="sr">${esc(v.alt)}</span>
+</div>`;
+
+V.collage = (v) => {
+  const [d, a, b] = v.items;
+  return `<div class="collage rv">${screen(d.src, d.alt)}${phone(a.src, a.alt)}${phone(b.src, b.alt)}</div>`;
+};
+
+V.screens = (v) => {
+  if (v.jobs) {
+    return `<div class="row-phones${v.journey ? ' journey' : ''}" style="--n:${v.items.length}">${v.journey ? '<span class="path" aria-hidden="true"></span>' : ''}${v.items.map((it, i) => `<figure class="rv" style="--i:${i}"><span class="lab">${it.label}</span>${phone(it.src, it.alt)}<p class="h3" style="margin-top:var(--s2)">${it.title}</p><p class="d">${it.note}</p></figure>`).join('')}</div><p class="sr">${v.jobsLabel}</p>`;
+  }
+  return `<div class="row-phones${v.journey ? ' journey' : ''}" style="--n:${v.items.length}">${v.journey ? '<span class="path" aria-hidden="true"></span>' : ''}${v.items.map((it, i) => `<figure class="rv" style="--i:${i}"><span class="lab">${it.label}</span>${phone(it.src, it.alt)}${it.note ? `<p class="note">${it.note}</p>` : ''}</figure>`).join('')}</div>`;
+};
+
+V.pairs = (v) => `<div class="pairs">${v.steps.map((s, i) => `<div class="rv" style="--i:${i}"><span class="lab">${s.kick}</span><p class="h3">${s.title}</p><div class="two">${[s.a, s.b].map((m) => `<figure><span class="lab">${m.label}</span>${phone(m.src, m.alt)}</figure>`).join('')}</div></div>`).join('')}</div>`;
+
+V.image = (v) => `<figure class="one rv">${phone(v.src, v.alt)}${v.caption ? `<figcaption class="cap">${v.caption}</figcaption>` : ''}</figure>`;
+
+// two options as a table: one row each, the chosen row in ink; the screen beside it
+V.options = (v) => {
+  const cols = Math.max(...v.items.map((o) => o.stats.length));
+  const row = (o) => `<tr class="${o.chosen ? 'chosen' : 'out'}"><th scope="row"><span class="h3">${o.title}</span>${o.badge ? `<span class="pill ink">${o.badge}</span>` : ''}</th><td class="verd">${o.verdict}</td>${Array.from({ length: cols }, (_, r) => { const st = o.stats[r]; return `<td>${st ? `<div class="stat"><b>${st.big}</b><span class="what">${st.what}</span><span>${st.why}</span></div>` : ''}</td>`; }).join('')}</tr>`;
+  const img = v.items.find((o) => o.img)?.img;
+  return `<div class="opts rv"><table class="opt-t"><tbody>${v.items.map(row).join('')}</tbody></table>${img ? `<figure class="opt-img rv" style="--i:1">${phone(img.src, img.alt)}</figure>` : ''}</div>`;
+};
+
+V.funnel = (v) => {
+  const n = v.rows.length;
+  const cols = v.rows.map((r, i) => `<div class="col${i === 0 || i === n - 1 ? ' ink' : ''}" style="--i:${i};--v:${r.v}%">${r.chip ? `<span class="pill good late">${r.chip}</span>` : ''}<span class="v">${r.v}%</span><span class="b" style="--v:${r.v}%"></span></div>`).join('');
+  const gapRow = v.rows.findIndex((r) => r.gap);
+  const gap = gapRow >= 0 ? `<p class="gap-l late" style="--l:calc((100% + 10px) / ${n} * ${gapRow});--b:${v.rows[gapRow].v}%">${v.rows[gapRow].gap}</p>` : '';
+  const b = v.bracket;
+  const bracket = b ? `<div class="bracket late" style="--l:calc((100% + 10px) / ${n} * ${b.from});--r:calc((100% + 10px) / ${n} * ${n - 1 - b.to});--b:${v.rows[b.from].v}%"><span>${b.text}</span></div>` : '';
+  const labels = v.rows.map((r, i) => `<span>${r.label}${v.thumb && v.thumb.at === i ? `<span class="thumb"><img src="${v.thumb.src}" alt="${esc(v.thumb.alt)}" loading="lazy">${v.thumb.cap}</span>` : ''}</span>`).join('');
+  return `<figure><div class="cols grow" style="--n:${n}">${cols}${gap}${bracket}</div><div class="col-labels" style="--n:${n}">${labels}</div></figure>`;
+};
+
+V.compare = (v, s) => {
+  if (!v.items[0].zooms) {
+    return `<div class="ba">${v.items.map((it, i) => `<figure class="rv" style="--i:${i}"><span class="lab">${it.label}</span>${phone(it.src, it.alt)}</figure>`).join('')}</div>`;
+  }
+  const list = s.list.items;
+  const boxes = (it) => it.zooms.map((z, k) => {
+    const [x, y, w, h] = fit(z);
+    return `<span class="box" data-n="${k + 1}" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%;--i:${k}"><span class="num">${k + 1}</span></span>`;
+  }).join('');
+  const fig = (it, b) => `<figure${b ? ' class="fig-b"' : ''}><span class="lab">${it.label}</span><div class="phone"><div class="shot boxes draw">${media(it.src, it.alt)}${boxes(it)}</div></div></figure>`;
+  const notes = list.map((it, k) => `<li data-n="${k + 1}" style="--i:${k}"><span class="num">${k + 1}</span><div><p class="h3">${it.title}</p><p class="d">${it.text}</p></div></li>`).join('');
+  return `<div class="compare" data-link>${fig(v.items[0])}${fig(v.items[1], true)}<ol class="notes">${notes}</ol><svg class="leads" aria-hidden="true"></svg></div>`;
+};
+
+V.ab = (v) => {
+  const n = v.rows.length;
+  const g = v.rows.map((r, i) => `<div class="grp" style="--top:${r.b}%">${r.lift ? `<span class="pill good late">${r.lift}</span>` : ''}<div class="col" style="--i:${i * 2}"><span class="v">${r.a}%</span><span class="b" style="--v:${r.a}%"></span></div><div class="col ink" style="--i:${i * 2 + 1}"><span class="v">${r.b}%</span><span class="b" style="--v:${r.b}%"></span></div></div>`).join('');
+  return `<figure><div class="legend"><span><i></i>${v.series[0]}</span><span><i class="ink"></i>${v.series[1]}</span></div><div class="cols grow" style="--n:${n};margin-top:48px">${g}</div><div class="col-labels" style="--n:${n}">${v.rows.map((r) => `<span>${r.label}</span>`).join('')}</div><figcaption class="src">${v.source}</figcaption></figure>`;
+};
+
+V.daily = (v) => {
+  const days = v.days, max = 900, n = days.length;
+  const avg = (ph) => { const a = days.filter((d) => d[1] === ph).map((d) => d[2]); return a.reduce((x, y) => x + y, 0) / a.length; };
+  const first = (ph) => days.findIndex((d) => d[1] === ph);
+  const t0 = first('test'), p0 = first('post');
+  const bars = days.map(([d, ph, val], i) => `<i class="${ph}" style="--v:${(val / max * 100).toFixed(2)}%;--i:${Math.round(i / 3)}" title="${d}: ${val}"></i>`).join('');
+  const mean = (from, to, val) => `<div class="mean late" style="--l:${(from / n * 100).toFixed(2)}%;--r:${(100 - to / n * 100).toFixed(2)}%;--b:${(val / max * 100).toFixed(2)}%"></div>`;
+  const pre = v.marks.find((m) => m.phase === 'pre'), post = v.marks.find((m) => m.phase === 'post');
+  return `<figure><div class="legend"><span><i></i>${v.legend.pre}</span><span><i class="mid"></i>${v.legend.test}</span><span><i class="ink"></i>${v.legend.post}</span></div>
+  <div class="daily grow" role="img" aria-label="${esc(v.source)}">${bars}${mean(0, t0, avg('pre'))}${mean(p0, n, avg('post'))}<p class="readout pre late">${pre.text}</p><p class="readout post late">${post.text} <span class="pill good">${post.lift}</span></p></div>
+  <div class="axis"><span>Jul 14</span><span>Aug 9</span><span>Sep 30</span></div><figcaption class="src">${v.source}</figcaption></figure>`;
+};
+
+V.reach = (v) => `<div class="reach rv"><div class="ring" style="--had:${100 - v.hollow}" role="img" aria-label="${esc(v.n + ' ' + v.t)}"></div><div><div class="hero-n"><b>${v.n}</b><span>${v.t}</span></div><div class="legend" style="margin:var(--s4) 0 0"><span><i></i>${v.legend[0]}</span><span><i class="ink"></i>${v.legend[1]}</span></div></div></div>`;
+
+V.shift = (v) => `<div class="shift">
+  <div class="rv"><span class="lab"><b style="color:var(--ink)">${v.before.k}</b> ${v.before.t}</span><div class="emails">${v.before.items.map((m) => phone(m.src, m.alt)).join('')}</div></div>
+  <p class="arrow rv" style="--i:1">${v.link} →</p>
+  <div class="rv" style="--i:2"><span class="lab"><b style="color:var(--ink)">${v.now.k}</b> ${v.now.t}</span>${phone(v.now.src, v.now.alt)}</div>
+</div>`;
+
+V.invgrid = (v) => {
+  const n = v.cols.length;
+  const pill = (st) => `<span class="pill ${st === 'Testing' ? 'line' : 'mute'}">${st}</span>`;
+  return `<div class="inv-wrap rv"><table class="inv-t" style="--n:${n}"><thead><tr><td></td>${v.cols.map((c) => `<th scope="col">${phone(c.src, c.alt)}<span class="inv-h"><b>${c.label}</b>${pill(c.status)}</span></th>`).join('')}</tr></thead>
+  <tbody>${v.rows.map((r, ri) => `<tr><th scope="row">${r}</th>${v.cols.map((c) => `<td>${c.vals[ri]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+};
+
+// annotations: dotted leader lines drawn by page.js from points given in % of the screen
+V.anatomy = (v) => `<div class="anat">${v.panels.map((p) => {
+  const it = p.items[0];
+  const side = it.lx < 0 ? 'r' : 'l';
+  const pts = (o, end) => [[o.x, o.y], ...(o.via || []), ...(end ? [end] : [])].map(([x, y]) => `${x},${y}`).join(' ');
+  const paths = [`<i class="an-path" data-pts="${pts(it, [it.lx, it.ly])}"></i>`, ...(it.also || []).map((o) => `<i class="an-path" data-pts="${pts(o)}"></i>`)].join('');
+  const dots = [it, ...(it.also || [])].map((o) => `<span class="an-dot" style="--x:${o.x}%;--y:${o.y}%"></span>`).join('');
+  return `<figure class="an-p rv"><span class="lab">${p.label}</span><div class="an"><div class="phone"><div class="shot">${p.poster ? `<video src="${p.src}" poster="${p.poster}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(p.alt)}"></video>` : media(p.src, p.alt)}</div></div>${dots}${paths}<svg class="an-svg" aria-hidden="true"></svg>
+  <div class="an-note ${side}" style="--lx:${it.lx}%;--ly:${it.ly}%"><span class="pill ${it.tag === 'After' ? 'ink' : 'line'}">${it.tag}</span><p class="h3">${it.t}</p><p class="d">${it.d}</p></div></div></figure>`;
+}).join('')}</div>`;
+
+V.venn = (v) => `<figure class="venn-fig"><div class="venn rv" role="img" aria-label="${esc(v.alt)}">
+  <div class="c l"><p class="h3">${v.left.t}</p><p class="d">${v.left.d.join(' ')}</p></div>
+  <div class="c r"><p class="h3">${v.right.t}</p><p class="d">${v.right.d.join(' ')}</p></div>
+  <p class="mid">${v.center.join(' ')}</p></div>
+  <div class="venn-tags"><div>${v.tags.left.map((t) => `<span class="pill mute">${t}</span>`).join('')}</div><div>${v.tags.right.map((t) => `<span class="pill mute">${typeof t === 'string' ? t : t.t}</span>`).join('')}</div></div></figure>`;
+
+V.vx = (v) => {
+  const cell = (c) => c === '' ? '' : c === 'o' ? '<span class="o" aria-label="Possible value exchange"></span>' : c === '*' ? '<span class="x" aria-label="The experiment we’ll look at"></span>' : `<span class="pill ink">${c.slice(1)}</span>`;
+  return `<figure class="rv"><table class="vx"><thead><tr class="ax"><td></td><th colspan="${v.cols.length}" class="ax-c">${v.colsLabel}</th></tr><tr><th class="corner-c">${v.rowsLabel}</th>${v.cols.map((c) => `<th>${c.t}<small>${c.s}</small></th>`).join('')}</tr></thead>
+  <tbody>${v.rows.map((r) => `<tr><th>${r.t}</th>${r.cells.map((c) => `<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <div class="legend" style="margin:var(--s4) 0 0"><span><i class="dot"></i>${v.legend[0]}</span><span><i class="ring"></i>${v.legend[1]}</span><span><i class="goodd"></i>${v.legend[2]}</span></div>
+</figure>`;
+};
+
+V.experiment = (v) => `<div class="row-phones" style="--n:3">${v.moments.map((m, i) => `<figure class="rv" style="--i:${i}">${phone(m.src, m.alt)}<p class="h3" style="margin-top:var(--s2)">${m.t}</p><p class="d">${m.d}</p></figure>`).join('')}</div>`;
+
+V.roadmap = (v) => `<ol class="road">${v.steps.map((s, i) => `<li class="${s.state} rv" style="--i:${i}"><span class="n">${s.n}</span><div><p class="h3">${s.t}</p><p class="d">${s.d}</p></div><span class="pill ${s.state === 'now' ? 'good' : s.state === 'done' ? 'ink' : 'mute'}">${s.status}</span></li>`).join('')}</ol>`;
+
+V.trio = (v) => `<div class="trio"><figure class="rv"><span class="lab">${v.logo.label}</span><div class="logo"><img src="${v.logo.src}" alt="${esc(v.logo.alt)}" loading="lazy"></div></figure>
+  <figure class="rv" style="--i:1"><span class="lab">${v.play.label}</span><div class="screen">${media(v.play.src, v.play.alt)}</div></figure></div>`;
+
+V.brand = (v) => `<div class="brand-v"><figure class="rv"><span class="lab">${v.site.url}</span><div class="screen site" tabindex="0" aria-label="${esc(v.site.alt)}"><img src="${v.site.hero}" alt="${esc(v.site.alt)}" loading="lazy"><img src="${v.site.rest}" alt="" loading="lazy"></div></figure>
+  <div class="emails4">${v.emails.map((e, i) => `<figure class="rv" style="--i:${i + 1}"><span class="lab">${e.label}</span>${phone(e.src, e.alt)}</figure>`).join('')}</div></div>`;
+
+const nav = C.nav.map((n) => `<a${n.cur ? ' aria-current="page"' : ''}${/Other|CV/.test(n.label) && !n.cur ? ' class="hide-s"' : ''} href="${n.href}"${n.blank ? ' target="_blank" rel="noopener"' : ''}>${n.label.replace(/<span class="nl-x">(.*?)<\/span>/, '$1')}</a>`).join('');
+const NAV = nav.replace(/ class="hide-s"/g, '');
+
+// ---------- sections ----------
+let chapterNo = 0;
+for (const s of C.sections) {
+  const tr = s.chapter ? chapterShort(s.chapter) : 'Peek';
+  const title = (tag = 'h2') => `<${tag} class="title rv">${ui(s.title)}</${tag}>`;
+  const copy = s.body ? `<div class="copy rv" style="--i:1">${paras(s.body)}</div>` : '';
+  const vis = s.visual && V[s.visual.type] ? V[s.visual.type](s.visual, s) : '';
+  const src = '';
+
+  if (s.layout === 'cover') {
+    const facts = s.facts.map((f, i) => `<div class="rv" style="--i:${i + 2}"><p class="fl">${f.label}</p><p class="d">${f.text}</p>${f.stats ? `<div class="stats">${f.stats.map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>` : ''}</div>`).join('');
+    frame({ id: s.id, tl: 'Intro', cls: 'cover', body: `<div class="inner">
+      <div class="stage"><h1 class="display">${s.title}</h1>${vis}</div>
+      <div class="band"><p class="lede rv">${s.lede}</p><div class="copy rv" style="--i:1">${paras(s.body)}</div>${facts}</div></div>` });
+    continue;
+  }
+
+  if (s.layout === 'chapter') {
+    chapterNo++;
+    frame({ id: s.id, tl: `Chapter 0${chapterNo}`, tr: chapters.map((c, i) => `<span${i + 1 === chapterNo ? ' class="cur" aria-current="step"' : ''}>0${i + 1} ${c}</span>`).join(''), cls: 'chapter', body: `<div class="inner">
+      <h2 class="display rv">${s.title}</h2>
+      ${s.stats ? `<div class="stats rv" style="--i:1">${s.stats.map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>` : ''}
+      ${s.sticker ? `<p class="sticker rv" style="--i:1"><span class="pill ink">${s.sticker.title}</span>${s.sticker.text}</p>` : ''}</div>` });
+    continue;
+  }
+
+  if (s.layout === 'statement') {
+    const nx = s.footer[0];
+    frame({ id: s.id, tl: s.kick, tr, cls: 'stands', body: `<div class="inner">${title()}
+      <a class="next rv" style="--i:1" href="${nx.href}"><span class="lab">${nx.kick}</span><span class="next-t">${nx.title}</span><span class="go">${nx.label}</span></a>
+      <div class="foot rv" style="--i:2"><nav aria-label="Footer">${NAV}</nav>${s.contact ? `<p class="contact"><span>Let’s talk</span><a href="tel:+972587870349">+972 58 787 0349</a><a href="mailto:yaelgabriel25@gmail.com">yaelgabriel25@gmail.com</a><a href="https://www.linkedin.com/in/yael-gabriel/" target="_blank" rel="noopener">LinkedIn</a></p>` : ''}</div></div>` });
+    continue;
+  }
+
+  // text block shared by split and stacked
+  let extra = '';
+  if (s.list && s.visual?.type !== 'compare') {
+    extra = s.list.card
+      ? `<div class="panel hyp rv" style="--i:2"><p class="list-t">${s.list.title}</p>${s.list.items.map((it) => `<p class="h3">${it.title}</p>${it.bench ? `<p class="d">${it.bench}</p>` : ''}`).join('')}</div>`
+      : `<div class="list rv" style="--i:2">${s.list.title ? `<p class="list-t">${s.list.title}</p>` : ''}<ul>${s.list.items.map((it) => `<li><p class="h3">${it.title}</p><p class="d">${it.text}</p></li>`).join('')}</ul></div>`;
+  }
+  if (s.points) extra += `<ul class="list points rv" style="--i:2">${s.points.map((p) => `<li><p class="h3">${p.t}</p><p class="d">${p.d}</p></li>`).join('')}</ul>`;
+  if (s.link) extra += `<div class="actions rv" style="--i:3"><a class="btn" href="${s.link.href}" target="_blank" rel="noopener">${s.link.label}</a></div>`;
+  let copyHtml = copy;
+  if (s.visual?.type === 'experiment' || /class="xf"/.test((s.body || []).join(''))) {
+    copyHtml = `<div class="copy rv" style="--i:1">${(s.body || []).map((p) => /class="xf"/.test(p) ? `<div class="xf panel">${p.replace(/<span class="xf"><span>/, '<span>').replace(/<\/span><\/span>$/, '</span>')}</div>` : `<p>${ui(p)}</p>`).join('')}</div>`;
+  }
+
+  if (s.visual?.type === 'compare' && !s.visual.items[0].zooms) {
+    // before/after pairs: the shared skeleton, words left, screens right
+    frame({ id: s.id, tl: s.kick, tr, br: src, body: `<div class="inner split pair"><div class="txt">${title()}${copyHtml}${extra}</div><div class="vis">${vis}</div></div>` });
+  } else if (s.layout === 'split' && s.visual?.type !== 'compare') {
+    frame({ id: s.id, tl: s.kick, tr, br: src, body: `<div class="inner split"><div class="txt">${title()}${copyHtml}${extra}</div><div class="vis">${vis}</div></div>` });
+  } else {
+    // stacked, steps, and the A/B compare: text on top, the visual full width below
+    frame({ id: s.id, tl: s.kick, tr, br: src, cls: 'stacked', body: `<div class="inner"><div class="head">${title()}${copyHtml}${extra}</div>${vis}</div>` });
+  }
+}
+
+const total = frames.length;
+
+const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${C.title} · ${C.homeLabel}</title>
+<!-- When deploying: paste your Adobe Fonts kit link here for Neue Haas Grotesk -->
+<link rel="stylesheet" href="css/peek.css">
+<script src="js/cv.js" defer></script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="${C.homeHref}">${C.homeLabel}</a><nav aria-label="Main">${nav}</nav></header>
+<main id="main">
+${frames.map((f, i) => `<section class="frame ${f.cls}"${f.id ? ` id="${f.id}"` : ''}>
+  <p class="corner tl">${f.tl || ''}</p>
+  <p class="corner tr">${f.tr || ''}</p>
+  <p class="corner br">${f.br || ''}</p>
+  ${f.body}
+</section>`).join('\n')}
+</main>
+<script src="js/peek.js"></script>
+</body>
+</html>`;
+fs.writeFileSync(OUT, html);
+console.log('frames', total);
