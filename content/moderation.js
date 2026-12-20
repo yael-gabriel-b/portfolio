@@ -208,7 +208,7 @@ window.CASE_STUDY = {
       visual: { type: 'states',
         cols: [
           { before: true, at: 0, tag: 'Before', label: 'A checkbox, no status', d: 'The text’s status sits at the bottom. Each photo only gets a checkbox.', src: 'media/mod/old-card-media.webp', alt: 'The old review card: three photos, each with a blue checkbox, and the review’s Published button at the very bottom of the card', marks: [ [6.1, 41.9, 3.1, 3.9], [20.6, 41.9, 3.1, 3.9], [6.1, 61.6, 3.1, 3.9], [5.7, 92.2, 15.2, 5.1] ],},
-          { at: 0, tag: 'After', label: 'Text published, media pending', d: 'The text’s status leads the card. The media has its own, on the photo.', src: 'media/mod/state-text-live-long.webp', alt: 'The new review card: a Published status for the review, and a Pending media moderation status on its photo', marks: [ [3.7, 3.7, 10.8, 5.3], [74.7, 26.1, 15.9, 3.8] ],}
+          { at: 0, tag: 'After', label: 'Text published, one photo pending', d: 'The text’s status leads the card. Each photo shows its own, so one can wait while the rest go live.', src: 'media/mod/state-media-one-pending.webp', alt: 'The new review card: a Published status for the review at the top, and its media box marked Pending media moderation: the third photo selected, with publish and hide buttons on it, and three thumbnails, the first two with a check mark', marks: [ [3.7, 3.7, 10.8, 5.3], [75.3, 24.0, 14.5, 4.8], [78.2, 73.4, 8.9, 6.5] ],}
         ] }
     },
     {

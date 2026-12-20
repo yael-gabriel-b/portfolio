@@ -796,3 +796,8 @@
 /* Dec 20: a states diagram without its table: just the pictures, each with a short line under its title */
 .sx.sx-norows { grid-template-columns: repeat(var(--n), minmax(0, 1fr)) !important; }
 .sx-c figcaption small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--mute); }
+/* the two pictures start on one line even when one caption wraps, and Hypothesis / Result sit right
+   under Before / After (the old table's label column is gone) */
+.sx.sx-norows .sx-c { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.sx.sx-norows .sx-c > .sx-shot { align-self: start; }
+#case #media .list.card li > div { margin-left: 0 !important; }
