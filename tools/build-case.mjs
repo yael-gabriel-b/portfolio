@@ -238,7 +238,7 @@ V.impact = (v) => {
   const hero = `<div class="imp-h rv"><div class="stat was"><b>${h.was}</b></div><span class="arr" aria-hidden="true">→</span><div class="stat"><b>${h.now}</b></div><span class="pill good">${h.delta}</span><p class="imp-u">${h.unit}</p></div>`;
   let rows = '';
   if (v.rows[0].bars) {
-    rows = `<div class="hbars grow">${v.rows.map((r, i) => `<div class="hb"><span class="hl">${r.label}</span>${r.bars.map((b) => `<span class="track"><span class="bar ${b.tone}" style="--v:${b.v}%;--i:${i}"></span><span class="hv" style="--v:${b.v}%">${b.t}</span></span>`).join('')}</div>`).join('')}
+    rows = `<div class="hbars grow">${v.rows.map((r, i) => `<div class="hb"><span class="hl">${r.label}</span>${r.bars.map((b) => `<span class="track"><span class="hbar ${b.tone}" style="--v:${b.v}%;--i:${i}"></span><span class="hv" style="--v:${b.v}%">${b.t}</span></span>`).join('')}</div>`).join('')}
       <div class="hscale">${v.scale.map((t) => `<span>${t}</span>`).join('')}</div></div>`;
   } else {
     rows = `${v.lead ? `<p class="list-t">${v.lead}</p>` : ''}<table class="tbl pairs-t rv" style="--i:1"><tbody>${v.rows.map((r) => `<tr><th scope="row">${r.label}</th><td class="pr"><span class="was">${r.pair[0]}</span> → <b>${r.pair[1]}</b></td><td class="dl"><span class="pill good">${r.delta}</span></td></tr>`).join('')}</tbody></table>`;

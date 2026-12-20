@@ -318,7 +318,9 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .an-note { position: absolute; top: var(--ly); width: 200px; transform: translateY(-13px); z-index: 2; }
 .an-note.l { left: calc(var(--lx) + 12px); }
 .an-note.r { right: calc(100% - var(--lx) + 12px); text-align: right; }
-.an-note .pill { margin-bottom: var(--s2); }
+/* the tag on a note is a small label above its title, not a pill */
+.an-note .pill { display: block; height: auto; padding: 0; margin-bottom: 2px; border: 0; box-shadow: none; border-radius: 0; background: none; font-size: var(--meta); font-weight: 400; color: var(--mute); }
+.an-note .pill.ink { color: var(--ink); }
 .an-note .h3, .an-note .d { font-size: var(--small); }
 .an-note .d { line-height: 1.45; }
 
@@ -434,7 +436,7 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .box.can { border-style: dashed; border-color: rgba(10, 10, 10, .4); box-shadow: none; background: none; }
 .box.flat { border-color: rgba(10, 10, 10, .4); box-shadow: none; }
 .an-p.desk .an-note { width: 190px; }
-.an-p.desk .an-note .pill { height: 22px; padding: 0 9px; margin-bottom: 6px; }
+
 
 /* tables: one style, the invitations table's */
 .tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--small); line-height: 1.45; }
@@ -482,17 +484,19 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .imp-h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
 .imp-h .stat b { margin: 0; }
 .imp-h .was b { color: var(--mute); font-weight: 400; }
+/* an old number is struck through, so before and after read at a glance */
+.imp-h .was b, .pairs-t .pr .was { text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: currentColor; }
 .imp-h .arr { font-size: var(--lead); color: var(--mute); }
 .imp-u { flex-basis: 100%; font-size: var(--small); color: var(--mute); margin-top: var(--s1); }
 .imp-b { margin-top: var(--s6); }
-.hbars { display: grid; gap: var(--s4); }
+.hbars { display: grid; gap: var(--s3); }
 .hb { display: grid; grid-template-columns: 7em minmax(0, 1fr); align-items: center; gap: var(--s3); }
 .hb .hl { font-size: var(--meta); color: var(--mute); }
-.hb .track { position: relative; height: 28px; }
-.hb .bar { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); border-radius: 0 2px 2px 0; background: var(--line); transform-origin: 0 50%; }
-.hb .bar.now { background: var(--ink); }
+.hb .track { position: relative; height: 12px; }
+.hb .hbar { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); border-radius: 0 2px 2px 0; background: var(--line); transform-origin: 0 50%; }
+.hb .hbar.now { background: var(--ink); }
 .hb .hv { position: absolute; left: calc(var(--v) + 10px); top: 50%; transform: translateY(-50%); font-size: var(--meta); white-space: nowrap; }
-.hscale { display: flex; justify-content: space-between; margin-left: calc(7em + var(--s3)); padding-top: var(--s1); border-top: 1px solid var(--ink); font-size: var(--meta); color: var(--mute); }
+.hscale { display: flex; justify-content: space-between; margin-left: calc(7em + var(--s3)); padding-top: var(--s1); margin-top: var(--s1); border-top: 1px solid var(--line); font-size: var(--meta); color: var(--mute); }
 .pairs-t th { font-weight: 400; color: var(--mute); width: 46%; }
 .pairs-t .pr { font-size: var(--lead); letter-spacing: -.01em; white-space: nowrap; }
 .pairs-t .pr .was { color: var(--mute); }
@@ -516,9 +520,9 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .hr-row .hr { max-width: none; }
 
 /* the close without a statement: Next takes the middle */
-/* a close with no statement is a short ending band, not a full empty screen */
-.stands.bare { min-height: 0; padding-top: var(--s7); }
-.stands.bare .inner { min-height: 0; grid-template-rows: auto auto; gap: var(--s7); }
+/* a close with no statement keeps Peek's close exactly: Next and the contact line sit in the same rows */
+.stands.bare .next { grid-row: 2; }
+.stands.bare .foot { grid-row: 3; }
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -545,8 +549,8 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
   .js .an-p.desk .box, .js .an-p.desk .an-dot { opacity: 0; transition: opacity var(--d-in) var(--ease); transition-delay: calc(var(--i, 0) * 220ms + 300ms); }
   .js .an-p.desk.is-in .box, .js .an-p.desk.is-in .an-dot { opacity: 1; }
   .js .an-p.desk .an-note { transition-delay: calc(var(--i, 0) * 220ms + 500ms); }
-  .js .hbars .bar { transform: scaleX(0); transition: transform var(--d-slow) var(--ease); transition-delay: calc(var(--i, 0) * 200ms + 200ms); }
-  .js .hbars.is-in .bar { transform: none; }
+  .js .hbars .hbar { transform: scaleX(0); transition: transform var(--d-slow) var(--ease); transition-delay: calc(var(--i, 0) * 200ms + 200ms); }
+  .js .hbars.is-in .hbar { transform: none; }
   .js .dots .dset i { opacity: 0; transform: scale(.4); transition: opacity 300ms var(--ease), transform 300ms var(--ease); transition-delay: calc(var(--r, 0) * 90ms + var(--k, 0) * 30ms + 200ms); }
   .js .dots.is-in .dset i { opacity: 1; transform: none; }
   .js .feed .msg { opacity: 0; transform: translateY(10px); transition: opacity 420ms var(--ease), transform 420ms var(--ease); transition-delay: calc(var(--i) * 140ms + 150ms); }

@@ -4,6 +4,12 @@
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
   document.querySelectorAll('.rv, .grow, .late, .draw, .compare, .cover, .venn, .an-p, .feed, .dots').forEach((el) => io.observe(el));
+  // at the very bottom of the page, the last things on it can never pass the trigger line: show them
+  addEventListener('scroll', () => {
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+      document.querySelectorAll('.frame:last-of-type :is(.rv, .grow, .late, .draw)').forEach((el) => el.classList.add('is-in'));
+    }
+  }, { passive: true });
 
   // pause videos that are off screen
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,6 +46,7 @@
   // annotations on a screen: dotted leader lines through the given points (in % of the phone)
   const drawAn = (an) => {
     const svg = an.querySelector('.an-svg');
+    if (!svg) return; // a marked screen with boxes only, no lines
     svg.textContent = '';
     if (getComputedStyle(svg).display === 'none') return;
     const c = an.getBoundingClientRect(), ph = an.querySelector('.phone, .screen').getBoundingClientRect();
