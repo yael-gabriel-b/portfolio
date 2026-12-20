@@ -590,10 +590,11 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .hello .hola { font-family: var(--f-hand); font-weight: 400; font-size: .5em; letter-spacing: 0; line-height: 1; margin: 0 0 .06em .04em; transform: rotate(-4deg); }
 .hm .me .lede { margin: 0 0 .3em; font-size: var(--lead); line-height: 1.35; letter-spacing: -.015em; max-width: 30em; }
 .hm.hero .list-t { margin-top: var(--s6); margin-bottom: var(--s3); }
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
+/* the three things are small: a side note to the work, never its equal */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); max-width: 820px; }
 .tile { display: grid; align-content: start; gap: var(--s3); margin: 0; text-decoration: none; color: inherit; }
-.tile .tv { position: relative; display: block; aspect-ratio: 16 / 8.5; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: var(--card); }
-.tile .tc { display: grid; gap: 2px; font-size: var(--small); line-height: 1.45; }
+.tile .tv { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: var(--card); }
+.tile .tc { display: grid; gap: 2px; font-size: var(--meta); line-height: 1.45; }
 .tile .tc b { font-weight: 500; }
 .tile .tc > span { color: var(--mute); }
 /* the PRs: a small messy pile */
@@ -629,9 +630,9 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 @media (max-width: 960px) {
   /* phones: the three things swipe sideways instead of stacking, so the work comes sooner */
   .hm .me { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
-  .tiles { display: flex; gap: var(--s3); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad-x) * -1); padding: 4px var(--pad-x) 12px; scrollbar-width: none; }
+  .tiles { display: flex; gap: var(--s3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); margin-inline: calc(var(--pad-x) * -1); padding: 4px var(--pad-x) 12px; scrollbar-width: none; }
   .tiles::-webkit-scrollbar { display: none; }
-  .tile { flex: 0 0 72%; scroll-snap-align: start; }
+  .tile { flex: 0 0 56%; scroll-snap-align: start; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
   .hm.hero { padding-top: calc(var(--s6) + 40px); }
   :root { --title: 32px; --display: 88px; --phone-w: 100%; }
