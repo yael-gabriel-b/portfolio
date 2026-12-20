@@ -46,7 +46,8 @@
   var cs = H.traits.filter(function (t) { return t.kind === 'case'; })[0];
 
   var o = H.other;
-  var nav = '<header class="hbar"><a class="brand" href="index.html">Yael Gabriel</a><nav><a href="peek.html">Peek case study</a><a href="' + o.href + '" class="oth">' + o.title + '</a><a href="media/Yael-Gabriel-CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>';
+  /* Dec 20: the same top bar as the case studies, except the homepage shows the name on the left instead of Back */
+  var nav = '<header class="hbar"><a class="brand" href="index.html">Yael Gabriel</a><nav><a href="peek.html">Peek</a><a href="moderation.html"><span class="nl-x">Reviews </span>Moderation</a><a href="other.html">Other cool stuff</a><a href="media/Yael-Gabriel-CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>';
   var originHTML = '<div class="origin" data-in><button type="button" class="globe" aria-label="Where I’m from"><canvas width="640" height="640"></canvas></button>' +
     '<span class="gl-hint">Where I’m from</span>' +
     '<ol class="gl-cap">' + H.origin.map(function (p) { return '<li><small>' + p.k + '</small>' + (p.flag ? '<span class="flag" aria-hidden="true">' + p.flag + '</span> ' : '') + p.place + '</li>'; }).join('') + '</ol></div>';
@@ -62,29 +63,33 @@
   var marble = '<span class="marble"><button type="button" class="globe" aria-label="Where I’m from: ' + fromLine + '"><canvas width="640" height="640"></canvas></button></span>';
   if (cover === 'o') {
     /* cover O (Dec 4): organized. Where I'm from on top, the name big, three things in a row; Peek big on the right */
-    document.body.classList.add('cv', 'cv-c', 'cv-o');
+    document.body.classList.add('cv', 'cv-c', 'cv-o', 'cv-h');
     var stk = t1c.images.filter(function (im) { return !im.live; });
-    root.innerHTML = nav +
+    /* Dec 20: the globe lives in the top bar, centered, on the homepage only. Hover it and
+       born, raised and based open underneath */
+    var geo = '<div class="cvo-geo origin bar-geo"><button type="button" class="globe" aria-label="Where I’m from: ' + fromLine + '"><canvas width="640" height="640"></canvas></button>' +
+      '<ol class="gl-cap">' + H.origin.map(function (p) { return '<li><small>' + p.k + '</small>' + (p.flag ? p.flag + ' ' : '') + p.place + '</li>'; }).join('') + '</ol></div>';
+    root.innerHTML = nav.replace('</header>', geo + '</header>') +
       '<section class="cvo">' +
         '<div class="cvo-l">' +
-          '<div class="cvo-me"><div class="cvo-geo origin"><button type="button" class="globe" aria-label="Where I’m from: ' + fromLine + '"><canvas width="640" height="640"></canvas></button>' +
-            '<ol class="gl-cap">' + H.origin.map(function (p) { return '<li><small>' + p.k + '</small>' + (p.flag ? p.flag + ' ' : '') + p.place + '</li>'; }).join('') + '</ol></div>' +
-          '<h1>' + H.hello + '</h1><p class="cvo-intro">' + H.about + '</p></div>' +
+          '<div class="cvo-me"><h1>' + H.hello + '</h1><p class="cvo-intro">' + H.about + '</p></div>' +
           '<div class="cvc-traits cvo-traits">' +
             '<figure class="cvc-tr tr-pr" tabindex="0"><span class="tv prs">' + stk.map(function (im) { return '<img src="' + im.src + '" alt="' + im.alt + '">'; }).join('') + '</span><figcaption><b>' + t1c.title + '</b><span>' + t1c.text + '</span></figcaption></figure>' +
             '<figure class="cvc-tr tr-sys" tabindex="0"><span class="tv"><span class="sysv"><video src="' + t2c.src + '#t=0.1" muted loop playsinline preload="auto" aria-label="' + t2c.alt + '"></video></span><span class="sys-pop">' + t2c.explain + '</span></span><figcaption><b>' + t2c.title + '</b><span>' + t2c.text + '</span></figcaption></figure>' +
-            '<a class="cvc-tr tr-int" href="' + o.href + '"><span class="tv ints">' + [['media/other/nomads-s2.webp','Nomads in the City'],['media/other/spec-c1.webp','Speculative design'],['media/other/gv-h1.webp','Green Valley']].map(function (t) { return '<img src="' + t[0] + '" alt="' + t[1] + '">'; }).join('') + '</span><span class="cap"><b>I’m interdisciplinary</b><span>' + o.title + ' ↗</span></span></a>' +
+            '<a class="cvc-tr tr-int" href="' + o.href + '"><span class="tv ints">' + [['media/other/nomads-s2.webp','Nomads in the City'],['media/other/spec-c1.webp','Speculative design'],['media/other/gv-h1.webp','Green Valley']].map(function (t) { return '<img src="' + t[0] + '" alt="' + t[1] + '">'; }).join('') + '</span><span class="cap"><b>I’m interdisciplinary</b><span>' + o.title + ' <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></span></a>' +
           '</div>' +
+          /* Dec 20: a floating chip at the bottom of the first screen; click it to scroll to the two case studies */
+          '<div class="sw-chip"><a class="sw-btn" href="#work">Selected works <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>' +
+'</div>' +
         '</div>' +
-        '<a class="cvo-case" href="' + cs.href + '" data-open>' +
-          '<span class="cvo-img"><span class="pk">' +
-            '<span class="pk-desk"><span class="pk-bar"><i></i><i></i><i></i></span><img src="media/home/desk-explore.webp" alt="The Peek web app on desktop: Explore"></span>' +
-            '<span class="pk-ph p1"><video src="media/home/ph-looking.mp4" poster="media/home/ph-looking.jpg" muted loop playsinline autoplay preload="auto" aria-label="Looking for your next match"></video></span>' +
-            '<span class="pk-ph p2"><img src="media/home/ph-found.webp" alt="We found you a match"></span>' +
-            '<span class="pk-ph p3"><img src="media/home/ph-review.webp" alt="Try and review"></span>' +
-          '</span></span>' +
-          '<span class="cvo-info"><span><span class="cvc-k">' + cs.kick + '</span><b>' + cs.name + '</b><span class="cvc-line">' + cs.line + '</span></span><span class="cvc-btn">' + cs.cta + ' <i>→</i></span></span>' +
-        '</a>' +
+        /* Dec 20: the case studies as two cards under the hero, side by side. The desktop picture
+           runs edge to edge in the card, the button sits to the right of the words */
+        '<div class="hc-cases" id="work">' + H.traits.filter(function (t) { return t.kind === 'case'; }).map(function (c) {
+          return '<a class="hc-card" href="' + c.href + '" data-open>' +
+            '<span class="hc-img"><span class="hc-frame"><span class="hc-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="' + c.desk.src + '" alt="' + c.desk.alt + '"></span></span>' +
+            '<span class="hc-info"><span class="hc-t"><b>' + c.name + '</b><span>' + c.line + '</span></span>' +
+            '<span class="hc-btn">Read case study <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span></a>';
+        }).join('') + '</div>' +
       '</section>';
   } else   if (cover === 'a') {
     document.body.classList.add('cv', 'cv-a');
@@ -298,4 +303,33 @@ f.addEventListener('mouseleave',function(){v.pause();});})();
   v.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); });
   o.addEventListener('click', function (e) { if (e.target !== big) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.classList.contains('open')) close(); });
+})();
+
+
+/* Dec 20: the Selected work chip scrolls smoothly to the two cards */
+(function () {
+  var b = document.querySelector('.sw-btn'), w = document.getElementById('work');
+  if (!b || !w) return;
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: w.getBoundingClientRect().top + window.scrollY - 64, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();
+
+/* Dec 20: the two halves of the work screen get text areas of equal height, so their screenshots
+   end on the same line whatever the length of each description */
+(function () {
+  var infos = [].slice.call(document.querySelectorAll('.hc-info'));
+  if (infos.length < 2) return;
+  var mq = window.matchMedia('(min-width: 861px)');
+  var even = function () {
+    infos.forEach(function (i) { i.style.minHeight = ''; });
+    if (!mq.matches) return;
+    var h = Math.max.apply(null, infos.map(function (i) { return i.offsetHeight; }));
+    infos.forEach(function (i) { i.style.minHeight = h + 'px'; });
+  };
+  even();
+  window.addEventListener('resize', even);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(even);
 })();

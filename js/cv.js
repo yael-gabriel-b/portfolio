@@ -81,3 +81,53 @@
   }, true);
   window.addEventListener('wheel', function (e) { if (v.classList.contains('open')) e.stopImmediatePropagation(); }, { capture: true, passive: true });
 })();
+
+/* Dec 20: navigation. The name on the left of every top bar goes home. Above the page title, a small
+   "← Peek"-style link takes you back to the page of this site you came from; it only appears when you
+   came from another page here (never from home, which the name covers, and never from outside). */
+(function () {
+  var LABELS = {
+    'peek.html': 'Peek', 'moderation.html': 'Reviews Moderation', 'other.html': 'Other cool stuff',
+    'other-nomads.html': 'Nomads in the City', 'other-spec.html': 'Speculative Futures', 'other-gv.html': 'Gender Violence & Space',
+    'other-soma.html': 'No more SOMA', 'other-voice.html': 'Voice Painter'
+  };
+  var page = function (u) { return (u.pathname.split('/').pop() || 'index.html'); };
+  var ref = null;
+  try { var r = new URL(document.referrer); if (r.origin === location.origin) ref = page(r); } catch (e) {}
+  var here = page(location);
+  var ARROW = '<svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>';
+  var st = document.createElement('style');
+  st.textContent = '.ctx-back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:400;line-height:1.4;color:var(--mute,#6e6e6e);text-decoration:none;transition:color .2s}' +
+    '.ctx-back:hover{color:var(--ink,#0a0a0a)}.ctx-back .ic{flex:none;transition:transform .25s cubic-bezier(.2,.7,.2,1)}.ctx-back:hover .ic{transform:translateX(-3px)}' +
+    '.cv2-t > .ctx-back{align-self:flex-start;margin:0 0 20px}';
+  document.head.appendChild(st);
+  var run = function () {
+    if (!ref || ref === here || ref === 'index.html' || !LABELS[ref]) return;
+    var a = document.createElement('a');
+    a.className = 'ctx-back'; a.href = ref; a.innerHTML = ARROW + LABELS[ref];
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || history.length < 2) return;
+      e.preventDefault(); history.back();
+    });
+    var old = document.querySelector('main > a.back, body > a.back');      /* Other sub-pages: their "← Other cool stuff" link */
+    var title = document.querySelector('.cv2-t');                            /* case studies */
+    if (old) { if (ref === 'other.html') return; a.className += ' back'; old.replaceWith(a); }
+    else if (title) title.insertBefore(a, title.firstChild);
+    else { var t = document.querySelector('.ed-title'); if (t) t.insertBefore(a, t.firstChild); }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+/* Dec 20: on Reviews Moderation, a number never ends a line apart from the word after it
+   ("6 minutes", "5 brands", "72 support tickets"): the space after a number becomes non-breaking. */
+(function () {
+  if (!/moderation\.html$/.test(location.pathname)) return;
+  var run = function () {
+    var root = document.getElementById('case'); if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (/\d[\d.,%+×→]*\s[A-Za-z]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/(\d[\d.,%+×]*) (?=[A-Za-z])/g, '$1\u00a0');
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

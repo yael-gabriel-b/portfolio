@@ -1580,6 +1580,14 @@ mark.hl-y { background: linear-gradient(transparent 55%, #FFF3A8 55%, #FFF3A8 92
 
 /* where Peek stands today: inverted, white on black */
 #stands { background: #0b0b0b; color: #fff; }
+/* the top bar over the closing section: same black, light text, no white strip */
+.bar { transition: background-color .3s var(--ease-out), color .3s var(--ease-out); }
+.bar.on-dark { background: #0b0b0b; color: #fff; }
+.bar.on-dark a, .bar.on-dark .brand { color: #fff; }
+.bar.on-dark nav a { color: #8a8a8a; }
+.bar.on-dark nav a.cur { color: #fff; }
+@media (hover: hover) and (pointer: fine) {.bar.on-dark nav a:hover { color: #fff; }}
+.bar.on-dark .progress { background: #fff; }
 #stands h2, #stands .kick, #stands p { color: #fff; }
 #stands .kick { opacity: .6; }
 #stands .statement .w { color: #3a3a3a; }
@@ -1742,7 +1750,8 @@ mark, mark.hl-y, .reread mark, #stands mark.hl-y {
 .cv2-v .m { display: block; width: 100%; height: auto; max-height: calc(100vh - 140px); aspect-ratio: 1120 / 960; object-fit: cover; border-radius: 24px; background: #F2F2F4; box-shadow: none; }
 @media (max-width: 900px) {
   .s-cover .inner.cv2 { grid-template-columns: 1fr; min-height: 0; gap: 32px; }
-  .cv2-facts { grid-template-columns: 1fr; }
+  /* stacked: the facts keep the body text's measure (26em at 16px), not the full column */
+  .cv2-facts { grid-template-columns: 1fr; max-width: 416px; gap: 24px; }
 }
 .cv2-st span { max-width: 24ch; } .cv2-st { gap: 32px; }
 .cv2-body p, .cv2-f p { color: var(--ink); }
@@ -1774,7 +1783,6 @@ mark, mark.hl-y, .reread mark, #stands mark.hl-y {
 /* ===== mobile and tablet fixes (final word) ===== */
 @media (max-width: 900px) {
   .bar nav { display: flex !important; gap: 18px; font-size: 16px; }
-  .bar nav a.cur { display: none; }
   #invites .txt.narrow { display: block !important; }
   #invites .txt h2, #invites .txt > p { grid-row: auto !important; grid-column: auto !important; }
   #invites .txt h2 { margin-bottom: 14px; }
@@ -1973,3 +1981,60 @@ p.cv2-lede, span.note b, li.step b, p.list-t, span b, div.fval, span.sticker b, 
 h2:not(.chap-t), h2:not(.chap-t) :is(mark, b, strong, span) { font-weight: 600 !important; }
 :is(b, strong, mark, .fval):not(:is(h1, h2, .chap-t, .t-next, svg) *) { font-weight: 500 !important; }
 .cv2-st b { font-weight: 600 !important; }
+
+/* both case studies stay in the top bar on phones; "Reviews" drops off the long name */
+@media (max-width: 600px) { .nl-x { display: none; } }
+/* Dec 20: case study heroes breathe more. A smaller title (80px at 1440) and wider text, so the
+   lede and paragraphs run on fewer, longer lines. Peek and Reviews Moderation both. */
+.cv2 h1 { font-size: clamp(48px, min(5.56vw, 9vh), 80px) !important; line-height: .95; }
+@media (min-width: 901px) { .s-cover .inner.cv2 { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); } }
+.cv2-lede { max-width: none !important; margin-top: clamp(20px, 3vh, 32px) !important; }
+.cv2-body, .cv2-body p { max-width: none !important; }
+/* Dec 20: the hero text is one block with one measure. Title, opening line, paragraphs and the
+   role/impact row all share the same right edge (600px at most), so lines are comfortable (about
+   75 characters in the paragraphs) and the block reads as one clean column on both case studies. */
+.cv2-lede, .cv2-body, .cv2-facts { max-width: 600px !important; }
+/* the title is free to run wider so "Reviews Moderation" stays on one line where there is room */
+/* Dec 20: a closing section with no statement is just the next-case link and contact, at its natural height */
+#stands.s-statement:not(:has(> .inner)) { min-height: 0 !important; height: auto !important; display: block !important; padding: 0 var(--pad-x) !important; }
+#stands.s-statement:not(:has(> .inner)) .st-foot, #stands.s-statement:not(:has(> .inner)) .st-contact { position: static !important; border-top: 0; }
+#stands.s-statement:not(:has(> .inner)) .st-foot { padding: clamp(32px, 5vh, 48px) 0 !important; }
+#stands.s-statement:not(:has(> .inner)) .st-contact { border-top: 1px solid #2a2a2a; }
+/* Dec 20 — type consistency: on a desktop screen every fluid size lands exactly on its scale step,
+   instead of a fraction short (the scrollbar takes a few px off the vw math) */
+@media (min-width: 1380px) {
+  .cv2 h1 { font-size: 80px !important; }
+  .cv2-lede { font-size: 24px !important; }
+  .chap-t { font-size: 96px !important; }
+  #experiment .txt h2 { font-size: 48px; }
+  #experiment .rq p { font-size: 24px; }
+  .st-foot b { font-size: 24px; }
+  .op-s b, .op-stats.ways .op-s b { font-size: 64px; }
+}
+@media (min-width: 1380px) {
+  .rch-h b { font-size: 56px !important; }
+  .o2-s b { font-size: 40px !important; }
+  #held .reread-note { font-size: 24px; }
+  .im-now { font-size: 96px !important; }
+}
+/* Dec 20: Peek hero — the phones sit lower, so they cover only the bottom part of the desktop screenshot */
+@media (min-width: 901px) { .cv2-v .cpk-ph { top: 72%; } }
+/* Dec 20: Peek hero — the desktop + phones are one composition that always fits its screen.
+   The phones hang below the desktop (top 72%), so the composition reserves that overhang as layout
+   space (margin-bottom) instead of spilling past the slide, where it was clipped with its shadow.
+   Its width is the smaller of the column bleed (140%) and what the screen's height allows:
+   total height ≈ 0.764 × width + 32px shadow must fit 100svh minus the slide padding. */
+@media (min-width: 901px) {
+  .cv2-v .cpk:not(.cpk-solo) {
+    top: 0 !important;
+    width: min(140%, calc((100svh - 172px) * 1.309)) !important;
+    margin-bottom: calc(min(140%, calc((100svh - 172px) * 1.309)) * 0.2 + 32px);
+  }
+}
+@media (max-width: 900px) { .cv2-v .cpk:not(.cpk-solo) { margin-bottom: calc(8% + 48px); } }
+/* Dec 20: the footer reads "Next  Name", with its link pushed to the right */
+.st-foot-l { margin-left: auto; }
+/* Dec 20: bigger tap targets. The side dots are 24px tall (they were 16), and the top-bar links
+   get 10px of invisible padding above and below, so each one is at least 40px tall to tap */
+.dots button { height: 24px; }
+#bar a, .hbar a { padding-block: 10px; margin-block: -10px; }

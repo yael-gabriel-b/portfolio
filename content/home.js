@@ -25,12 +25,12 @@ window.HOME = {
       title: 'I ship code',
       text: 'Some of my PRs, as I sent them to the team on Slack.',
       images: [
-        { src: 'media/home/pr1.webp', alt: 'Slack message: sent a PR' },
-        { src: 'media/home/pr2.webp', alt: 'Slack message: sent a PR' },
-        { src: 'media/home/pr3.webp', alt: 'Slack message: sent a PR' },
-        { src: 'media/home/pr4.webp', alt: 'Slack message: sent a PR' },
-        { src: 'media/home/pr5.webp', alt: 'Slack message: sent a PR' },
-        { src: 'media/home/pr6.webp', alt: 'Slack message: sent a PR' },
+        { src: 'media/mod/pr1.webp', alt: 'Slack message: sent a PR, link blurred' },
+        { src: 'media/mod/pr2.webp', alt: 'Slack message: sent a PR, link blurred' },
+        { src: 'media/mod/pr3.webp', alt: 'Slack message: sent a PR, link blurred' },
+        { src: 'media/mod/pr4.webp', alt: 'Slack message: sent a PR, link blurred' },
+        { src: 'media/mod/pr5.webp', alt: 'Slack message: sent a PR, link blurred' },
+        { src: 'media/mod/pr6.webp', alt: 'Slack message: sent a PR, link blurred' },
         { src: 'media/home/pr12.webp', alt: 'Slack message: AND WE’RE LIVE!!!! Good luck to us', live: true }
       ]
     },
@@ -50,7 +50,17 @@ window.HOME = {
       name: 'Peek',
       line: 'Yotpo’s first B2C product: growing a community of shoppers, and building the product that could give them a reason to stay.',
       img: { src: 'media/peek-cover-v8.jpg' },
+      desk: { src: 'media/home/desk-explore.webp', alt: 'The Peek web app on desktop: Explore' },
       video: 'media/peek-cover-v8.mp4',
+      cta: 'Read the case study'
+    },
+    {
+      kind: 'case',
+      href: 'moderation.html',
+      kick: 'Design + frontend',
+      name: 'Reviews Moderation',
+      line: 'Yotpo Reviews’ most used page, redesigned so brands get to work in less than half the time.',
+      desk: { src: 'media/mod/page-desk-published.webp', alt: 'The redesigned Manage Reviews page on desktop' },
       cta: 'Read the case study'
     }
   ],

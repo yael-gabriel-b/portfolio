@@ -30,7 +30,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.05; letter-spacing: -.0
 .back { display: inline-block; margin: 8px var(--pad) 0; font-size: 14px; color: var(--mute); text-decoration: none; }
 .back:hover { color: var(--ink); }
 .oth { padding-top: 32px !important; }
-@media (max-width: 900px) { .hbar nav a:first-child { display: none; } }
+
 
 /* ---------- page styles from the original pages ---------- */
 .scene.oth{display:block;min-height:0;padding:96px 0 48px;scroll-snap-align:none}
@@ -558,3 +558,39 @@ html.qmod-lock { overflow: hidden; }
    last word. The left edge stays aligned; only where lines break changes. */
 h1, h2, h3, h4, h5, h6, figcaption, blockquote, .cvc-line, .cvc-tr b { text-wrap: balance; }
 p, li, dd, figcaption span { text-wrap: pretty; }
+
+@media (max-width: 600px) { .nl-x { display: none; } }
+/* Dec 20: the top bar's "← Back" is the bar's own button, not the old in-page back link */
+.hbar .brand.back { display: inline; margin: 0; font-size: 14px; font-weight: 400; color: var(--ink); }
+
+/* Dec 20 — type consistency pass: the Other pages sit on the same even scale as the case studies
+   (12 / 14 / 16 / 18 / 20 / 24 …). Odd sizes (11, 12.5, 13, 15, 17, 19, 22) move to their nearest step. */
+.ed-title h1 { font-size: clamp(56px, 7.78vw, 112px); }
+.ed-cap span, .ed-block span { font-size: 12px; }
+.ed-cap b { font-size: 16px; }
+.ed-cap p, .ed-block p { font-size: 14px; }
+.ed-title p { font-size: 16px; }
+.ol-in p, .b-t p { font-size: 16px; }
+.ol-y, .ol-more h3, .ol-s span, .qmod-ax, .qmod-ax span { font-size: 14px; }
+.ol-s b { font-size: 18px; }
+.ol-t p { font-size: clamp(16px, 1.39vw, 20px); }
+.oth .oy, .oth .tq, .oth .ocard span, .oth .nfa figcaption, .oth .nkp p, .oth .ndv p, .oth .nst span, .oth .ncap p, .oth .qax, .oth .qtip, .oth .qtip span { font-size: 16px; }
+.oth .ssc, .oth .opn b, .oth .npill, .oth .omore b { font-size: 14px; }
+.oth .otry, .oth .omore { font-size: 18px; }
+.oth .oxh3, .oth h3, .oth .ocard b, .oth .nk, .oth .nkp .nkpt { font-size: 24px; }
+@media (max-width: 760px) { .ofoot, .hbar, #bar { font-size: 14px !important; } }
+@media (max-width: 420px) { .hbar a, #bar a, #bar nav a { font-size: 14px !important; } }
+/* body copy matches the case studies (18 / 1.6); titles land on whole steps; the sound switch is 12 */
+html, body { font-size: 18px; }
+.oth .ot { font-size: clamp(40px, 5.2vw, 72px); }
+.oth .oxh { font-size: clamp(28px, 2.8vw, 40px); }
+.ed-title h1 { font-size: clamp(56px, 8vw, 112px); }
+.ovp-snd { font-size: 12px; }
+/* weights: page title 600 > section title 500 > small heading 500; bold inside a heading no longer doubles to 900 */
+.oth .ot { font-weight: 600; }
+.oth h3, .oth .nk, .oth .nkp .nkpt { font-weight: 500; }
+.oth h3 b, .oth h2 b, .oth h1 b { font-weight: inherit; }
+.oth .tk b, .oth .tk strong { font-weight: inherit; }
+.oth .ndv h2 { font-size: clamp(48px, 6.67vw, 96px); }
+/* Dec 20: bigger tap targets on the top-bar links: invisible padding, same look */
+.hbar a, #bar a { padding-block: 10px; margin-block: -10px; }

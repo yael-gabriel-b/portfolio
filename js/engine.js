@@ -440,7 +440,7 @@
   /* three steps: where we are today */
   V.roadmap = function (v) {
     return '<ol class="road">' + v.steps.map(function (st, k) {
-      return '<li class="rd ' + (st.state || '') + '" data-r><span class="rd-n">' + st.n + '</span><div><b>' + st.t + '</b><p>' + st.d + '</p></div>' +
+      return '<li class="rd ' + (st.state || '') + '" data-r><span class="rd-n">' + st.n + '</span><div><b>' + st.t + '</b>' + (st.d ? '<p>' + st.d + '</p>' : '') + '</div>' +
         '<span class="rd-s">' + (st.state === 'now' ? '<i></i>' : st.state === 'done' ? '✓ ' : '') + st.status + '</span></li>' +
         (k < v.steps.length - 1 ? '<li class="rd-ar" aria-hidden="true">↓</li>' : '');
     }).join('') + '</ol>';
@@ -514,6 +514,188 @@
   };
 
   /* ---------- section renderers ---------- */
+  /* ---------- Moderation case study views (Dec 20) ---------- */
+  /* PRs stacking up: each Slack message lands on the pile, a few per step, no captions */
+  V.prs = function (v) {
+    var spots = [[0, 0, -2.2], [14, 13, 1.6], [3, 26, -1.2], [16, 39, 2.4], [4, 52, -1.8], [18, 65, 1.4], [40, 72, -2.6]];
+    var n = v.items.length, steps = v.steps || n;
+    return '<div class="prs">' + v.items.map(function (it, k) {
+      var sp = spots[k % spots.length];
+      return '<figure class="pr' + (it.live ? ' live' : '') + '" data-in="' + Math.min(steps - 1, Math.floor(k * steps / n)) + '" style="left:' + sp[0] + '%;top:' + sp[1] + '%;--r:' + sp[2] + 'deg;z-index:' + (k + 1) + '"><img class="m" src="' + it.src + '" alt="' + it.alt + '" loading="lazy"></figure>';
+    }).join('') + '</div>';
+  };
+
+  /* one card per persona: who they are, what they do, and which one the research focused on */
+  V.personas = function (v) {
+    return '<div class="pers">' + v.items.map(function (p, k) {
+      return '<div class="pc' + (p.focus ? ' on' : '') + '" data-r style="--k:' + k + '"><span class="pc-av" aria-hidden="true">' + p.role.charAt(0) + '</span>' +
+        (p.focus ? '<em>' + (v.focusLabel || 'Focus') + '</em>' : '') + '<small>' + p.org + '</small><b>' + p.role + '</b><p>' + p.job + '</p></div>';
+    }).join('') + '</div>';
+  };
+
+  /* anatomy of a screen: the screenshot, then numbered callouts with leader lines, one per beat.
+     Each item: x, y = the point on the screen; lx, ly = where its label sits; side 'l' or 'r' = which way the label runs (all in %) */
+  V.anatomy = function (v) {
+    /* architectural annotations: a thin dashed leader runs from a point on the screen out to a label at the side.
+       Item: x, y = the point; lx, ly = where the label starts; side 'l' (label to the right of the line) or 'r' (to its left);
+       via = optional list of [x, y] bends (by default the leader runs flat to just past the screen's edge, then to the label);
+       box = [left, top, width, height] to outline an area; tag = a word in place of the number; at = the beat it waits for. All in %. */
+    var panel = function (p) {
+      var when = function (c, k) { return c.at != null ? c.at : k + 1; };
+      /* Dec 20: leaders are always square: flat out of the point, one right-angle turn at the screen's
+         edge, then flat into the label. No diagonal runs, no small jogs before the label. */
+      var pts = function (c) {
+        var edge = c.side === 'r' ? -1.5 : 101.5;
+        var p = [[c.x, c.y]].concat(c.via || (c.ly !== c.y ? [[edge, c.y]] : []));
+        var last = p[p.length - 1];
+        if (last[1] !== c.ly) p.push([last[0], c.ly]);
+        p.push([c.lx, c.ly]);
+        return p.map(function (q) { return q[0] + ',' + q[1]; }).join(' ');
+      };
+      /* also = more points one label speaks for: each gets its own dot (and box), and its leader runs along
+         via into the item's own point, so the two read as one callout */
+      var alsoPts = function (o, c) { return [[o.x, o.y]].concat(o.via || []).concat([[c.x, c.y]]).map(function (q) { return q[0] + ',' + q[1]; }).join(' '); };
+      var lines = p.items.map(function (c, k) {
+        return '<polyline data-in="' + when(c, k) + '" points="' + pts(c) + '" vector-effect="non-scaling-stroke"/>' +
+          (c.also || []).map(function (o) { return '<polyline data-in="' + when(c, k) + '" points="' + alsoPts(o, c) + '" vector-effect="non-scaling-stroke"/>'; }).join('');
+      }).join('');
+      var num = function (c, k) { return c.tag ? '<i class="an-tag">' + c.tag + '</i>' : '<i>' + (k < 9 ? '0' : '') + (k + 1) + '</i>'; };
+      /* Dec 20: a label tagged with a pain point ("2 · Setup") carries that pain point's number on its
+         dot and in the list under the picture; untagged labels count 1, 2, 3 */
+      var nOf = function (c, k) { var m = c.tag && /^(\d+) · /.exec(c.tag); return m ? m[1] : String(k + 1); };
+      var marks = p.items.map(function (c, k) {
+        var pos = 'top:' + c.ly + '%;' + (c.side === 'r' ? 'right:' + (100 - c.lx) + '%' : 'left:' + c.lx + '%');
+        var mark = (c.box ? '<span class="an-rect an-' + (c.tone || 'must') + '" data-in="' + when(c, k) + '" style="left:' + c.box[0] + '%;top:' + c.box[1] + '%;width:' + c.box[2] + '%;height:' + c.box[3] + '%"></span>' : '') +
+          '<span class="an-dot" data-in="' + when(c, k) + '" style="left:' + c.x + '%;top:' + c.y + '%"><b><em>' + nOf(c, k) + '</em></b></span>' +
+          (c.also || []).map(function (o) {
+            return (o.box ? '<span class="an-rect an-' + (o.tone || 'can') + '" data-in="' + when(c, k) + '" style="left:' + o.box[0] + '%;top:' + o.box[1] + '%;width:' + o.box[2] + '%;height:' + o.box[3] + '%"></span>' : '') +
+              '<span class="an-dot" data-in="' + when(c, k) + '" style="left:' + o.x + '%;top:' + o.y + '%"><b><em>' + nOf(c, k) + '</em></b></span>';
+          }).join('');
+        return mark + '<span class="an-lab an-' + (c.side || 'l') + '" data-in="' + when(c, k) + '" style="' + pos + '"><span class="an-box">' + num(c, k) + '<b>' + c.t + '</b>' + (c.d ? '<small>' + c.d + '</small>' : '') + '</span></span>';
+      }).join('');
+      /* the list reads in number order */
+      var legItems = p.items.map(function (c, k) { return { c: c, k: k, n: +nOf(c, k) }; }).sort(function (a, b) { return a.n - b.n || a.k - b.k; });
+      var legend = '<ol class="an-leg">' + legItems.map(function (it) { var c = it.c, k = it.k;
+        return '<li data-in="' + when(c, k) + '"><i class="an-n">' + nOf(c, k) + '</i>' + (c.tag ? '<i class="an-tag">' + c.tag.replace(/^\d+ · /, '') + '</i>' : '') + '<span><b>' + c.t + '</b>' + (c.d ? ' ' + c.d : '') + '</span></li>';
+      }).join('') + '</ol>';
+      return '<div class="an-shot">' + media(p, 'm').replace('loading="lazy"', 'loading="eager"') +
+        '<svg class="an-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + lines + '</svg>' + marks + '</div>' + legend;
+    };
+    if (v.panels) {
+      return '<figure class="anat an-multi" data-r data-media>' + v.panels.map(function (p) {
+        return '<div class="an-p"' + (p.at != null ? ' data-in="' + p.at + '"' : '') + ' style="padding-top:' + (p.padTop || 0) + 'px;padding-bottom:' + (p.padBottom || 0) + 'px">' +
+          (p.label ? '<p class="an-pl">' + p.label + '</p>' : '') + panel(p) + '</div>';
+      }).join('') + (v.caption ? '<figcaption>' + v.caption + '</figcaption>' : '') + '</figure>';
+    }
+    return '<figure class="anat" data-r data-media>' + panel(v) + (v.caption ? '<figcaption>' + v.caption + '</figcaption>' : '') + '</figure>';
+  };
+
+  V.states = function (v) {
+    /* a states table: each column is one state of a card, drawn as a line diagram, with rows that read straight across */
+    var chip = function (c, cls) {
+      if (!c) return '<span class="sx-chip none ' + cls + '">No status</span>';
+      return '<span class="sx-chip ' + (c === 'Published' ? 'on ' : 'wait ') + cls + '">' + c + '</span>';
+    };
+    var card = function (c) {
+      return '<div class="sx-card">' + chip(c.text, 'sx-t') +
+        '<span class="sx-stars">★★★★★</span><i class="sx-l" style="width:70%"></i><i class="sx-l" style="width:88%"></i><i class="sx-l" style="width:54%"></i>' +
+        '<span class="sx-media">' + chip(c.media, 'sx-m') + '<span class="sx-img"></span></span></div>';
+    };
+    var at = function (c) { return c.at != null ? ' data-in="' + c.at + '"' : ''; };
+    var n = v.cols.length;
+    var head = '<div class="sx-h"></div>' + v.cols.map(function (c, k) {
+      var shot = c.src ? '<div class="sx-shot">' + media(c, 'm').replace('loading="lazy"', 'loading="eager"') +
+        (c.marks || []).map(function (m) { return '<span class="sx-mk" style="left:' + m[0] + '%;top:' + m[1] + '%;width:' + m[2] + '%;height:' + m[3] + '%"></span>'; }).join('') + '</div>' : card(c);
+      return '<figure class="sx-c' + (c.before ? ' is-before' : '') + '"' + at(c) + ' style="--k:' + k + '">' + shot +
+        '<figcaption>' + (c.tag ? '<i>' + c.tag + '</i>' : '') + '<b>' + c.label + '</b></figcaption></figure>';
+    }).join('');
+    var rows = v.rows.map(function (r, i) {
+      return '<div class="sx-rl">' + r + '</div>' + v.cols.map(function (c, k) { return '<div class="sx-v' + (c.before ? ' is-before' : '') + '"' + at(c) + ' style="--k:' + k + '">' + c.vals[i] + '</div>'; }).join('');
+    }).join('');
+    return '<div class="sx" style="--n:' + n + '">' + head + rows + '</div>' + (v.note ? '<p class="sx-note"' + (v.noteAt != null ? ' data-in="' + v.noteAt + '"' : '') + '>' + v.note + '</p>' : '');
+  };
+
+  /* ---- research and testing diagrams: black and white, numbered, dashed rules ---- */
+  var nn = function (k) { return (k < 9 ? '0' : '') + (k + 1); };
+  var inAt = function (a) { return a != null ? ' data-in="' + a + '"' : ' data-r'; };
+
+  /* where the research came from: numbered columns, each a list */
+  V.sources = function (v) {
+    return '<div class="ax-src" style="--n:' + v.items.length + '">' + v.items.map(function (c, k) {
+      return '<div class="ax-col"' + inAt(c.at) + '><i>' + nn(k) + '</i><b>' + c.t + '</b><small>' + c.d + '</small><ul>' +
+        c.list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+    }).join('') + '</div>' + (v.foot ? '<p class="ax-foot"' + inAt(v.footAt) + '><span></span>' + v.foot + '</p>' : '');
+  };
+
+  /* the findings, with the ones that became pain points marked */
+  V.findings = function (v) {
+    return '<ol class="ax-fd">' + v.items.map(function (c, k) {
+      return '<li' + (c.pain ? ' class="pk"' : '') + '><i>' + nn(k) + '</i><span><b>' + c.t + '</b>' + (c.who ? '<small>' + c.who + '</small>' : '') + '</span>' +
+        (c.pain ? '<em' + inAt(v.painAt) + ' style="--k:' + (c.pain - 1) + '">' + (c.tag || 'Pain point ' + c.pain) + '</em>' : '<em></em>') + '</li>';
+    }).join('') + '</ol>' + (v.caption ? '<p class="ax-cap">' + v.caption + '</p>' : '');
+  };
+
+  /* from what we heard to what we built: rows that read left to right */
+  V.needs = function (v) {
+    /* a trait on the left leads to a need on the right, one pair per step */
+    var head = '<span class="ax-th">' + v.heads[0] + '</span><span></span><span class="ax-th">' + v.heads[1] + '</span>';
+    return '<div class="ax-pr">' + head + v.rows.map(function (r, k) {
+      var a = r.at != null ? r.at : k;
+      return '<span class="ax-td t1"' + inAt(a) + '><i>' + nn(k) + '</i>' + r.a + '</span><span class="ax-ar a1"' + inAt(a) + '></span><span class="ax-td t3 need"' + inAt(a) + '>' + r.b + '</span>';
+    }).join('') + '</div>';
+  };
+  V.jtbd = function (v) {
+    /* the main job, solid; the jobs around it, dashed, joined by a bracket */
+    return '<div class="jb"><div class="jb-main"' + inAt(0) + '><span class="jb-k">Main job</span><b>' + v.main.t + '</b>' + (v.main.d ? '<p>' + v.main.d + '</p>' : '') + '</div>' +
+      '<div class="jb-link"' + inAt(1) + '><span>' + v.link + '</span></div>' +
+      '<div class="jb-row">' + v.extra.map(function (x) { return '<div class="jb-x"' + inAt(1) + '><span class="jb-k">Additional job</span><b>' + x.t + '</b>' + (x.d ? '<p>' + x.d + '</p>' : '') + '</div>'; }).join('') + '</div></div>';
+  };
+  V.impact = function (v) {
+    /* the headline number first, as before → after; then the bars that explain it */
+    var h = v.hero;
+    /* Dec 20: the old number struck through in grey, then the new one; one quiet line says what it is */
+    var hero = '<div class="im-hero"' + inAt(0) + '><div class="im-n">' + (h.was ? '<s class="im-was">' + h.was + '</s>' : '') + '<span class="im-now">' + h.now + '</span></div><p>' + h.unit + '</p></div>';
+    var rows = v.rows.map(function (r) {
+      if (r.pair) return '<div class="im-r im-pr"' + inAt(1) + '><div class="im-l"><b>' + r.label + '</b>' + (r.sub ? '<small>' + r.sub + '</small>' : '') + '</div>' +
+        '<div class="im-p"><span class="im-pw">' + r.pair[0] + '</span><span class="im-pa">→</span><span class="im-pn">' + r.pair[1] + '</span></div><em class="im-rd">' + (r.delta || '') + '</em></div>';
+      return '<div class="im-r"' + inAt(1) + '><div class="im-l"><b>' + r.label + '</b>' + (r.sub ? '<small>' + r.sub + '</small>' : '') + '</div><div class="im-bars">' +
+        r.bars.map(function (b) { return '<div class="im-b ' + b.tone + '"><i style="width:calc((100% - 72px) * ' + (b.v / 100) + ')"></i><span>' + b.t + '</span></div>'; }).join('') +
+        '</div>' + (r.delta ? '<em class="im-rd">' + r.delta + '</em>' : '<em class="im-rd"></em>') + '</div>';
+    }).join('');
+    var scale = v.scale ? '<div class="im-r im-sc"' + inAt(1) + '><div></div><div class="im-ticks">' + v.scale.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div><em></em></div>' : '';
+    var legend = v.legend ? '<div class="im-lg"' + inAt(1) + '><span class="was">' + v.legend[0] + '</span><span class="now">' + v.legend[1] + '</span></div>' : '';
+    return '<div class="im">' + hero + (v.lead ? '<p class="im-lead"' + inAt(1) + '>' + v.lead + '</p>' : '') + legend + rows + scale +
+      (v.source ? '<p class="im-src"' + inAt(1) + '>' + v.source + '</p>' : '') + '</div>';
+  };
+  V.traces = function (v) {
+    var head = v.heads.map(function (h) { return '<span class="ax-th">' + h + '</span>'; }).join('<span></span>');
+    return '<div class="ax-tr">' + head + v.rows.map(function (r, k) {
+      return '<span class="ax-td t1"' + inAt(r.at) + '><i>' + nn(k) + '</i>' + r.a + '</span><span class="ax-ar a1"' + inAt(r.at) + '></span>' +
+        '<span class="ax-td big t2' + (r.img ? ' has-img' : '') + '"' + inAt(r.at) + '>' + (r.img ? '<img src="' + r.img + '" alt="' + esc(r.b) + '" loading="eager">' : '') + '<em>' + r.b + '</em></span><span class="ax-ar a2"' + inAt(r.at) + '></span><span class="ax-td t3"' + inAt(r.at) + '>' + r.c + '</span>';
+    }).join('') + '</div>';
+  };
+
+  /* the testing method: three levels, read left to right */
+  V.levels = function (v) {
+    return '<div class="ax-lv">' + v.items.map(function (c, k) {
+      return (k ? '<span class="ax-ar"' + inAt(c.at) + '></span>' : '') + '<div class="ax-l"' + inAt(c.at) + '><i>' + nn(k) + '</i><b>' + c.t + '</b><small>' + c.q + '</small></div>';
+    }).join('') + '</div>' + (v.task ? '<p class="ax-task"' + inAt(v.taskAt) + '><span>The task</span>' + v.task + '</p>' : '');
+  };
+
+  /* what testing found: one dot per participant, on each of the three levels */
+  V.dots = function (v) {
+    var dot = function (ch) { return '<i class="' + (ch === 'Y' ? 'y' : ch === 'N' ? 'n' : 'x') + '"></i>'; };
+    var who = v.who ? '<span class="ax-who">' + v.who.map(function (w) { return '<i>' + w + '</i>'; }).join('') + '</span>' : '';
+    var head = '<span></span>' + v.levels.map(function (l) { return '<span class="ax-dh">' + l + who + '</span>'; }).join('') + '<span class="ax-dh ax-dnh">' + (v.notesTitle || '') + '</span>';
+    var rows = v.rows.map(function (r) {
+      return '<span class="ax-df' + (r.note ? ' hot' : '') + '">' + r.f + '</span>' +
+        r.s.map(function (g) { return '<span class="ax-dg' + (r.note ? ' hot' : '') + '">' + g.split('').map(dot).join('') + '</span>'; }).join('') +
+        '<span class="ax-dn"' + (r.note ? inAt(v.notesAt) : '') + '>' + (r.note ? '<b>' + r.note[0] + '</b><small>' + r.note[1] + '</small>' : '') + '</span>';
+    }).join('');
+    return '<div class="ax-dots">' + head + rows + '</div><p class="ax-lg"><span><i class="y"></i>Yes</span><span><i class="n"></i>No</span>' + (v.caption ? '<em>' + v.caption + '</em>' : '') + '</p>';
+  };
+
+
   function textBlock(s) {
     var w = s.waits || {};
     /* waits.body can be one beat for all paragraphs, or a list: one beat per paragraph */
@@ -524,6 +706,8 @@
       (s.question ? '<div class="rq" data-r><span class="lab">' + s.question.k + '</span><p>' + s.question.q + '</p></div>' : '') +
       (s.body || []).map(function (p, i) { return '<p ' + when('body', i) + '>' + p + '</p>'; }).join('');
     if (s.bullets) h += '<ul class="bullets" ' + when('bullets') + '>' + s.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>';
+    /* a task given to participants, under the intro (Moderation's testing method) */
+    if (s.task) h += '<p class="ax-task" data-r><span>The task</span>' + s.task + '</p>';
     if (s.list) {
       h += '<div class="list' + (s.list.follow ? ' follow' : '') + (s.list.card ? ' card' : '') + '" ' + when('list') + '>' + (s.list.title ? '<p class="list-t">' + s.list.title + '</p>' : '') + '<ol>' +
         s.list.items.map(function (it, i) { return '<li' + (s.list.follow ? ' data-on="' + (i + (s.list.followFrom || 0)) + '"' : '') + '><span class="num">' + (i + 1) + '</span><div><b>' + it.title + '</b>' + (it.text ? '<p>' + it.text + '</p>' : '') + (it.bench ? '<p class="bench"><span>' + (it.benchLabel || 'Benchmark goal') + '</span>' + it.bench + '</p>' : '') + '</div></li>'; }).join('') + '</ol></div>';
@@ -541,14 +725,17 @@
   S.cover = function (s) {
     /* a clean split: the words on the left, one calm visual on the right */
     var facts = s.facts.map(function (f) {
-      return '<div class="cv2-f"><span class="cv2-fl">' + f.label + '</span><p>' + f.text + '</p>' +
+      return '<div class="cv2-f"><span class="cv2-fl">' + f.label + '</span>' + (f.text ? '<p>' + f.text + '</p>' : '') +
         (f.stats ? '<div class="cv2-st">' + f.stats.map(function (x) { return '<div><b>' + x.n + '</b><span>' + x.l + '</span></div>'; }).join('') + '</div>' : '') + '</div>';
     }).join('');
     return '<div class="inner cv2"><div class="cv2-t">' +
       '<h1>' + s.title + '</h1><p class="cv2-lede">' + s.lede + '</p>' +
       '<div class="cv2-body">' + s.body.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
       '<div class="cv2-facts">' + facts + '</div>' +
-      '</div><div class="cv2-v">' + (s.visual.type === 'pk' ? '<span class="cpk" role="img" aria-label="' + s.visual.alt + '"><span class="cpk-desk"><span class="cpk-bar"><i></i><i></i><i></i></span><img src="media/home/desk-explore.webp" alt="" fetchpriority="high"></span><span class="cpk-ph c1"><video src="media/home/ph-looking.mp4" poster="media/home/ph-looking.jpg" muted loop playsinline autoplay preload="auto"></video></span><span class="cpk-ph c2"><img src="media/home/ph-found.webp" alt=""></span><span class="cpk-ph c3"><img src="media/home/ph-review.webp" alt=""></span></span>' : media(s.visual, 'm')) + '</div></div>';
+      '</div><div class="cv2-v">' + (s.visual.type === 'pk' ? '<span class="cpk" role="img" aria-label="' + s.visual.alt + '"><span class="cpk-desk"><span class="cpk-bar"><i></i><i></i><i></i></span><img src="media/home/desk-explore.webp" alt="" fetchpriority="high"></span><span class="cpk-ph c1"><video src="media/home/ph-looking.mp4" poster="media/home/ph-looking.jpg" muted loop playsinline autoplay preload="auto"></video></span><span class="cpk-ph c2"><img src="media/home/ph-found.webp" alt=""></span><span class="cpk-ph c3"><img src="media/home/ph-review.webp" alt=""></span></span>' :
+        /* Dec 20: a single desktop screen, framed like Peek's: a light browser window running off the right edge */
+        s.visual.frame === 'desk' ? '<span class="cpk cpk-solo"><span class="cpk-desk"><span class="cpk-bar"><i></i><i></i><i></i></span><img src="' + s.visual.src + '" alt="' + esc(s.visual.alt) + '" fetchpriority="high"></span></span>' :
+        media(s.visual, 'm').replace('loading="lazy"', 'loading="eager" fetchpriority="high"')) + '</div></div>';
   };
   S.split = function (s) { return '<div class="inner split"><div class="txt">' + textBlock(s) + (s.points ? '<div class="trio">' + s.points.map(function (it) { return '<div data-r><b>' + it.t + '</b><p>' + it.d + '</p></div>'; }).join('') + '</div>' : '') + '</div><div class="vis">' + vis(s.visual) + metricHTML(s.metric) + '</div></div>'; };
   /* "after": a second set of words that takes over the same spot on a later beat */
@@ -568,18 +755,25 @@
       t = t.slice(0, cut) + '<span class="chap-last">' + t.slice(cut) +
         '<span class="sticker" data-pop><i></i><b>' + s.sticker.title + '</b><small>' + s.sticker.text + '</small></span></span>';
     }
-    return '<div class="inner chap-in"><div class="kick" data-r>' + s.kick + '</div><h2 class="chap-t" data-r>' + t + '</h2>' +
+    return '<div class="inner chap-in">' + (s.kick ? '<div class="kick" data-r>' + s.kick + '</div>' : '') + '<h2 class="chap-t" data-r>' + t + '</h2>' +
       (s.badge ? '<span class="badge" data-r>' + s.badge + '</span>' : '') +
       (s.stats ? statsHTML(s.stats, 'big') : '') +
       (s.parts ? '<ol class="parts">' + s.parts.map(function (p) { return '<li data-r><span>' + p.k + '</span>' + p.t + '</li>'; }).join('') + '</ol>' : '') + '</div>';
   };
   /* the closing line: words fill in as you scroll */
+  /* the footer can list a few next stops: the first one wins, unless the reader just came from it */
+  function pickFooter(f) {
+    if (!f || !Array.isArray(f)) return f;
+    var from = (document.referrer || '').split(/[?#]/)[0].split('/').pop();
+    return f.filter(function (x) { return x.href !== from; })[0] || f[0];
+  }
   S.statement = function (s) {
+    s = Object.assign({}, s, { footer: pickFooter(s.footer) });
     var words = function (t) { return t.split(/(<[^>]+>)/).map(function (part) { return part.charAt(0) === '<' ? part : part.split(' ').map(function (w) { return w ? '<span class="w">' + w + '</span>' : ''; }).join(' '); }).join(''); };
-    return '<div class="inner' + (s.variant ? ' st-' + s.variant : '') + '">' + (s.kick ? '<div class="kick" data-r>' + s.kick + '</div>' : '') +
+    return (s.bare ? '' : '<div class="inner' + (s.variant ? ' st-' + s.variant : '') + '">' + (s.kick ? '<div class="kick" data-r>' + s.kick + '</div>' : '') +
       '<div data-words>' + [s.title].concat(s.lines || []).map(function (t) { return '<p class="statement">' + words(t) + '</p>'; }).join('') + '</div>' +
-      (s.body || []).map(function (p) { return '<p class="st-body" data-r>' + p + '</p>'; }).join('') + '</div>' +
-      (s.footer ? '<a class="st-foot" href="' + s.footer.href + '"><span class="kick">' + s.footer.kick + '</span><b>' + s.footer.title + '</b><span class="st-foot-t">' + s.footer.text + '</span><span class="st-foot-l">' + s.footer.label + ' →</span></a>' : '') +
+      (s.body || []).map(function (p) { return '<p class="st-body" data-r>' + p + '</p>'; }).join('') + '</div>') +
+      (s.footer ? '<a class="st-foot" href="' + s.footer.href + '"><span class="kick">' + s.footer.kick + '</span><b>' + s.footer.title + '</b>' + (s.footer.text ? '<span class="st-foot-t">' + s.footer.text + '</span>' : '') + '<span class="st-foot-l">' + s.footer.label + ' →</span></a>' : '') +
       (s.contact ? '<div class="st-contact"><span>Let’s talk</span><a href="tel:+972587870349">+972 58 787 0349</a><a href="mailto:yaelgabriel25@gmail.com">yaelgabriel25@gmail.com</a><a href="https://www.linkedin.com/in/yael-gabriel/" target="_blank" rel="noopener">LinkedIn</a><a href="media/Yael-Gabriel-CV.pdf" target="_blank" rel="noopener">CV</a></div>' : '');
   };
   S.next = function (s) {
@@ -606,15 +800,34 @@
   document.title = C.title + ' · ' + C.homeLabel;
   var bar = document.getElementById('bar');
   /* same top bar as the homepage: name on the left, the same two links on the right */
-  bar.innerHTML = '<a class="brand back" href="' + C.homeHref + '" aria-label="Back to the homepage">← Back</a>' +
+  /* Dec 20: the name on the left of every top bar takes you home; a contextual "← Page" link above the title (js/cv.js) takes you back */
+  bar.innerHTML = '<a class="brand" href="' + C.homeHref + '">' + C.homeLabel + '</a>' +
     '<nav>' + C.nav.map(function (n) { return '<a href="' + n.href + '"' + (n.blank ? ' target="_blank" rel="noopener"' : '') + (n.cur ? ' class="cur" aria-current="page"' : '') + '>' + n.label + '</a>'; }).join('') + '</nav>' +
     '<i class="progress"></i>';
 
   root.innerHTML = C.sections.map(function (s) {
     var r = S[s.layout] || S.split;
-    return '<section id="' + s.id + '" class="s s-' + s.layout + '" data-chapter="' + esc(s.chapter) + '"' + (s.beats ? ' data-beats="' + s.beats + '"' : '') + '>' + r(s) + '</section>';
+    return '<section id="' + s.id + '" class="s s-' + s.layout + '" data-chapter="' + esc(s.chapter) + '"' + (s.beats ? ' data-beats="' + s.beats + '"' : '') + (s.autoplay ? ' data-autoplay="' + s.autoplay + '"' : '') + '>' + r(s) + '</section>';
   }).join('');
   var secs = [].slice.call(root.querySelectorAll('.s'));
+
+  /* Dec 20 (Apple pass): the top bar takes on the closing section's black while it sits over it,
+     so the chrome reads as part of the page instead of a white strip cut across the dark */
+  (function () {
+    var bar = document.getElementById('bar'), dark = document.getElementById('stands');
+    if (!bar || !dark) return;
+    var tick = false;
+    var check = function () {
+      tick = false;
+      /* dark as soon as the black reaches the bar's bottom edge: a slide stops with the section
+         right under the bar, so waiting for it to pass behind the bar would never happen */
+      var r = dark.getBoundingClientRect(), edge = bar.offsetHeight;
+      bar.classList.toggle('on-dark', r.top <= edge + 2 && r.bottom > edge);
+    };
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  })();
 
 
   /* section dots on the right edge: one per section, a gap between chapters, hover shows the name */
@@ -826,10 +1039,19 @@
       if (!els.length) return;
       /* the cover arrives as one piece: a single soft fade, nothing staggered */
       if (sec.id === 'top') return; /* already on screen at first paint: no fade */
-      var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 80%', once: true } });
+      var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: C.reveal === 'quick' ? 'top 88%' : 'top 80%', once: true } });
+      /* reveal: 'quick' (Moderation): the section lands almost at once, so a reader scanning never waits
+         for the message. Short, small moves on a strong ease-out; screens arrive with their callouts. */
+      var Q = C.reveal === 'quick';
       els.forEach(function (e, k) {
         /* data-delay lets a visual set its own timing (e.g. phones arriving one after the other) */
-        var t = e.dataset.delay != null ? +e.dataset.delay : k * 0.08;
+        var t = e.dataset.delay != null ? +e.dataset.delay : k * (Q ? 0.04 : 0.08);
+        if (Q) {
+          if (e.hasAttribute('data-media')) tl.from(e, { y: 16, autoAlpha: 0, duration: 0.5, ease: 'expo.out' }, t + 0.05);
+          else if (/^H[123]$/.test(e.tagName)) tl.from(e, { y: 8, autoAlpha: 0, duration: 0.45, ease: 'expo.out' }, t);
+          else tl.from(e, { autoAlpha: 0, duration: 0.4, ease: 'power2.out' }, t);
+          return;
+        }
         if (e.hasAttribute('data-media')) tl.from(e, { y: 64, scale: 0.97, autoAlpha: 0, duration: 1.2, ease: 'power3.out' }, t + 0.1);
         else if (/^H[123]$/.test(e.tagName)) tl.from(e, { y: 18, autoAlpha: 0, duration: 0.9, ease: 'power3.out' }, t);
         else tl.from(e, { autoAlpha: 0, duration: 0.9, ease: 'power1.out' }, t);
@@ -839,21 +1061,21 @@
     /* charts: bars grow once when the chart comes into view, then badges land */
     root.querySelectorAll('[data-chart]').forEach(function (ch) {
       var isF = ch.classList.contains('funnel'), ST = { trigger: ch, start: 'top 75%', once: true };
-      /* funnel: the reader gets a moment with the title, then the bars rise slowly, then the drop line draws */
+      /* funnel (Dec 20: faster): the bars rise, the drop line draws, all within about 1.8s */
       if (isF) {
-        gsap.from(ch.querySelectorAll('.cb'), { scaleY: 0, transformOrigin: '50% 100%', duration: 1.4, delay: 0.7, ease: 'power2.out', stagger: 0.09, scrollTrigger: ST });
-        gsap.from(ch.querySelectorAll('.fval'), { autoAlpha: 0, y: 6, duration: 0.6, delay: 1.1, stagger: 0.09, ease: 'power2.out', scrollTrigger: ST });
-        gsap.from(ch.querySelectorAll('.fgap'), { autoAlpha: 0, duration: 0.9, delay: 2.2, ease: 'power2.out', scrollTrigger: ST });
+        gsap.from(ch.querySelectorAll('.cb'), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.8, delay: 0.15, ease: 'power3.out', stagger: 0.05, scrollTrigger: ST });
+        gsap.from(ch.querySelectorAll('.fval'), { autoAlpha: 0, y: 6, duration: 0.4, delay: 0.35, stagger: 0.05, ease: 'power2.out', scrollTrigger: ST });
+        gsap.from(ch.querySelectorAll('.fgap'), { autoAlpha: 0, duration: 0.4, delay: 0.9, ease: 'power2.out', scrollTrigger: ST });
       }
       if (!isF) gsap.from(ch.querySelectorAll('.cb, .dbar'), { scaleY: 0, transformOrigin: '50% 100%', duration: 1.1, ease: 'power3.out', stagger: 0.012,
         scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
       /* funnel: the green line draws itself and its end points land, after the bars have risen */
       var dl = ch.querySelector('.fdrop line');
       if (dl) {
-        gsap.fromTo(dl, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 1.3, delay: 2.4, ease: 'power2.inOut', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
+        gsap.fromTo(dl, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.6, delay: 0.95, ease: 'power2.inOut', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
         var cs = ch.querySelectorAll('.fdrop circle');
-        gsap.fromTo(cs[0], { opacity: 0 }, { opacity: 1, duration: 0.3, delay: 2.3, immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
-        gsap.fromTo(cs[1], { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.4, delay: 3.6, ease: 'back.out(2)', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
+        gsap.fromTo(cs[0], { opacity: 0 }, { opacity: 1, duration: 0.2, delay: 0.9, immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
+        gsap.fromTo(cs[1], { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.3, delay: 1.5, ease: 'back.out(2)', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
       }
       if (!isF) gsap.from(ch.querySelectorAll('.lift, .dmark, .fgap'), { autoAlpha: 0, y: 8, scale: 0.8, duration: 0.6, delay: 0.9, ease: 'back.out(2)',
         scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
@@ -905,6 +1127,20 @@
       var n = +sec.dataset.beats, cur = 0, i = secs.indexOf(sec);
       sec.classList.add('beats');
       setBeat(sec, 0);
+      /* reveal 'quick' (Moderation): no pinning, no scrolling through steps. The steps play by themselves,
+         once, as the section arrives, so the motion still explains but nothing is held back from a reader */
+      /* autoplay: N on a section plays its steps by itself, N ms after it arrives, with no pinning */
+      var auto = +sec.dataset.autoplay || 0;
+      if (C.reveal === 'quick' || auto) {
+        /* played by an IntersectionObserver, not ScrollTrigger: a ScrollTrigger here crashed when the
+           page reloaded already scrolled past it, which stopped the rest of the page's motion */
+        var bio = new IntersectionObserver(function (es) {
+          if (!es[0].isIntersecting) return; bio.disconnect();
+          for (var k = 1; k < n; k++) (function (k) { setTimeout(function () { setBeat(sec, k); }, (auto || 320) + (k - 1) * 380); })(k);
+        }, { rootMargin: '0px 0px -30% 0px' });
+        bio.observe(sec);
+        return;
+      }
       ST.create({ trigger: sec, start: 'top top', end: '+=' + ((n - 1) * 35 + 15) + '%', pin: true, anticipatePin: 1,
         onToggle: function (self) { holdDot(i, self.isActive ? cur : null, n); },
         onUpdate: function (self) {
@@ -1038,36 +1274,113 @@
       requestAnimationFrame(function () { flyTick = false; onFlyScroll(); });
     }, { passive: true });
     onFlyScroll();
-    var moving = false, queued = 0;
+
+    /* Dec 20 (Moderation): findings → the old page. The pain-point badges leave the findings list and
+       land on their labels on the annotated old page, so the reader sees which pain point lives where.
+       Each badge is remembered while the findings list shows them; the flight plays as the old page
+       arrives, by key or by scroll. It chases the label's live position every frame, so it still lands
+       while the page is mid-scroll. Going well back up arms it again. */
+    (function () {
+      var from = document.getElementById('findings'), to = document.getElementById('problem');
+      if (!from || !to) return;
+      var spots = null, done = false, doneAt = 0;
+      var visible = function (el) { return el && el.getClientRects().length; };
+      var target = function (txt) {
+        var tags = [].slice.call(to.querySelectorAll('.an-lab .an-tag, .an-leg .an-tag')).filter(function (t) {
+          return visible(t) && t.textContent.trim().replace(/^\d+ · /, '') === txt;
+        });
+        return tags[0] || null;
+      };
+      var snap = function () {
+        var r = from.getBoundingClientRect(), vh = window.innerHeight;
+        /* only while the list sits still on screen, not while it scrolls away */
+        if (Math.abs(r.top) > vh * 0.08) return;
+        var list = [];
+        from.querySelectorAll('.ax-fd em.is-in').forEach(function (e) {
+          var b = e.getBoundingClientRect(); if (!b.width) return;
+          list.push({ txt: e.textContent.trim(), left: b.left, top: b.top });
+        });
+        if (list.length) spots = list;
+      };
+      var fly = function () {
+        done = true; doneAt = Date.now();
+        spots.forEach(function (sp, k) {
+          var dest = target(sp.txt); if (!dest) return;
+          var c = document.createElement('span');
+          c.className = 'fly-tag fly-pain'; c.textContent = sp.txt;
+          c.style.left = sp.left + 'px'; c.style.top = sp.top + 'px';
+          document.body.appendChild(c);
+          dest.classList.add('fly-wait');
+          var pad = parseFloat(getComputedStyle(c).paddingLeft) + 1, padT = parseFloat(getComputedStyle(c).paddingTop) + 1;
+          var o = { p: 0 };
+          gsap.timeline({ delay: k * 0.06, onComplete: function () { c.remove(); dest.classList.remove('fly-wait'); } })
+            .to(o, { p: 1, duration: 0.9, ease: 'power3.inOut', onUpdate: function () {
+              /* aim at the words after the number, so "Hard to scan" lands on "Hard to scan" */
+              var t = dest.firstChild, d = dest.getBoundingClientRect();
+              if (t && t.nodeType === 3) {
+                var num = t.textContent.match(/^\d+ · /), rg = document.createRange();
+                rg.setStart(t, num ? num[0].length : 0); rg.setEnd(t, t.textContent.length);
+                var tr = rg.getBoundingClientRect(); if (tr.width) d = tr;
+              }
+              c.style.left = (sp.left + (d.left - pad - sp.left) * o.p) + 'px';
+              c.style.top = (sp.top + (d.top - padT - sp.top) * o.p) + 'px';
+            } }, 0)
+            .to(c, { borderColor: 'rgba(0,0,0,0)', color: getComputedStyle(dest).color, duration: 0.3 }, 0.7);
+        });
+      };
+      var tick = false;
+      var check = function () {
+        tick = false; snap();
+        var r = to.getBoundingClientRect(), vh = window.innerHeight;
+        if (!done && spots && r.top < vh * 0.55 && r.bottom > vh * 0.4) fly();
+        else if (done && r.top > vh * 0.9 && Date.now() - doneAt > 1500) done = false;
+      };
+      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
+      check();
+    })();
+    /* Dec 20 (Apple pass): a keyed step responds on the press and can be redirected mid-flight.
+       - It starts fast and settles (ease-out), so the page moves the instant the key goes down,
+         instead of easing in first.
+       - A second press while moving aims one stop further from where it was already heading;
+         the opposite key turns it around from where the page is on screen right now.
+       - With reduced motion the page jumps straight to the stop: no full-screen slide. */
+    var moving = false, aim = 0, aimDir = 0, tween = null;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     var go = function (dir) {
-      if (moving || lb.classList.contains('open') || !stops.length) return;
-      var y = window.scrollY, target = null;
-      if (dir > 0) { for (var k = 0; k < stops.length; k++) if (stops[k] > y + 4) { target = stops[k]; break; } }
-      else { for (var j = stops.length - 1; j >= 0; j--) if (stops[j] < y - 4) { target = stops[j]; break; } }
+      if (lb.classList.contains('open') || !stops.length) return;
+      var y = window.scrollY, from = (moving && dir === aimDir) ? aim : y, target = null;
+      if (dir > 0) { for (var k = 0; k < stops.length; k++) if (stops[k] > from + 4) { target = stops[k]; break; } }
+      else { for (var j = stops.length - 1; j >= 0; j--) if (stops[j] < from - 4) { target = stops[j]; break; } }
       if (target == null) return;
-      moving = true;
-      var o = { y: y }, dur = Math.min(0.8, 0.5 + Math.abs(target - y) / 5000);
+      if (tween) tween.kill();
+      if (calm.matches) { moving = false; tween = null; window.scrollTo(0, target); return; }
+      moving = true; aim = target; aimDir = dir;
+      var o = { y: y }, dur = Math.min(0.7, 0.42 + Math.abs(target - y) / 6000);
       if (dir > 0) armFly(y, target, dur);
-      gsap.to(o, { y: target, duration: dur, ease: 'power2.inOut', overwrite: true,
+      tween = gsap.to(o, { y: target, duration: dur, ease: 'power3.out',
         onUpdate: function () { window.scrollTo(0, o.y); },
-        onComplete: function () {
-          moving = false;
-          /* a new swipe that came in while moving runs right after, so fast readers are never stuck */
-          if (queued) { var q = queued; queued = 0; go(q); }
-        } });
+        onComplete: function () { moving = false; tween = null; } });
     };
+    /* the reader's own scroll always wins: a wheel or touch mid-step lets go of the page at once */
+    var letGo = function () { if (tween) { tween.kill(); tween = null; moving = false; } };
+    window.addEventListener('wheel', letGo, { passive: true });
+    window.addEventListener('touchstart', letGo, { passive: true });
     /* Dec 5: scrolling is free again (mouse, trackpad, touch), so a fast reader is never held back.
        Only the arrow, Page and Space keys step one stop at a time. */
     var obs = null;
     var onKey = function (e) {
       if (e.target.closest && e.target.closest('input, textarea, .site-scroll')) return;
       var k = e.key;
-      if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); if (moving) queued = 1; else go(1); }
-      else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); if (moving) queued = -1; else go(-1); }
+      if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(1); }
+      else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(-1); }
     };
     window.addEventListener('keydown', onKey);
     /* the steps list and dots jump straight to a stop */
-    var snapper = { kill: function () { window.removeEventListener('keydown', onKey); } };
+    var snapper = { kill: function () {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('wheel', letGo); window.removeEventListener('touchstart', letGo);
+      letGo();
+    } };
 
     return function () {
       document.documentElement.classList.remove('slides');

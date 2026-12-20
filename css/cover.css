@@ -606,7 +606,7 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
 .pk-ph { border-width: 1.5px; border-radius: 11px; }
 
 /* ===== responsive (final word): below 1180px the homepage stacks and scrolls ===== */
-@media (max-width: 1180px) {
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) {
   .cvo { display: flex !important; flex-direction: column; height: auto !important; min-height: 0 !important; padding: 96px var(--pad) 56px !important; gap: 48px; }
   .cvo-l { display: flex !important; flex-direction: column; gap: 40px; }
   .cvo-case { width: 100% !important; max-width: 760px; align-self: flex-start !important; justify-self: auto !important; grid-column: auto !important; grid-row: auto !important; }
@@ -629,7 +629,7 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
   .cv-o .cvo-traits figcaption > span, .cv-o .cvo-traits .cap > span { max-height: none !important; opacity: 1 !important; margin: 0 0 6px !important; }
   .cv-o .tr-pr .prs img { transform: none; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) {
   .cvo-l { padding: 0 !important; align-items: stretch; }
   .cvo-me { align-self: flex-start !important; padding: 0 !important; width: auto !important; }
   .cvo-traits { align-self: flex-start !important; }
@@ -653,7 +653,7 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
 .cv-o .cvo-case { margin-top: clamp(12px, 2.6vh, 28px); }
 
 /* ===== Dec 5: when things stack, they fill the width ===== */
-@media (max-width: 1180px) {
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) {
   .cvo-case, .cv-o .cvo-case { max-width: none !important; width: 100% !important; align-self: stretch !important; margin-top: 0 !important; }
   .cvo-traits, .cv-o .cvo-traits { max-width: none !important; width: 100% !important; align-self: stretch !important; padding-bottom: 0 !important; }
   .cvo { gap: 40px !important; }
@@ -703,7 +703,7 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
 /* ===== Dec 5: refined hovers for the three traits (desktop with a mouse only).
    One easing and one speed for everything, gentler growth, the others fade back,
    the line of text slides in smoothly, visuals lift and fan neatly, nothing flies out ===== */
-@media (min-width: 1181px) and (hover: hover) {
+@media (min-width: 601px) and (hover: hover), (min-width: 1181px) and (hover: hover) {
   .cv-o .cvo-traits { --e: cubic-bezier(.22, 1, .36, 1); --t: .55s; }
   .cv-o .cvo-traits > * { transition: flex-grow var(--t) var(--e), opacity .35s ease; }
   .cv-o .cvo-traits:has(> :hover) > * { flex-grow: .9 !important; opacity: .45; }
@@ -736,10 +736,10 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
   .cv-o .tr-int:hover .ints img:nth-child(2) { transform: translate(30%, -14%) rotate(2deg) !important; }
   .cv-o .tr-int:hover .ints img:nth-child(3) { transform: translate(60%, -4%) rotate(4deg) !important; }
 }
-@media (min-width: 1181px) and (hover: hover) { .cv-o .cvo-traits > :hover figcaption > span, .cv-o .cvo-traits > :hover .cap > span { max-height: 4.3em !important; } }
+@media (min-width: 601px) and (hover: hover), (min-width: 1181px) and (hover: hover) { .cv-o .cvo-traits > :hover figcaption > span, .cv-o .cvo-traits > :hover .cap > span { max-height: 4.3em !important; } }
 
 /* ===== Dec 5: on stacked screens the three traits become a small compact row, so Peek is the main thing ===== */
-@media (max-width: 1180px) {
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) {
   .cv-o .cvo-traits { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px !important; flex-direction: row !important; overflow: visible; margin: 0 !important; padding: 0 !important; }
   .cv-o .cvo-traits > * { width: auto !important; min-width: 0 !important; flex: none !important; opacity: 1 !important; }
   .cv-o .cvo-traits .tv { height: clamp(56px, 10vw, 84px) !important; overflow: hidden; }
@@ -761,7 +761,7 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
 }
 
 /* ===== Dec 5: small screens, three clean equal tiles. No hover tricks; taps only where useful ===== */
-@media (max-width: 1180px) {
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) {
   .cv-o .cvo-traits .tv { position: relative; display: block; height: auto !important; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
   .cv-o .cvo-traits .tv > *, .cv-o .cvo-traits .tv img, .cv-o .cvo-traits .tv video { transition: none !important; }
   /* I ship code: the front Slack message, whole, centered */
@@ -774,14 +774,14 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
   .cv-o .tr-int .ints img { display: none !important; }
   .cv-o .tr-int .ints img:nth-child(1) { display: block !important; position: absolute; inset: 0; width: 100% !important; height: 100%; object-fit: cover; transform: none !important; border-radius: 0; box-shadow: none; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) {
   .cv-o .tr-pr .prs { display: flex !important; flex-direction: column; justify-content: center; gap: 6%; padding: 6% 5%; }
   .cv-o .tr-pr .prs img:nth-child(-n+3) { display: block !important; position: static !important; inset: auto; width: 100% !important; height: auto !important; object-fit: contain; padding: 0; opacity: 1 !important; transform: none !important; box-shadow: none !important; }
   .cv-o .cvo-traits { align-items: start !important; }
 }
 
 /* ===== Dec 5 (replaces the tiles): small screens keep the big screen look, sized to fit ===== */
-@media (max-width: 1180px) {
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) {
   .cv-o .cvo-traits .tv { aspect-ratio: 4 / 3; height: auto !important; overflow: visible !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
   /* I ship code: three messages stacked */
   .cv-o .tr-pr .prs { display: block !important; padding: 0 !important; }
@@ -799,7 +799,7 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
   .cv-o .tr-int .ints img:nth-child(2) { transform: translate(18%, -12%) !important; z-index: 2; }
   .cv-o .tr-int .ints img:nth-child(3) { transform: translate(36%, -24%) !important; z-index: 1; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) {
   .cv-o .tr-pr .prs img:nth-child(2) { transform: translateY(-62%) scale(.95) !important; }
   .cv-o .tr-pr .prs img:nth-child(3) { transform: translateY(-124%) scale(.9) !important; }
   .cv-o .tr-int .ints img:nth-child(1), .cv-o .tr-int .ints img:nth-child(2), .cv-o .tr-int .ints img:nth-child(3) { display: block !important; position: absolute !important; inset: auto auto 0 0 !important; width: 70% !important; height: auto !important; aspect-ratio: 4 / 3; }
@@ -826,7 +826,7 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
 .cv-o .cvo-case .cvc-line { max-width: none !important; }
 /* Dec 16: below 1181px the Peek card stacks and nothing gives the picture area a height, so it collapsed
    to zero. Give it one from its width, tall enough for the desktop frame and the phones under it. */
-@media (max-width: 1180px) {
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) {
   .cv-o .cvo-case .cvo-img { flex: none !important; height: auto !important; aspect-ratio: 1 / .68 !important; }
 }
 @media (max-width: 600px) {
@@ -835,10 +835,10 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
 }
 /* Dec 16: the home Peek card shows the desktop only, no phones */
 .cv-o .cvo-case .pk-ph { display: none !important; }
-@media (max-width: 1180px) { .cv-o .cvo-case .cvo-img { aspect-ratio: 1 / .6 !important; } }
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) { .cv-o .cvo-case .cvo-img { aspect-ratio: 1 / .6 !important; } }
 /* Dec 16: "I ship code" fills the same height as the other two pictures at rest (three messages
    stacked, full width), and fans out further on hover. */
-@media (min-width: 1181px) and (hover: hover) {
+@media (min-width: 601px) and (hover: hover), (min-width: 1181px) and (hover: hover) {
   .cv-o .tr-pr .prs img { width: 100% !important; }
   .cv-o .tr-pr .prs img:nth-child(1) { transform: none; }
   .cv-o .tr-pr .prs img:nth-child(2) { transform: translateY(-68%) scale(.97); opacity: 1 !important; }
@@ -851,7 +851,7 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
   .cv-o .tr-pr:hover .prs img:nth-child(n+6) { transform: translateY(-460%) !important; opacity: 0 !important; }
 }
 /* Dec 16: the three trait pictures fill identical boxes, edge to edge. */
-@media (min-width: 1181px) and (hover: hover) {
+@media (min-width: 601px) and (hover: hover), (min-width: 1181px) and (hover: hover) {
   .cv-o .cvo-traits .tv { height: auto !important; aspect-ratio: 5 / 3 !important; position: relative !important; }
   .cv-o .tr-sys .sysv { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
   .cv-o .tr-sys .sysv video { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top left !important; }
@@ -880,7 +880,7 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
 .cv-o .cvo-case .pk { position: relative !important; top: auto !important; left: auto !important; width: 100% !important; aspect-ratio: auto !important; height: auto !important; }
 .cv-o .cvo-case .pk-desk { position: relative !important; }
 .cv-o .cvo-case .cvo-info { padding-top: 18px !important; }
-@media (max-width: 1180px) { .cv-o .cvo-case .cvo-img { aspect-ratio: auto !important; } }
+@media (max-width: 600px), (max-width: 1180px) and (hover: none) { .cv-o .cvo-case .cvo-img { aspect-ratio: auto !important; } }
 @media (max-width: 600px) { .cv-o .cvo-case .cvo-img { padding: 16px 16px 0 !important; } }
 /* Dec 16: the equal trait boxes apply at every width, not only on wide screens. */
 .cv-o .cvo-traits .tv { height: auto !important; aspect-ratio: 5 / 3 !important; position: relative !important; overflow: visible !important; padding: 0 !important; }
@@ -898,7 +898,7 @@ body.cv .cvc-me .hola { translate: .04em .46em; }
 .cv-o .tr-pr .prs img:nth-child(3) { bottom: 52% !important; z-index: 4; opacity: 1 !important; }
 .cv-o .tr-pr .prs img:nth-child(4) { bottom: 76% !important; z-index: 3; opacity: 1 !important; }
 .cv-o .tr-pr .prs img:nth-child(n+5) { bottom: 76% !important; opacity: 0 !important; }
-@media (min-width: 1181px) and (hover: hover) {
+@media (min-width: 601px) and (hover: hover), (min-width: 1181px) and (hover: hover) {
   .cv-o .tr-pr:hover .prs img:nth-child(2) { transform: translateY(-26%) !important; }
   .cv-o .tr-pr:hover .prs img:nth-child(3) { transform: translateY(-52%) !important; }
   .cv-o .tr-pr:hover .prs img:nth-child(4) { transform: translateY(-78%) !important; }
@@ -942,7 +942,7 @@ p, li, dd, figcaption span { text-wrap: pretty; }
    column, 40-64px apart, and the Peek card spans exactly that column, so tops and bottoms share a line.
    The block is centred in the window. The trait row keeps its resting height (worked out from the column
    width: three 5:3 boxes plus the caption), so a hovered trait grows upward into the gap and nothing else moves. */
-@media (min-width: 1181px) {
+@media (min-width: 601px) and (hover: hover), (min-width: 1181px) {
   body.cv.cv-o .cvo { grid-template-rows: auto auto !important; align-content: center !important; row-gap: clamp(40px, 6vh, 64px) !important; }
   body.cv.cv-o .cvo-me { padding-top: 0 !important; }
   body.cv.cv-o .cvo-traits { --trw: calc((100vw - 2 * max(5vw, 20px) - clamp(40px, 5vw, 96px)) / 2.15); height: calc(var(--trw) * .2 + 29px) !important; overflow: visible !important; align-self: end !important; margin: 0 !important; padding: 0 !important; }
@@ -950,4 +950,208 @@ p, li, dd, figcaption span { text-wrap: pretty; }
   body.cv.cv-o .cvo-case .cvo-info { margin-top: auto; }
   /* the whole card is the link: the button is a pill sized to its words, not a full-width bar */
   body.cv.cv-o .cvo-info .cvc-btn { width: fit-content !important; align-self: flex-start !important; padding: 12px 24px !important; }
+}
+
+/* ===== Dec 20: the hero in one centered block, then the case studies as two cards side by side.
+   Each card is a single frame: the desktop picture runs edge to edge (no inner frame, no padding),
+   then the name and line on the left and the button on the right. ===== */
+body.cv-h .cvo { display: flex !important; flex-direction: column !important; height: auto !important; min-height: 0 !important; padding: 64px var(--pad) clamp(48px, 8vh, 96px) !important; gap: 0 !important; }
+body.cv-h .cvo-l { display: flex !important; flex-direction: column; gap: clamp(32px, 6vh, 56px); width: min(560px, 100%); margin: 0 auto; padding: clamp(16px, 4vh, 40px) 0 0 !important; align-items: stretch; }
+body.cv-h .cvo-me { align-self: stretch !important; padding: 0 !important; width: auto !important; }
+/* the paragraph sets the column's width; the name, the paragraph and the three things share its edges */
+body.cv-h .cvo-intro { max-width: none !important; text-align: left; }
+body.cv-h .cvo-traits { gap: 16px !important; }
+body.cv-h .cvo-traits .tv { height: clamp(104px, 15vh, 128px) !important; }
+/* the labels: a step smaller and lighter than before */
+body.cv-h .cvo-traits figcaption b, body.cv-h .cvo-traits .cap b { font-size: 14px !important; font-weight: 500 !important; }
+body.cv-h .cvo-traits { align-self: stretch !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+
+.hc-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: clamp(48px, 8vh, 88px); }
+.hc-card { display: flex; flex-direction: column; min-width: 0; color: var(--ink, #0a0a0a); text-decoration: none; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 24px 48px -28px rgba(0,0,0,.18); transition: box-shadow .4s var(--ease); }
+.hc-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid rgba(0,0,0,.06); }
+.hc-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .8s var(--ease); }
+.hc-info { flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 24px 28px 28px; }
+/* the button always lands in the same spot: the card's bottom edge, whatever the length of the words */
+.hc-t { align-self: flex-start; }
+.hc-t { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hc-t b { font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+.hc-t span { font-size: 16px; line-height: 1.45; color: var(--soft, #444); }
+.hc-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: var(--ink, #0a0a0a); color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.hc-btn i { font-style: normal; transition: transform .35s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .hc-card:hover { box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 30px 60px -28px rgba(0,0,0,.3); }
+  .hc-card:hover .hc-img img { transform: scale(1.02); }
+  .hc-card:hover .hc-btn i { transform: translateX(4px); }
+}
+.hc-card:focus-visible { outline: 2px solid var(--ink, #0a0a0a); outline-offset: 3px; }
+
+/* the button sits to the right of the words while the card is wide enough, and drops under them when it is not */
+.hc-card { container-type: inline-size; }
+@container (max-width: 520px) {
+  .hc-info { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px; }
+  .hc-t b { font-size: 32px; }
+}
+@media (max-width: 860px) { .hc-cases { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 600px) {
+  .hc-info { padding: 20px; gap: 16px; }
+  .hc-t b { font-size: 28px; }
+  .hc-btn { font-size: 14px; }
+}
+
+/* ===== Dec 20: the globe in the top bar, centered (homepage only). It sits small in the bar;
+   on hover it grows a little and born, raised and based open underneath, over the page ===== */
+body.cv-h .hbar { z-index: 30; }
+body.cv-h .hbar .bar-geo { position: absolute !important; left: 50% !important; top: 12px !important; transform: translateX(-50%) !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 12px; z-index: 31; }
+body.cv-h .hbar .bar-geo .globe { width: 40px !important; height: 40px !important; transition-property: width, height !important; transition-duration: .4s !important; }
+body.cv-h .hbar .bar-geo.open .globe { width: 72px !important; height: 72px !important; }
+body.cv-h .hbar .bar-geo .gl-cap { margin: 0 !important; display: flex; gap: 24px; white-space: nowrap; pointer-events: none; font-size: 14px; font-weight: 500; color: var(--ink, #0a0a0a); }
+body.cv-h .hbar .bar-geo .gl-cap li { transform: translateY(-6px) !important; text-align: center; }
+body.cv-h .hbar .bar-geo.open .gl-cap li { transform: none !important; }
+body.cv-h .hbar .bar-geo .gl-cap small { font-size: 12px; font-weight: 400; color: var(--mute, #6b6b6b); }
+/* the labels open over the page, so they sit on white to stay readable over the name */
+body.cv-h .hbar .bar-geo .gl-cap { padding: 10px 18px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 16px 32px -20px rgba(0,0,0,.25); opacity: 0; transform: translateY(-6px); transition: opacity .3s var(--ease-out, ease), transform .3s var(--ease-out, ease); }
+body.cv-h .hbar .bar-geo.open .gl-cap { opacity: 1; transform: none; }
+/* phones: no room between the name and the links, so the globe stays off the bar */
+@media (max-width: 559px) { body.cv-h .hbar .bar-geo { display: none !important; } }
+/* Dec 20: "Hola! I'm Yael" centered on the screen; the paragraph and the three things keep their left edge */
+body.cv-h .cvo-me h1 { text-align: center; width: calc(100vw - 2 * var(--pad)); max-width: none; margin-left: calc(50% - 50vw + var(--pad)) !important; margin-right: 0 !important; }
+body.cv-h .cvo-me h1 .hola { transform-origin: 50% 100%; margin-left: 0; margin-right: 0; }
+/* the billing frame shows whole in its tile, not cropped at the right */
+body.cv-h .tr-sys .sysv video { object-fit: contain !important; object-position: left bottom !important; }
+
+/* ===== Dec 20: the first screen. The hero fills the window: name, words and the three things sit
+   in its middle, the "Selected work ↓" chip floats at its bottom edge. No hover state on the chip. ===== */
+body.cv-h .cvo-l { min-height: calc(100svh - 64px); padding: 0 !important; gap: 0 !important; width: min(640px, 100%) !important; }
+body.cv-h .cvo-me { margin-top: auto !important; }
+body.cv-h .cvo-me h1 { font-size: clamp(64px, 12vw, 128px) !important; line-height: .88; margin-top: 0 !important; }
+body.cv-h .cvo-me h1 .hola { font-size: .5em; margin-bottom: .1em !important; }
+body.cv-h .cvo-intro { font-size: 20px !important; line-height: 1.5; margin-top: clamp(24px, 4vh, 40px) !important; }
+body.cv-h .cvo-traits { margin-top: clamp(40px, 7vh, 72px) !important; margin-bottom: auto !important; }
+.sw-chip { align-self: center; padding: clamp(24px, 5vh, 48px) 0 clamp(20px, 3.4vh, 32px); }
+.sw-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: #fff; color: var(--ink, #0a0a0a); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 12px 28px -14px rgba(0,0,0,.3); animation: sw-float 2.8s ease-in-out infinite; }
+.sw-btn i { font-style: normal; }
+@keyframes sw-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .sw-btn { animation: none; } }
+.hc-cases { margin-top: clamp(24px, 4vh, 40px) !important; }
+@media (max-width: 600px) {
+  body.cv-h .cvo-l { min-height: calc(100svh - 64px); }
+  body.cv-h .cvo-intro { font-size: 18px !important; }
+}
+/* the first screen's blocks keep their natural height (an older rule fixed the three things' height) */
+body.cv.cv-o.cv-h .cvo-l > * { flex-shrink: 0; }
+body.cv.cv-o.cv-h .cvo-traits { height: auto !important; margin: clamp(40px, 7vh, 72px) 0 auto !important; align-self: stretch !important; }
+
+/* Dec 20: the homepage bar behaves like the case studies' bar: fixed to the top */
+body.cv-h .hbar { position: fixed !important; }
+@media (max-width: 600px) { .nl-x { display: none; } }
+/* Dec 20: the case study cards are held by a soft shadow, not an outline */
+.hc-card { border: 0 !important; box-shadow: 0 2px 6px rgba(0,0,0,.04), 0 18px 44px -18px rgba(0,0,0,.16) !important; }
+.hc-img { border-bottom: 0 !important; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+@media (hover: hover) and (pointer: fine) { .hc-card:hover { box-shadow: 0 4px 10px rgba(0,0,0,.05), 0 28px 60px -22px rgba(0,0,0,.24) !important; } }
+/* Dec 20: the card's button is a round black arrow, always at the bottom right of the card */
+.hc-info { flex-direction: row !important; align-items: flex-end !important; justify-content: space-between !important; }
+.hc-btn { width: 48px; height: 48px; padding: 0 !important; gap: 0; justify-content: center; border-radius: 50%; font-size: 20px !important; font-weight: 400 !important; }
+.hc-btn i { line-height: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 600px) { .hc-btn { width: 44px; height: 44px; } }
+
+/* Dec 20: the chip sits still and flat: light gray, no shadow, no float */
+.sw-btn { animation: none !important; box-shadow: none !important; background: #f2f2f1 !important; color: var(--ink, #0a0a0a); gap: 6px; }
+.sw-btn .ic { width: 16px; height: 16px; }
+/* Lucide arrows instead of text arrows */
+.hc-btn .ic { width: 22px; height: 22px; transition: transform .35s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .hc-card:hover .hc-btn .ic { transform: translateX(3px); } }
+.tr-int .cap .ic { width: 14px; height: 14px; vertical-align: -2px; }
+/* the two cards run the full width of the window, past the page's side padding */
+.hc-cases { margin-left: calc(16px - var(--pad)) !important; margin-right: calc(16px - var(--pad)) !important; gap: 16px !important; }
+.hc-card { border-radius: 20px; }
+.hc-img { aspect-ratio: 16 / 10; }
+.hc-info { padding: 32px 36px 36px !important; }
+.hc-t b { font-size: 48px !important; }
+.hc-t span { font-size: 18px !important; max-width: 36em; }
+.hc-btn { width: 56px !important; height: 56px !important; }
+@media (max-width: 1100px) { .hc-t b { font-size: 40px !important; } .hc-info { padding: 28px !important; } }
+@media (max-width: 860px) { .hc-cases { margin-left: calc(12px - var(--pad)) !important; margin-right: calc(12px - var(--pad)) !important; gap: 12px !important; } }
+@media (max-width: 600px) { .hc-t b { font-size: 32px !important; } .hc-t span { font-size: 16px !important; } .hc-info { padding: 20px !important; } .hc-btn { width: 44px !important; height: 44px !important; } }
+/* Dec 20: the chip is white with gray words and a very light outline */
+.sw-btn { background: #fff !important; color: var(--mute, #6e6e6e) !important; box-shadow: inset 0 0 0 1px rgba(0,0,0,.07) !important; }
+/* the chip floats over the bottom of the hero, so the name, words and three things center in the
+   space under the top bar without it taking any room */
+body.cv.cv-o.cv-h .cvo-l { position: relative; }
+body.cv.cv-o.cv-h .sw-chip { position: absolute; left: 50%; bottom: clamp(20px, 3.4vh, 32px); transform: translateX(-50%); padding: 0 !important; margin: 0 !important; }
+body.cv.cv-o.cv-h .cvo-traits { margin-bottom: auto !important; }
+body.cv.cv-o.cv-h .cvo-me { margin-top: auto !important; }
+/* ===== Dec 20: the work is one full screen split in two halves, Peek on the left, Moderation on the
+   right. No cards, no shadows, no rounded corners: each half is its screenshot, edge to edge, then
+   its name and line, with a hairline between the halves. ===== */
+body.cv-h .cvo { padding-bottom: 0 !important; }
+.hc-cases { margin: clamp(24px, 4vh, 40px) calc(-1 * var(--pad)) 0 !important; gap: 0 !important; height: calc(100svh - 64px); min-height: 560px; border-top: 1px solid rgba(0,0,0,.07); }
+.hc-card { border-radius: 0 !important; box-shadow: none !important; background: #fff; min-height: 0; }
+.hc-card + .hc-card { border-left: 1px solid rgba(0,0,0,.07) !important; }
+.hc-img { flex: 1 1 0; min-height: 0; aspect-ratio: auto !important; border-bottom: 1px solid rgba(0,0,0,.07) !important; box-shadow: none !important; }
+.hc-img img { object-position: left top; }
+.hc-info { flex: none !important; padding: clamp(24px, 4vh, 40px) var(--pad) clamp(28px, 5vh, 48px) !important; }
+.hc-card + .hc-card .hc-info { padding-left: clamp(28px, 3vw, 56px) !important; }
+@media (hover: hover) and (pointer: fine) { .hc-card:hover { box-shadow: none !important; } .hc-card:hover .hc-img img { transform: scale(1.015); } }
+@media (max-width: 860px) {
+  .hc-cases { height: auto; min-height: 0; }
+  .hc-card + .hc-card { border-left: 0 !important; border-top: 1px solid rgba(0,0,0,.07) !important; }
+  .hc-img { flex: none; aspect-ratio: 16 / 10 !important; }
+  .hc-card + .hc-card .hc-info { padding-left: var(--pad) !important; }
+}
+/* both halves keep their text areas the same height (set by home.js), so the screenshots end and the names start on one line */
+@media (min-width: 861px) { .hc-info { align-items: flex-end !important; } .hc-t { align-self: flex-start; } }
+/* Dec 20: each screenshot shows whole, at its desktop proportion: nothing cropped, no full-screen
+   stretch. Both halves share the taller frame (Moderation's 1800 × 1119) so the names stay on one line;
+   Peek, a little wider, sits at the top of it. */
+.hc-cases { height: auto !important; min-height: 0 !important; }
+.hc-img { flex: none !important; aspect-ratio: 1800 / 1119 !important; height: auto !important; }
+.hc-img img { object-fit: contain !important; object-position: center top !important; }
+@media (hover: hover) and (pointer: fine) { .hc-card:hover .hc-img img { transform: none; } }
+@media (max-width: 860px) { .hc-card .hc-img { aspect-ratio: auto !important; } .hc-card .hc-img img { height: auto; } }
+/* Dec 20: each screenshot sits in a desktop browser frame (window bar with three dots, rounded
+   corners, a soft shadow), with white space around it inside its half */
+.hc-img { aspect-ratio: auto !important; display: block; padding: clamp(32px, 5vw, 72px) var(--pad) clamp(8px, 2vw, 24px) !important; border-bottom: 0 !important; overflow: visible !important; }
+.hc-card + .hc-card .hc-img { padding-left: clamp(28px, 3vw, 56px) !important; }
+.hc-frame { display: block; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 24px 48px -28px rgba(0,0,0,.28); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.hc-bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 14px; background: #f4f4f3; border-bottom: 1px solid rgba(0,0,0,.06); }
+.hc-bar i { width: 10px; height: 10px; border-radius: 50%; background: #d9d9d6; }
+.hc-frame img { display: block; width: 100%; height: auto !important; aspect-ratio: 16 / 10; object-fit: cover !important; object-position: left top !important; transform: none !important; }
+@media (hover: hover) and (pointer: fine) { .hc-card:hover .hc-frame { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 32px 60px -28px rgba(0,0,0,.34); } }
+@media (max-width: 860px) { .hc-card + .hc-card .hc-img { padding-left: var(--pad) !important; } }
+@media (max-width: 600px) { .hc-bar { height: 22px; gap: 5px; padding: 0 10px; } .hc-bar i { width: 7px; height: 7px; } .hc-frame { border-radius: 10px; } }
+/* both halves use the same side space, so the two frames are the same size and the names line up */
+.hc-card .hc-img, .hc-card + .hc-card .hc-img { padding-left: clamp(24px, 4vw, 72px) !important; padding-right: clamp(24px, 4vw, 72px) !important; }
+.hc-card .hc-info, .hc-card + .hc-card .hc-info { padding-left: clamp(24px, 4vw, 72px) !important; padding-right: clamp(24px, 4vw, 72px) !important; }
+/* Dec 20: both screenshots show whole (nothing cut) and at the same height. Peek, the wider one, fills
+   its half's width; Reviews Moderation takes the same height, so its frame is a little narrower. */
+.hc-img { container-type: inline-size; }
+.hc-frame { display: inline-block; max-width: 100%; vertical-align: top; }
+.hc-frame img { width: auto !important; max-width: 100%; height: calc(100cqw * 989 / 1800) !important; aspect-ratio: auto !important; object-fit: contain !important; }
+/* Dec 20: a quieter window bar: thinner, nearly white, small faint dots */
+.hc-bar { height: 20px !important; gap: 5px !important; padding: 0 10px !important; background: #fbfbfa !important; border-bottom: 1px solid rgba(0,0,0,.04) !important; }
+.hc-bar i { width: 6px !important; height: 6px !important; background: #e8e8e5 !important; }
+.hc-frame { border-radius: 10px !important; box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 20px 40px -28px rgba(0,0,0,.22) !important; }
+@media (max-width: 600px) { .hc-bar { height: 16px !important; } .hc-bar i { width: 5px !important; height: 5px !important; } .hc-frame { border-radius: 8px !important; } }
+/* Dec 20: the button says "Read case study" again, with the Lucide arrow */
+.hc-btn { width: auto !important; height: 48px !important; padding: 0 20px 0 22px !important; gap: 8px !important; border-radius: 999px !important; font-size: 16px !important; font-weight: 400 !important; white-space: nowrap; }
+.hc-btn .ic { width: 18px !important; height: 18px !important; }
+@media (max-width: 600px) { .hc-btn { height: 44px !important; padding: 0 16px 0 18px !important; font-size: 14px !important; } .hc-btn .ic { width: 16px !important; height: 16px !important; } }
+/* when a half is narrow, the button drops under the words, still pinned to the bottom of the half */
+.hc-card { container-type: inline-size; }
+@container (max-width: 600px) {
+  .hc-info { flex-direction: column !important; align-items: flex-start !important; justify-content: space-between !important; gap: 24px !important; }
+  .hc-btn { align-self: flex-start !important; }
+}
+/* Dec 20: the chip is a small black primary button, "Selected works", in a lighter weight */
+.sw-btn { background: var(--ink, #0a0a0a) !important; color: #fff !important; box-shadow: none !important; padding: 7px 14px !important; gap: 6px !important; font-size: 14px !important; font-weight: 400 !important; }
+.sw-btn .ic { width: 14px !important; height: 14px !important; }
+/* Dec 20: when "I think in systems" opens, the frame keeps the video's own shape (1440 × 900), growing up
+   out of its tile, so the video fills it edge to edge with no empty space beside it */
+@media (min-width: 601px) and (hover: hover), (min-width: 1181px) and (hover: hover) {
+  body.cv-h .tr-sys:hover .sysv, body.cv-h .tr-sys:focus-visible .sysv {
+    top: auto !important; bottom: 0 !important; height: auto !important; aspect-ratio: 1440 / 900 !important;
+  }
+  body.cv-h .tr-sys:hover .sysv video, body.cv-h .tr-sys:focus-visible .sysv video { object-fit: cover !important; object-position: top left !important; }
 }

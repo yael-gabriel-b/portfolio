@@ -1,0 +1,136 @@
+/* ============================================================
+   HOMEPAGE
+   The shared top bar; a hero (Hola! I'm Yael, then one sentence holding the three things
+   about me); the two case studies, one at a time, each title beside its own screenshot;
+   and the same quiet contact row the case studies end with. White, one typeface.
+   ============================================================ */
+@font-face { font-family: "Yael Hand"; src: url("../fonts/yael-hand.ttf") format("truetype"); font-display: block; }
+:root {
+  --f: "neue-haas-grotesk-display", "Neue Haas Grotesk Display Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hand: "Yael Hand", cursive;
+  --ink: #0a0a0a; --mute: #6e6e6e; --soft: #444; --line: #ececea;
+  --pad: max(5vw, 20px);
+  --bar: 64px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --pop: cubic-bezier(.3, 1.4, .5, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body { font-family: var(--f); font-weight: 400; background: #fff; color: var(--ink); overflow-x: clip; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- top bar: the same markup and styles as every other page (css/other.css .hbar) ---------- */
+.hbar { position: sticky; top: 0; z-index: 10; height: var(--bar); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); font-size: 14px; background: #fff; }
+.hbar .brand { font-weight: 500; }
+.hbar nav { display: flex; gap: 24px; color: var(--mute); }
+.hbar nav a:hover { color: var(--ink); }
+.hbar a { white-space: nowrap; }
+@media (max-width: 900px) { .hbar nav { gap: 16px; } }
+@media (max-width: 600px) { .nl-x { display: none; } }
+@media (max-width: 420px) { .hbar, .hbar a { font-size: 13px; } .hbar nav { gap: 12px; } .hbar { gap: 14px; } }
+
+/* ---------- hero: the original hierarchy. The name, then the about text in ink, right under it ---------- */
+.hero { padding: clamp(48px, 12vh, 128px) var(--pad) clamp(80px, 16vh, 160px); }
+.hero h1 { font-size: 112px; font-weight: 500; line-height: .9; letter-spacing: -.055em; }
+.mask { display: block; overflow: hidden; padding-bottom: .08em; }
+.mask > span { display: block; }
+.hola { font-family: var(--hand); font-weight: 400; letter-spacing: 0; -webkit-text-stroke: .045em currentColor; paint-order: stroke fill; display: inline-block; rotate: -4deg; font-size: 48px; margin: 0 0 4px 6px; }
+.about { font-size: 24px; line-height: 1.35; letter-spacing: -.01em; max-width: 24em; margin-top: 24px; }
+.things { margin-top: 16px; max-width: none; }
+
+/* the three things: plain words with a small picture; on hover the picture grows and the popover opens */
+.chip { position: relative; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; outline: none; cursor: default; }
+a.chip { cursor: pointer; }
+.chip:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.th { position: relative; flex: none; width: 44px; height: 30px; rotate: -5deg; transform-origin: center; transition: rotate .45s var(--pop), scale .45s var(--pop); }
+.chip:hover .th, .chip:focus .th, .chip:focus-within .th { rotate: 0deg; scale: 1.6; z-index: 2; }
+.th img, .th video { position: absolute; border-radius: 5px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 6px 12px -8px rgba(0,0,0,.45); }
+.th.code img { left: 0; width: 44px; }
+.th.code img:nth-child(1) { top: 1px; } .th.code img:nth-child(2) { top: 12px; left: 3px; }
+.th.sys video { inset: 0; width: 44px; height: 30px; object-fit: cover; object-position: top left; }
+.th.multi img { width: 22px; height: 29px; object-fit: cover; left: 11px; top: 0; transition: transform .45s var(--pop); }
+.th.multi img:nth-child(1) { transform: rotate(-10deg) translateX(-8px); }
+.th.multi img:nth-child(3) { transform: rotate(10deg) translateX(8px); }
+.chip:hover .th.multi img:nth-child(1) { transform: rotate(-16deg) translateX(-14px); }
+.chip:hover .th.multi img:nth-child(3) { transform: rotate(16deg) translateX(14px); }
+
+/* the popover: opens under its phrase (or above, near the bottom of the screen), kept on screen by the script */
+.pop { --dx: 0px; position: absolute; left: 0; top: calc(100% + 24px); z-index: 20; width: 360px; padding: 14px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 56px -20px rgba(0,0,0,.3); display: grid; gap: 12px; white-space: normal; letter-spacing: 0; opacity: 0; pointer-events: none; transform: translate(var(--dx), 8px) scale(.98); transform-origin: top left; transition: opacity .25s, transform .35s var(--ease); }
+.chip.up .pop { top: auto; bottom: calc(100% + 24px); transform-origin: bottom left; transform: translate(var(--dx), -8px) scale(.98); }
+.chip:hover .pop, .chip:focus .pop, .chip:focus-within .pop { opacity: 1; transform: translate(var(--dx), 0) scale(1); }
+.pv { display: block; border-radius: 10px; overflow: hidden; }
+.pv video { width: 100%; }
+.prs { display: grid; gap: 6px; }
+.prs img { width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.prs img.live { width: 64%; }
+.pt { font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--soft); }
+
+/* ---------- the work: a plain scroll. Each project rises into place as it arrives ---------- */
+.work { padding: 0 var(--pad) 160px; display: grid; gap: 160px; }
+.proj { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2.2fr); gap: 48px; align-items: start; }
+.side { display: block; }
+.num { font-size: 14px; color: var(--mute); }
+.side h2 { font-size: 40px; font-weight: 600; letter-spacing: -.01em; margin-top: 8px; }
+.sub { display: block; font-size: 16px; line-height: 1.5; color: var(--soft); max-width: 340px; margin-top: 12px; }
+.go { display: inline-flex; gap: 6px; font-size: 14px; font-weight: 600; margin-top: 20px; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+.go i { font-style: normal; transition: transform .35s var(--ease); }
+.proj:hover .go i { transform: translateX(4px); }
+.shot { display: block; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .4s var(--ease), translate .5s var(--ease); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .8s var(--ease); }
+.proj:hover .shot { translate: 0 -4px; box-shadow: 0 0 0 1px #dcdcd8, 0 28px 56px -32px rgba(0,0,0,.35); }
+.proj:hover .shot img { transform: scale(1.02); }
+
+/* scroll reveal: the screenshot rises and settles, its title follows a beat later */
+.reveal.pre .shot, .reveal.pre .side { opacity: 0; transform: translateY(56px); }
+.reveal.pre .shot { transform: translateY(72px) scale(.97); }
+.reveal.in .shot, .reveal.in .side { opacity: 1; transform: none; transition: opacity .9s var(--ease), transform 1.1s var(--ease), box-shadow .4s var(--ease), translate .5s var(--ease); }
+.reveal.in .side { transition-delay: .12s; }
+
+/* ---------- contact: the same row the case studies end with, on white ---------- */
+.contact { margin: 0 var(--pad); display: flex; gap: 20px; align-items: baseline; padding: 10px 0 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--mute); }
+.contact span { color: var(--ink); margin-right: auto; }
+.contact a { transition: color .2s; }
+.contact a:hover { color: var(--ink); }
+
+/* ---------- entrance: the hero rises in once, on arrival ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes up { from { transform: translateY(105%); } }
+.rise { animation: rise .9s var(--ease) both; animation-delay: var(--d, 0ms); }
+.mask > .rise { animation-name: up; animation-duration: 1s; }
+.hola.rise { animation-duration: .7s; }
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* ---------- smaller laptops ---------- */
+@media (max-width: 1279px) { .hero h1 { font-size: 96px; } }
+
+/* ---------- tablets and phones: title above its screenshot ---------- */
+@media (max-width: 1023px) {
+  .hero h1 { font-size: 80px; }
+  .about { font-size: 20px; }
+  .proj { grid-template-columns: 1fr; gap: 20px; }
+  .side h2 { font-size: 32px; }
+  .work { gap: 96px; padding-bottom: 96px; }
+}
+@media (max-width: 760px) {
+  .contact { flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+  .contact span { flex-basis: 100%; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: 64px; }
+  .hola { font-size: 36px; }
+  .about { font-size: 18px; }
+  .things { line-height: 1.9; }
+  .th { width: 36px; height: 24px; }
+  .th.code img { width: 36px; } .th.code img:nth-child(2) { top: 10px; }
+  .th.sys video { width: 36px; height: 24px; }
+  .th.multi img { width: 18px; height: 24px; left: 9px; }
+  .pop { width: min(340px, calc(100vw - 32px)); }
+  .side h2 { font-size: 28px; }
+  .work { gap: 72px; padding-bottom: 72px; }
+}
+/* Dec 20: bigger tap targets on the top-bar links: invisible padding, same look */
+.hbar a, #bar a { padding-block: 10px; margin-block: -10px; }

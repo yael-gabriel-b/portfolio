@@ -1,0 +1,734 @@
+/* ============================================================
+   MODERATION CASE STUDY: the diagrams only this case study uses.
+   Everything else (type, layout, top bar, dots, motion engine) comes from site.css.
+
+   Same rules as the rest of the portfolio:
+   - one typeface (Display), even px sizes only, 24/28/32/40/48… above 20
+   - weights step down: section titles 600, subtitles and numbers 500, body 400,
+     small labels 500 at 14px, sentence case like Peek (no caps)
+   - colours come from the site tokens, so dark mode follows
+   - motion: one curve (--ease-out), enter 400ms, exit 180ms, only opacity and transform
+   ============================================================ */
+
+:root { --mod-rule: var(--line); --mod-bar: light-dark(#e2e2e2, #2e2e2e); --mod-dur: 400ms; --mod-exit: 180ms; }
+
+/* small labels, one style everywhere: sentence case, quiet, like Peek */
+.an-pl, .an-box i.an-tag, .an-leg li > i.an-tag, .sx-c figcaption i, .sx-rl, .ax-th, .ax-dh, .ax-task span,
+.ax-dn b, .im-lead, .ax-fd em, #sources .txt .trio b {
+  font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; font-style: normal; color: var(--mute);
+}
+
+/* ---------- cover: the whole page, framed like a screen ---------- */
+.cv2-facts:empty { display: none; }
+/* Dec 20: the cover screen sits in Peek's desktop window: no grey plate, a light browser bar,
+   square on the right where it runs off the edge. It shows the whole first review, reply included. */
+#top .cpk-solo { top: 0; width: calc(100% + var(--pad-x)); aspect-ratio: auto; }
+#top .cpk-solo .cpk-desk { position: relative; }
+#top .cpk-solo .cpk-desk img { aspect-ratio: auto; height: auto; max-height: calc(100vh - 200px); object-fit: cover; object-position: top left; }
+@media (max-width: 900px) { #top .cpk-solo { width: 112%; } }
+#top .cv2-v .m { object-fit: contain; padding: clamp(16px, 1.67vw, 24px); box-sizing: border-box; filter: drop-shadow(0 12px 28px rgba(0, 0, 0, .1)); }
+
+/* ---------- anatomy: a screenshot with thin dashed leaders out to labels ---------- */
+.anat { margin: 0; width: 100%; }
+.an-shot { position: relative; }
+.an-shot .m { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .07); }
+.an-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* Dec 20: quieter annotations. A solid hairline, half strength, square corners rounded off */
+.an-svg polyline { fill: none; stroke: color-mix(in srgb, var(--ink) 42%, transparent); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+.an-dot { position: absolute; width: 0; height: 0; }
+/* the point: a small dot with a soft ring, so it sits on the screenshot without punching a hole in it */
+.an-dot b { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--ink);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--bg) 90%, transparent), 0 0 0 5px color-mix(in srgb, var(--ink) 10%, transparent); }
+/* the area: a soft rounded highlight, a little bigger than what it marks, instead of a dashed box */
+.an-rect { position: absolute; margin: -3px; padding: 3px; box-sizing: content-box; border-radius: 8px; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--ink) 70%, transparent); background: color-mix(in srgb, var(--ink) 3%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 5%, transparent); }
+.an-rect.an-can, .an-rect.an-flat { border-color: color-mix(in srgb, var(--ink) 32%, transparent); box-shadow: none; }
+.an-lab { position: absolute; width: 0; height: 0; }
+.an-box { position: absolute; top: 0; display: block; width: max-content; max-width: 184px; transform: translateY(-8px); color: var(--ink); }
+.an-l .an-box { left: 0; padding-left: 12px; }
+.an-r .an-box { right: 0; padding-right: 12px; text-align: right; }
+/* the number reads as a small label, like the tags, so the words lead */
+.an-box i { display: block; font-style: normal; font-size: 14px; font-weight: 500; line-height: 16px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.an-box i.an-tag { line-height: 16px; }
+.an-box b { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; letter-spacing: -.01em; line-height: 1.25; }
+.an-box small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--mute); }
+.an-leg { display: none; list-style: none; margin: 16px 0 0; padding: 0; }
+.an-leg li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; font-size: 14px; line-height: 1.45; color: var(--mute); border-top: 1px dashed var(--mod-rule); }
+.an-leg li > i { flex: none; min-width: 24px; font-style: normal; color: var(--ink); font-variant-numeric: tabular-nums; }
+.an-leg li b { color: var(--ink); font-weight: 500; }
+.anat figcaption { margin-top: 12px; font-size: 14px; color: var(--mute); }
+.s-stacked .anat { box-sizing: border-box; max-width: calc(min(980px, (100vh - 410px) * 1.65) + 440px); padding: 0 220px; margin: 0 auto; }
+.an-multi .an-p { padding-right: 34%; }
+.an-multi .an-p + .an-p { margin-top: 20px; }
+.an-pl { margin: 0 0 8px; }
+.an-multi .an-box { max-width: 192px; }
+@media (max-width: 1180px) {
+  .s-stacked .anat { padding: 0; max-width: min(980px, calc((100vh - 410px) * 1.65)); }
+  .anat:not(.an-multi) .an-lab, .anat:not(.an-multi) .an-svg { display: none; }
+  .anat:not(.an-multi) .an-leg { display: block; }
+}
+@media (max-width: 900px) {
+  .an-lab, .an-svg { display: none; }
+  .an-leg { display: block; }
+  .an-multi .an-p { padding: 0 !important; }
+}
+/* the problem: the annotated old page and its ticket count share one screen */
+@media (min-width: 1181px) {
+  /* the text keeps the page-wide measure; the old page fits under it on one screen */
+  #problem .anat { max-width: calc(min(1040px, (100vh - 435px) * 1.3) + 440px); }
+  #problem .metric { margin: 1.6vh auto 0; max-width: min(900px, calc((100vh - 560px) * 1.84)); }
+  #problem .metric b { font-size: clamp(48px, 8vh, 80px); }
+}
+
+/* ---------- who it's for: a trait on the left leads to a need on the right ---------- */
+.ax-pr { display: grid; grid-template-columns: 1fr 56px 1fr; align-items: center; column-gap: 16px; max-width: 1040px; margin: 0 auto; }
+.ax-th { padding-bottom: 10px; }
+.ax-td { padding: 14px 0; border-top: 1px dashed var(--mod-rule); font-size: 16px; line-height: 1.4; align-self: stretch; }
+.ax-pr .ax-td.t1 { display: flex; align-items: baseline; gap: 16px; }
+.ax-pr .ax-td.t1 > i { flex: none; width: 24px; font-style: normal; color: var(--mute); font-variant-numeric: tabular-nums; }
+.ax-pr .ax-td.need { font-weight: 500; color: var(--ink); }
+.ax-ar { position: relative; height: 1px; border-top: 1px dashed var(--ink); align-self: center; }
+.ax-ar::after { content: ""; position: absolute; right: -1px; top: -4px; width: 7px; height: 7px; border-top: 1px solid var(--ink); border-right: 1px solid var(--ink); transform: rotate(45deg); }
+
+/* ---------- how I researched: the three sources under the text ---------- */
+#sources .txt .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+#sources .txt .trio > div { border-top: 1px dashed var(--mod-rule); padding-top: 12px; }
+#sources .txt .trio b { display: block; margin-bottom: 6px; color: var(--ink); }
+#sources .txt .trio p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--mute); }
+
+/* ---------- findings: six rows, three get tagged as pain points ---------- */
+.ax-fd { list-style: none; margin: 0; padding: 0; }
+.ax-fd li { display: grid; grid-template-columns: 40px 1fr auto; align-items: baseline; gap: 12px; padding: 14px 0; border-top: 1px dashed var(--mod-rule); transition: opacity 300ms var(--ease-out); }
+.ax-fd li:last-child { border-bottom: 1px dashed var(--mod-rule); }
+.ax-fd li > i { font-style: normal; font-size: 16px; color: var(--mute); font-variant-numeric: tabular-nums; transition: color 300ms var(--ease-out); }
+.ax-fd b { display: block; font-size: 18px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; }
+.ax-fd small { display: block; margin-top: 4px; font-size: 14px; color: var(--mute); }
+/* the pain-point tag reads exactly like the callout tags further down ("1 · Hard to scan"), so the two tie together */
+.ax-fd em { white-space: nowrap; color: var(--mute); font-style: normal; }
+.ax-fd em:empty { border: 0; padding: 0; }
+/* once the four pain points are tagged, the other two findings step back */
+.ax-fd:has(em.is-in) li:not(.pk) { opacity: .36; }
+.ax-fd li.pk:has(em.is-in) > i { color: var(--ink); }
+
+/* ---------- states table: one column per state of a card, rows read across ---------- */
+.sx { display: grid; grid-template-columns: 128px repeat(var(--n), 1fr); column-gap: clamp(16px, 2vw, 28px); max-width: 1240px; margin: 0 auto; }
+.sx-c { display: flex; flex-direction: column; justify-content: flex-end; margin: 0 0 clamp(16px, 2.4vh, 24px); } /* captions line up even when the pictures differ in height */
+.sx-shot { position: relative; aspect-ratio: 2.8 / 1; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .07); }
+.sx-shot .m { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.sx-mk { position: absolute; border: 1px solid color-mix(in srgb, var(--ink) 70%, transparent); border-radius: 8px; margin: -3px; padding: 3px; box-sizing: content-box;
+  background: color-mix(in srgb, var(--ink) 3%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 5%, transparent); }
+.sx-c figcaption { margin-top: 12px; }
+.sx-c figcaption i { display: block; }
+.sx-c figcaption b { display: block; margin-top: 4px; font-size: 18px; font-weight: 500; letter-spacing: -.01em; line-height: 1.25; }
+.sx-rl, .sx-v { display: flex; align-items: center; min-height: 24px; padding: 10px 0; border-top: 1px dashed var(--mod-rule); font-size: 16px; line-height: 1.35; }
+.sx-v.is-before { color: var(--mute); }
+.sx-chipimg { display: block; height: auto; }
+.sx-note { max-width: 1240px; margin: 20px auto 0; font-size: 14px; color: var(--mute); }
+.sx-note b { color: var(--ink); font-weight: 500; }
+/* every photo: each media box shown whole, the same width */
+#photos .sx-shot { aspect-ratio: 606 / 646; width: min(100%, 232px); margin: 0 auto auto; border-radius: 16px; }
+/* one card is square, the others taller: same frame for all three, the square one centred in it */
+#photos .sx-shot .m { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+
+/* ---------- testing method: three levels, read left to right ---------- */
+.ax-lv { display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr; align-items: start; gap: 12px; }
+.ax-lv .ax-ar { margin-top: 12px; }
+.ax-l { padding-top: 0; }
+.ax-l > i { display: block; font-style: normal; font-size: 16px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.ax-l > b { display: block; margin-top: 12px; font-size: clamp(20px, 1.67vw, 24px); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+.ax-l > small { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; color: var(--mute); }
+.ax-task { margin: clamp(40px, 6vh, 64px) 0 0; padding-top: 0; font-size: clamp(18px, 1.39vw, 20px); line-height: 1.4; font-weight: 500; letter-spacing: -.01em; }
+.ax-task span { display: block; margin-bottom: 6px; }
+
+/* testing method: title, intro and the task on the left; the three levels read top to bottom on the right */
+#method .ax-task { margin-top: clamp(28px, 4vh, 40px); font-weight: 400; font-style: italic; }
+#method .ax-task span { font-style: normal; }
+#method .ax-lv { grid-template-columns: 1fr; gap: 0; max-width: 440px; }
+#method .ax-l { padding: 24px 0; border-top: 1px dashed var(--mod-rule); }
+#method .ax-l:last-child { border-bottom: 1px dashed var(--mod-rule); }
+#method .ax-l:first-child { border-top: 0; padding-top: 0; }
+#method .ax-lv .ax-ar { display: none; }
+
+/* ---------- what testing found: one dot per participant ---------- */
+.ax-dots { display: grid; grid-template-columns: minmax(120px, 1.1fr) repeat(3, auto) minmax(200px, 1.6fr); align-items: center; column-gap: clamp(16px, 2vw, 32px); }
+.ax-dh { padding-bottom: 8px; }
+.ax-df, .ax-dg, .ax-dn { padding: 12px 0; border-top: 1px dashed var(--mod-rule); align-self: stretch; display: flex; align-items: center; }
+.ax-df { font-size: 16px; }
+.ax-df.hot { font-weight: 500; }
+.ax-dg { gap: 6px; }
+.ax-dots i, .ax-lg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.ax-dots i.y, .ax-lg i.y { background: var(--ink); }
+.ax-dots i.n, .ax-lg i.n { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.ax-dots i.x, .ax-lg i.x { width: 10px; height: 2px; border-radius: 1px; background: var(--mute); opacity: .6; }
+.ax-dn { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding-left: 16px; border-left: 1px dashed var(--ink); }
+.ax-dn:empty { border-left-color: transparent; }
+.ax-dn b { color: var(--ink); }
+.ax-dn small { font-size: 14px; line-height: 1.35; color: var(--mute); }
+.ax-lg { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin: 16px 0 0; font-size: 14px; color: var(--mute); }
+.ax-lg span { display: inline-flex; align-items: center; gap: 8px; }
+.ax-lg em { font-style: normal; }
+
+/* ---------- impact: the headline number as before → after, then the bars ---------- */
+.im { max-width: 620px; }
+.im-n { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; }
+.im-was { font-size: clamp(40px, 6vh, 56px); font-weight: 400; letter-spacing: -.04em; color: var(--mute); opacity: .7; text-decoration: line-through; text-decoration-thickness: 2px; }
+.im-ar { font-size: 32px; color: var(--mute); }
+.im-now { font-size: clamp(64px, min(8vw, 11vh), 112px); line-height: .9; letter-spacing: -.06em; font-weight: 500; font-variant-numeric: tabular-nums; }
+.im-d { font-style: normal; font-size: 16px; font-weight: 500; border: 1px solid var(--ink); border-radius: 99px; padding: 4px 12px; align-self: center; }
+.im-hero p { margin: 12px 0 0; font-size: 16px; color: var(--mute); max-width: 460px; }
+.im-lead { margin: 32px 0 4px; }
+.im-hero + .im-r, .im-hero + .im-lg { margin-top: 32px; }
+.im-lg { display: flex; gap: 20px; margin: 6px 0 4px; font-size: 14px; color: var(--mute); }
+.im-lg span::before { content: ""; display: inline-block; width: 14px; height: 8px; margin-right: 6px; border-radius: 2px; }
+.im-lg .was::before { background: var(--mod-bar); } .im-lg .now::before { background: var(--ink); }
+.im-r { display: grid; grid-template-columns: 176px 1fr 56px; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px dashed var(--mod-rule); }
+.im-l b { display: block; font-size: 16px; font-weight: 500; line-height: 1.25; }
+.im-l small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--mute); }
+.im-bars { display: grid; gap: 6px; }
+.im-b { display: flex; align-items: center; gap: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.im-b i { display: block; height: 14px; border-radius: 3px; transform-origin: 0 50%; transition: transform 700ms var(--ease-out); }
+.im-b.was i { background: var(--mod-bar); } .im-b.now i { background: var(--ink); }
+.im-b.now span { font-weight: 500; }
+.im-b span { white-space: nowrap; }
+.im-rd { font-style: normal; font-size: 14px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.im-sc { border-top: 0; padding-top: 0; }
+.im-ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); padding-right: 52px; font-variant-numeric: tabular-nums; }
+.im-src { margin: 20px 0 0; font-size: 12px; line-height: 1.45; letter-spacing: .01em; color: var(--mute); }
+.im-ticks { letter-spacing: .01em; }
+
+/* ---------- building it: PRs stacking up ---------- */
+.prs { position: relative; width: 100%; max-width: 620px; height: min(62vh, 520px); margin: 0 auto; }
+.prs .pr { position: absolute; margin: 0; width: 80%; border-radius: 12px; background: #fff; rotate: var(--r); box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 14px 34px -10px rgba(0, 0, 0, .16); }
+.prs .pr.live { width: 54%; }
+.prs .pr img { display: block; width: 100%; border-radius: 12px; }
+
+/* ============================================================
+   MOTION (Emil + Apple)
+   Purpose: explanation. Each beat reveals one idea, in reading order.
+   Enter 400ms on a strong ease-out, exit 180ms so scrolling back never drags.
+   Only opacity and transform. Nothing grows from nothing: the smallest start is 0.9.
+   Transitions, not keyframes, so a beat can be reversed halfway.
+   ============================================================ */
+.beats :is(.anat, .ax-pr, .ax-lv, .sx, .ax-dots, .ax-fd, .im, .prs) [data-in], .beats .ax-task[data-in], .beats .sx-note[data-in] {
+  transition: opacity var(--mod-dur) var(--ease-out), transform var(--mod-dur) var(--ease-out); }
+.beats :is(.anat, .ax-pr, .ax-lv, .sx, .ax-dots, .ax-fd, .im, .prs) [data-in]:not(.is-in), .beats .ax-task[data-in]:not(.is-in), .beats .sx-note[data-in]:not(.is-in) {
+  opacity: 0; transition-duration: var(--mod-exit); transition-delay: 0ms; }
+
+/* anatomy: the point lands, the leader follows, then the label slides out along it */
+.beats .an-svg [data-in]:not(.is-in) { transform: none; }
+.beats .an-dot[data-in]:not(.is-in) { transform: scale(.9); }
+.beats .an-rect[data-in]:not(.is-in) { transform: scale(.98); }
+.beats .an-lab.an-l[data-in]:not(.is-in) { transform: translateX(-8px); }
+.beats .an-lab.an-r[data-in]:not(.is-in) { transform: translateX(8px); }
+.beats .an-svg .is-in { transition-delay: 60ms; }
+.beats .an-lab.is-in { transition-delay: 120ms; }
+.beats .an-leg [data-in]:not(.is-in) { transform: translateY(6px); }
+
+/* trait → need and the three levels: read left to right, the arrow draws toward what comes next */
+.beats :is(.ax-pr, .ax-lv) .ax-ar[data-in] { transform-origin: 0 50%; }
+.beats :is(.ax-pr, .ax-lv) .ax-ar[data-in]:not(.is-in) { transform: scaleX(.2); }
+.beats .ax-pr .ax-td[data-in]:not(.is-in), .beats .ax-lv .ax-l[data-in]:not(.is-in) { transform: translateY(8px); }
+.beats .ax-pr .a1.is-in { transition-delay: 60ms; }
+.beats .ax-pr .need.is-in { transition-delay: 120ms; }
+.beats .ax-lv .ax-ar.is-in + .ax-l.is-in { transition-delay: 80ms; }
+.beats .ax-task[data-in]:not(.is-in) { transform: translateY(8px); }
+
+/* findings: the three pain points get tagged one after another */
+.beats .ax-fd em[data-in].is-in { transition-delay: calc(var(--k, 0) * 60ms); }
+.beats .ax-fd em[data-in]:not(.is-in) { transform: scale(.94); }
+
+/* states: the new columns arrive one after another, card first, then its rows */
+.beats .sx [data-in].is-in { transition-delay: calc(max(var(--k, 0) - 1, 0) * 60ms); }
+.beats .sx .sx-c[data-in]:not(.is-in) { transform: translateY(10px); }
+.beats .sx .sx-v[data-in]:not(.is-in) { transform: none; }
+
+/* testing notes slide in from the line they explain */
+.beats .ax-dn[data-in]:not(.is-in) { transform: translateX(-8px); }
+
+/* impact: the number lands, then the bars grow from their axis */
+.beats .im [data-in]:not(.is-in) { transform: translateY(8px); }
+.beats .im-r:not(.is-in) .im-b i { transform: scaleX(0); transition-duration: var(--mod-exit); }
+.beats .im-r.is-in .im-b.now i { transition-delay: 140ms; }
+
+/* PRs: each message lands on the pile */
+.beats .prs .pr[data-in]:not(.is-in) { transform: translateY(24px) scale(.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  .beats :is(.anat, .ax-pr, .ax-lv, .sx, .ax-dots, .ax-fd, .im, .prs) [data-in], .beats .ax-task[data-in], .beats .sx-note[data-in] {
+    transform: none !important; transition: opacity 200ms ease !important; }
+  .im-b i { transition: none; }
+  .beats .im-r:not(.is-in) .im-b i { transform: none; }
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  #sources .txt .trio { grid-template-columns: 1fr; }
+  .ax-pr { grid-template-columns: 1fr 24px 1fr; }
+  .ax-lv { grid-template-columns: 1fr; gap: 32px; }
+  .ax-lv .ax-ar { display: none; }
+  .sx { grid-template-columns: 88px repeat(var(--n), minmax(152px, 1fr)); overflow-x: auto; }
+  .ax-dots { grid-template-columns: minmax(96px, 1fr) repeat(3, auto); column-gap: 10px; }
+  .ax-dots > span:nth-child(5) { display: none; }
+  .ax-dots i { width: 8px; height: 8px; }
+  .ax-dg { gap: 4px; }
+  .ax-df { font-size: 14px; line-height: 1.25; }
+  .ax-dn { grid-column: 1 / -1; border-left: 0; padding-left: 0; padding-top: 2px; border-top: 0; }
+  .ax-dn:empty { display: none; }
+  .im-r { grid-template-columns: 1fr 56px; }
+  .im-r .im-l { grid-column: 1 / -1; }
+  .prs { height: 360px; }
+}
+
+/* Fix 3: both cards shown whole, so the old photos and their checkboxes are visible */
+#media .sx-shot { aspect-ratio: auto; }
+#media .sx-shot .m { height: auto; object-fit: contain; }
+
+/* Fix 1: the same review side by side, whole. The old one is long, the new one short: that is the point */
+@media (min-width: 901px) {
+  #clutter .an-multi { display: flex; justify-content: center; align-items: flex-start; gap: clamp(140px, 14vw, 200px); }
+  #clutter .an-multi .an-p { padding: 0; }
+  #clutter .an-multi .an-p + .an-p { margin-top: 0; }
+  #clutter .an-p { flex: none; }
+  #clutter .an-p:first-child { width: clamp(240px, 23vw, 330px); }
+  #clutter .an-p:last-child { width: clamp(340px, 33vw, 480px); }
+}
+/* Fix 1 on laptop widths: the labels sit outside both cards, so the cards move closer together
+   and the labels get narrower, instead of running off the edge of the screen */
+@media (min-width: 901px) and (max-width: 1279px) {
+  #clutter .anat.an-multi { max-width: none; gap: 48px; padding: 0 156px; box-sizing: border-box; }
+  #clutter .an-p:first-child { width: 220px; }
+  #clutter .an-p:last-child { width: 320px; }
+  #clutter .an-multi .an-box { max-width: 140px; transform: translateY(-8px); }
+  #clutter .an-box b { margin-top: 0; font-size: 14px; }
+  #clutter .an-box i.an-tag { margin-bottom: 4px; }
+  /* the before labels sit close together here: the numbers go, the words stay */
+  #clutter .an-box > i:not(.an-tag) { display: none; }
+}
+
+/* Fix 2 and Fix 3 read like Fix 1: text on top, Before and After side by side,
+   Before's labels on its left, After's on its right */
+@media (min-width: 901px) {
+  :is(#views, #pending) .an-multi { display: flex; justify-content: center; align-items: flex-start; gap: clamp(100px, 10vw, 140px); }
+  :is(#views, #pending) .an-multi .an-p { padding: 0; flex: none; width: clamp(300px, 30vw, 440px); }
+  :is(#views, #pending) .an-multi .an-p + .an-p { margin-top: 0; }
+  :is(#views, #pending) .an-multi .an-box { max-width: 150px; }
+}
+
+
+/* one-screenshot diagrams on laptop widths: the legend sits beside the screenshot, not under it,
+   so the section still fits one screen and the heading never slides under the top bar */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .s-stacked .anat:not(.an-multi) { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: center;
+    max-width: min(1040px, calc((100vh - 380px) * 1.65 + 272px)); }
+  .s-stacked .anat:not(.an-multi) .an-leg { margin: 0; }
+  .s-stacked .anat:not(.an-multi) figcaption { grid-column: 1; margin-top: 0; }
+  /* the old page is a taller picture, and its ticket count shares the screen */
+  #problem .anat { max-width: calc((100vh - 470px) * 1.3 + 272px); }
+}
+
+/* Fix 4 on short screens: the cards shrink so the table and the tester note stay on screen */
+@media (max-height: 860px) and (min-width: 901px) {
+  #media .sx-shot { width: fit-content; max-width: 100%; margin-right: auto; }
+  #media .sx-shot .m { width: auto; max-width: 100%; max-height: calc(100vh - 530px); }
+}
+
+/* Dec 20: the findings list is the message, so its heading steps back to subtitle size */
+#findings .txt h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
+
+/* Dec 20: the research board sits straight on the page, no plate or caption, and takes the wider column */
+#sources .split { grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); gap: clamp(28px, 4.5vw, 72px); }
+@media (max-width: 900px) { #sources .split { grid-template-columns: 1fr; } }
+
+/* Dec 20: where the labels fold into a legend under the picture, the dots carry numbers so each line
+   below points back to its spot. On wide screens the dots stay small and plain. */
+.an-dot b em { display: none; }
+.an-leg li > i.an-n { flex: none; min-width: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--bg);
+  font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; align-self: flex-start; }
+@media (max-width: 1180px) {
+  .anat:not(.an-multi) .an-dot b { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .anat:not(.an-multi) .an-dot b em { display: block; font-style: normal; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; color: var(--bg); }
+}
+@media (max-width: 900px) {
+  .an-dot b { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .an-dot b em { display: block; font-style: normal; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; color: var(--bg); }
+}
+
+/* Dec 20: the findings badges travel to the old page's labels; the label waits, unwritten, until its badge lands */
+.fly-tag.fly-pain { font-size: 14px; font-weight: 500; padding: 4px 10px; border: 1px solid var(--ink); background: transparent; color: var(--ink); line-height: 16px; }
+.an-tag.fly-wait { color: transparent !important; }
+
+/* the label's own words fade back in as its badge lands, instead of popping */
+.an-box i.an-tag { transition: color 240ms var(--ease-out); }
+
+
+/* Every photo is a subsection of Pain point 4, not a fifth pain point: a smaller title on the display scale,
+   and the eyebrow names its parent first, then "A closer look" */
+#photos .txt h2 { font-size: clamp(28px, 2.23vw, 32px); }
+#photos .kick .sub-of::after { content: "›"; margin: 0 .5em; }
+
+/* each fix opens on its pain point, named bigger than a normal eyebrow, so the reader knows which one this is */
+:is(#clutter, #views, #pending, #media) .txt .kick { font-size: 20px; font-weight: 500; color: var(--ink); letter-spacing: -.01em; margin-bottom: 16px; }
+
+/* ---------- the four pain points: one layout, image first ----------
+   a short title and a two-line intro, then Before and After as the main thing,
+   then the hypothesis and its result as one quiet line under the images */
+@media (min-width: 901px) {
+  :is(#clutter, #views, #pending, #media) .inner { display: flex; flex-direction: column; }
+  :is(#clutter, #views, #pending, #media) .txt.narrow { display: contents; }
+  :is(#clutter, #views, #pending, #media) .txt > .kick { order: 1; }
+  :is(#clutter, #views, #pending, #media) .txt > h2 { order: 2; font-size: clamp(28px, 2.23vw, 32px); max-width: 880px; }
+  :is(#clutter, #views, #pending, #media) .txt > p { order: 3; max-width: 640px; margin-top: 10px; }
+  :is(#clutter, #views, #pending, #media) .vis { order: 4; margin-top: clamp(24px, 3.4vh, 40px); }
+  :is(#clutter, #views, #pending, #media) .txt > .list { order: 5; }
+}
+:is(#clutter, #views, #pending, #media) .list.card { margin: clamp(24px, 3.4vh, 40px) auto 0; width: 100%; max-width: 1040px; padding: 16px 0 0; border: 0; border-top: 1px dashed var(--mod-rule); border-radius: 0; background: none; box-shadow: none; }
+:is(#clutter, #views, #pending, #media) .list.card .list-t { display: none !important; }
+:is(#clutter, #views, #pending, #media) .list.card ol { margin: 0; padding: 0; }
+:is(#clutter, #views, #pending, #media) .list.card li > div { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); }
+:is(#clutter, #views, #pending, #media) .list.card b,
+:is(#clutter, #views, #pending, #media) .list.card li p { margin: 0; font-size: 16px; line-height: 1.45; font-weight: 400; color: var(--ink); letter-spacing: 0; }
+:is(#clutter, #views, #pending, #media) .list.card b::before,
+:is(#clutter, #views, #pending, #media) .list.card li p::before { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 500; color: var(--mute); }
+:is(#clutter, #views, #pending, #media) .list.card b::before { content: "Hypothesis"; }
+:is(#clutter, #views, #pending, #media) .list.card li p::before { content: "Result"; }
+@media (max-width: 900px) {
+  :is(#clutter, #views, #pending, #media) .list.card li > div { grid-template-columns: 1fr; gap: 16px; }
+}
+/* pain point 4: the two cards stay a size that leaves room for the table and the hypothesis on one screen */
+@media (min-width: 901px) {
+  #media .sx-shot { width: min(100%, 360px); margin: 0 auto 0 0; }
+  #media .sx-v, #media .sx-rl { padding-top: 10px; padding-bottom: 10px; }
+  #media .vis, #media .txt > .list { margin-top: 20px; }
+}
+
+/* pain point 4's table reads like the other pain points: the label above each card, cards top-aligned,
+   and every value in the same type, before and after */
+#media .sx-c { justify-content: flex-start; }
+#media .sx-c figcaption { order: -1; margin: 0 0 8px; }
+#media .sx-c figcaption b { margin-top: 2px; font-size: 16px; color: var(--ink); }
+#media .sx-v, #media .sx-v.is-before { color: var(--ink); }
+
+/* the hypothesis lines up under Before, the result under After */
+#clutter { --w1: clamp(240px, 23vw, 330px); --w2: clamp(340px, 33vw, 480px); --g: clamp(140px, 14vw, 200px); }
+:is(#views, #pending) { --w1: clamp(300px, 30vw, 440px); --w2: var(--w1); --g: clamp(100px, 10vw, 140px); }
+@media (min-width: 901px) and (max-width: 1279px) { #clutter { --w1: 220px; --w2: 320px; --g: 48px; } }
+@media (min-width: 901px) {
+  :is(#clutter, #views, #pending) .list.card { max-width: none; width: calc(var(--w1) + var(--g) + var(--w2)); }
+  :is(#clutter, #views, #pending) .list.card li > div { grid-template-columns: var(--w1) var(--w2); column-gap: var(--g); }
+  #media .list.card { max-width: 1240px; }
+  #media .list.card li > div { grid-template-columns: 1fr 1fr; column-gap: clamp(16px, 2vw, 28px); margin-left: calc(128px + clamp(16px, 2vw, 28px)); }
+}
+
+/* testing results: a compact table, the notes column no wider than it needs */
+@media (min-width: 901px) {
+  #tested .ax-dots { grid-template-columns: minmax(160px, 1fr) repeat(3, auto) minmax(200px, 1fr); max-width: 1000px; margin: 0; }
+}
+
+/* testing method: short steps under the intro */
+#method .bullets { margin: 16px 0 0; padding: 0; list-style: none; max-width: 440px; }
+#method .bullets li { position: relative; padding: 8px 0 8px 20px; font-size: 18px; line-height: 1.4; border-top: 1px dashed var(--mod-rule); }
+#method .bullets li:first-child { border-top: 0; }
+#method .bullets li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+
+/* testing results: one lettered column per brand, wider level columns */
+#tested .ax-dots { grid-template-columns: minmax(160px, 1fr) repeat(3, auto) minmax(220px, 1.1fr); column-gap: clamp(32px, 4vw, 56px); max-width: 1120px; }
+#tested .ax-dg { gap: 10px; }
+#tested .ax-dots i { width: 12px; height: 12px; }
+#tested .ax-who { display: flex; gap: 10px; margin-top: 6px; }
+#tested .ax-who i { width: 12px; height: auto; border-radius: 0; background: none; box-shadow: none; font-style: normal; font-size: 12px; font-weight: 400; color: var(--mute); text-align: center; }
+#tested .ax-dh { align-self: end; }
+#tested .ax-dnh { padding-left: 16px; align-self: start; }
+
+/* fewer tickets: plain before -> after numbers, no bars */
+#result .im-lead { margin: 40px 0 0; font-size: 14px; font-weight: 500; color: var(--mute); }
+.im-pr { grid-template-columns: 1fr auto 104px; padding: 16px 0; }
+.im-p { display: flex; align-items: baseline; gap: 12px; font-variant-numeric: tabular-nums; }
+.im-pw { font-size: 24px; color: var(--mute); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.im-pa { font-size: 20px; color: var(--mute); }
+.im-pn { font-size: 32px; font-weight: 500; letter-spacing: -.02em; }
+.im-pr .im-rd { font-size: 14px; }
+@media (max-width: 900px) { .im-pr { grid-template-columns: 1fr 88px; } .im-pr .im-l { grid-column: 1 / -1; } }
+@media (max-width: 900px) {
+  #tested .ax-dots { grid-template-columns: minmax(80px, 1fr) repeat(3, auto); column-gap: 12px; }
+  #tested .ax-dg, #tested .ax-who { gap: 4px; }
+  #tested .ax-dots i, #tested .ax-who i { width: 8px; height: 8px; }
+  #tested .ax-who i { height: auto; font-size: 10px; }
+  #tested .ax-dnh { display: none; }
+}
+
+/* ===== phones: everything fits the screen, nothing scrolls sideways ===== */
+@media (max-width: 900px) {
+  /* states tables: the columns fill the width, each row's label sits above its values */
+  .sx { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 12px; overflow: visible; }
+  .sx-h { display: none; }
+  .sx-rl { grid-column: 1 / -1; border-top: 1px dashed var(--mod-rule); padding: 12px 0 0; min-height: 0; font-size: 14px; color: var(--mute); }
+  .sx-v { border-top: 0; padding: 4px 0 12px; font-size: 14px; align-items: flex-start; }
+  .sx-c figcaption b { font-size: 16px; }
+  #photos .sx-shot { width: 100%; border-radius: 12px; }
+  /* findings: the pain point tag goes under its title */
+  .ax-fd li { grid-template-columns: 32px 1fr; row-gap: 4px; }
+  .ax-fd li > em { grid-column: 2; justify-self: start; }
+  .ax-fd em:empty { display: none; }
+  /* the time scale under the bars is noise on a phone */
+  .im-sc { display: none; }
+}
+
+/* ============================================================================================
+   Dec 20 — type consistency pass (Apple: hierarchy from size + weight + leading as one set;
+   tracking tightens as size grows; every value on the even display scale).
+   Levels used on this case study:
+     Section title   48 / 600 / 1.05 / -.035em   (h2 in every chapter section)
+     Subsection title 32 / 600 / 1.1  / -.025em   (the four pain points, each photo, findings)
+     Eyebrow         14 / 400 / gray            (one style, every section)
+     Item title      24 / 500 / 1.15 / -.02em    (Saw it, Understood it…)
+     Body            18 / 400 / 1.6             Small body 16 / 400 / 1.6    Labels 14 / 500
+     Big number      96 (now) / 56 (was)
+   ============================================================================================ */
+
+/* the pain points keep their own label: 20px, weight 500, black. It names which pain point we're on and carries the story from one to the next */
+
+/* one subsection size: the pain points, the per-photo step and the findings heading were 32, 32 and 28 */
+:is(#clutter, #views, #pending, #media, #photos, #findings) .txt h2 { font-size: 32px !important; line-height: 1.1 !important; letter-spacing: -.025em !important; }
+@media (max-width: 900px) { :is(#clutter, #views, #pending, #media, #photos, #findings) .txt h2 { font-size: 28px !important; } }
+
+/* item titles and the test task sit exactly on the scale */
+.ax-l > b { font-size: 24px; }
+.ax-task { font-size: 20px; }
+@media (max-width: 900px) { .ax-l > b { font-size: 20px; } .ax-task { font-size: 18px; } }
+
+/* the method list reads as body: same leading as every other paragraph */
+#method li { line-height: 1.6; }
+
+/* hypothesis / result blocks under each pain point: small body with the same 1.6 leading */
+:is(#clutter, #views, #pending, #media) .list p, :is(#clutter, #views, #pending, #media) .list b { line-height: 1.6 !important; }
+
+/* impact numbers on the even scale: 96 for the new value, 56 for the old one */
+@media (min-width: 901px) {
+  .im-now { font-size: clamp(64px, min(6.67vw, 11vh), 96px); }
+  .im-was { font-size: clamp(40px, 6.3vh, 56px); }
+}
+/* Dec 20: no dark dashed rule down the left of the "Added / Cut" notes */
+.ax-dn { border-left: 0 !important; padding-left: 0 !important; }
+/* the testing headline reads as two sentences, one per line, on a desktop */
+#tested .txt.narrow { max-width: 1040px !important; }
+#tested .txt h2 { max-width: 1040px !important; }
+@media (max-width: 900px) { #tested .txt h2 br.br-d { display: none; } }
+
+/* Dec 20 — annotations on screenshots are barely there: a faint hairline outline with no fill and no ring,
+   faint leader lines, and a small soft dot. They point without darkening the screenshot under them. */
+.an-rect, .sx-mk {
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent) !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.an-rect.an-can, .an-rect.an-flat { border-color: color-mix(in srgb, var(--ink) 10%, transparent) !important; }
+.an-svg polyline { stroke: color-mix(in srgb, var(--ink) 20%, transparent) !important; }
+.an-dot b {
+  background: color-mix(in srgb, var(--ink) 40%, transparent) !important;
+  box-shadow: 0 0 0 2px #fff !important;
+}
+/* where the dot carries a number (smaller screens), it stays readable but soft */
+.an-dot b em { color: #fff; }
+
+/* Dec 20: the hero screenshot's shadow is light and short, so it fades out well before anything below it */
+#top .cpk-solo .cpk-desk { box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 24px 48px -32px rgba(0, 0, 0, .16) !important; }
+
+/* Dec 20: screenshots are pointed at, never marked up. No outlined or tinted areas anywhere on this
+   case study: only a dot on the spot and a thin line out to its label. */
+.an-rect, .sx-mk { display: none !important; }
+/* …except pain point 4 (text and media follow different rules), where the marked area IS the point:
+   a soft rounded hairline, no fill, no glow, so the screenshot keeps its own brightness */
+#media .an-rect, #media .sx-mk, #photos .an-rect, #photos .sx-mk {
+  display: block !important;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent) !important;
+  border-radius: 10px !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+/* Dec 20: leader lines are dotted (round dots, 4px apart) instead of solid */
+.an-svg polyline { stroke-dasharray: 0 4 !important; stroke-linecap: round !important; stroke-width: 1.5 !important; stroke: color-mix(in srgb, var(--ink) 35%, transparent) !important; }
+/* Dec 20: pain point 4's circles are dotted like the lines; the pointer dots are solid black again */
+#media .an-rect, #media .sx-mk, #photos .an-rect, #photos .sx-mk { border-style: dotted !important; border-width: 2px !important; border-color: color-mix(in srgb, var(--ink) 40%, transparent) !important; }
+.an-dot b { background: var(--ink) !important; box-shadow: 0 0 0 2px #fff !important; }
+/* Dec 20: the method's bullet list has no separators between items */
+#method .bullets li { border-top: 0 !important; border-bottom: 0 !important; }
+#method .bullets { border: 0 !important; }
+/* Dec 20: under each pain point, the hypothesis reads at the same weight as the result (400), in italic */
+:is(#clutter, #views, #pending, #media) .list li b { font-weight: 400 !important; font-style: italic !important; }
+
+/* Dec 20: nicer line breaks everywhere on this case study. "Pretty" wrapping avoids a lone word on the
+   last line of every paragraph, list item, label and caption (it inherits, so it reaches every text block);
+   titles keep "balance", which evens out their line lengths. */
+#case { text-wrap: pretty; }
+#case :is(h1, h2, h3, .kick, .statement) { text-wrap: balance; }
+/* the "Hypothesis" label above it stays upright; only the hypothesis itself is italic */
+:is(#clutter, #views, #pending, #media) .list li b::before { font-style: normal !important; }
+/* Dec 20: with no paragraph under "How I tested every fix", the list keeps a clear gap from the title */
+#method .txt h2 + .bullets { margin-top: 32px !important; }
+/* Dec 20: the short paragraph right under a section title is balanced (even line lengths, like the
+   title above it), and a bold figure never splits from its words */
+#case .txt > h2 + p { text-wrap: balance; }
+#case b.ink { white-space: nowrap; }
+
+/* ===== Dec 20: the two impact sections, simplified. Three sizes (the big number, 16px text, 12px
+   source and scale), two weights (500 for what matters, 400 for the rest), two colours (ink, grey).
+   No strikethroughs, no pill, no second big number: the title already says how much it changed. ===== */
+.im-hero p { margin-top: 16px !important; font-size: 16px !important; font-weight: 400 !important; color: var(--mute) !important; }
+.im-r .im-l b { font-size: 16px !important; font-weight: 400 !important; color: var(--ink); }
+#result .im-lead { margin: 48px 0 8px !important; font-size: 16px !important; font-weight: 500 !important; color: var(--ink) !important; }
+.im-r { border-top: 1px solid var(--mod-rule) !important; }
+/* the before → after pairs read as one plain line of figures */
+.im-p { gap: 8px !important; }
+.im-pw, .im-pa, .im-pn { font-size: 16px !important; letter-spacing: 0 !important; text-decoration: none !important; }
+.im-pw, .im-pa { font-weight: 400 !important; color: var(--mute) !important; }
+.im-pn { font-weight: 500 !important; color: var(--ink) !important; }
+.im-rd, .im-pr .im-rd { font-size: 16px !important; font-weight: 400 !important; color: var(--mute) !important; }
+.im-pr { grid-template-columns: 1fr auto 112px !important; padding: 16px 0 !important; }
+/* bar values at the same 16px as the rest; the old page's in grey, the new page's in ink */
+.im-b { font-size: 16px !important; }
+.im-b.was span { color: var(--mute); font-weight: 400; }
+.im-b.now span { color: var(--ink); font-weight: 500; }
+.im-r:not(.im-pr) { grid-template-columns: 176px 1fr 0 !important; }
+.im-ticks { padding-right: 72px !important; }
+.im-src { margin-top: 24px !important; }
+/* when the label sits above its bar, the bar takes the whole row */
+@media (max-width: 900px) { .im-r:not(.im-pr) { grid-template-columns: 1fr 0 !important; } }
+/* Dec 20: the strikethrough is back, kept clean: the old figure in grey at half the new one's size,
+   sitting on the same baseline, one thin line through it. No arrow, no pill. */
+.im-n { align-items: baseline !important; gap: 0 24px !important; }
+.im-was { font-size: clamp(32px, min(3.33vw, 5.5vh), 48px) !important; font-weight: 400 !important; letter-spacing: -.03em !important; color: var(--mute) !important; opacity: 1 !important; text-decoration: line-through !important; text-decoration-thickness: 2px !important; }
+/* the pairs below: the old count struck through too, same 16px */
+.im-pw { text-decoration: line-through !important; text-decoration-thickness: 1px !important; }
+
+/* ===== Dec 20: breathing room between a section's text and the visual under it. One gap, everywhere,
+   that grows with the screen's height (48px on short screens, up to 88px on tall ones). The
+   screenshots shrink by the same extra amount, so every section still fits on one screen. ===== */
+#case { --tv-gap: clamp(48px, 8vh, 88px); --tv-x: calc(var(--tv-gap) - 32px); }
+.slides #case .s-stacked:not(#clutter, #views, #pending, #media) > .inner > .vis.wide { margin-top: var(--tv-gap) !important; }
+.s-stacked .anat { max-width: calc(min(980px, (100vh - 410px - var(--tv-x)) * 1.65) + 440px); }
+@media (max-width: 1180px) {
+  .s-stacked .anat { max-width: min(980px, calc((100vh - 410px - var(--tv-x)) * 1.65)); }
+}
+@media (min-width: 1181px) {
+  #problem .anat { max-width: calc(min(1040px, (100vh - 435px - var(--tv-x)) * 1.3) + 440px); }
+  #problem .metric { max-width: min(900px, calc((100vh - 560px - var(--tv-x)) * 1.84)); }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .s-stacked .anat:not(.an-multi) { max-width: min(1040px, calc((100vh - 380px - var(--tv-x)) * 1.65 + 272px)); }
+  #problem .anat { max-width: calc((100vh - 470px - var(--tv-x)) * 1.3 + 272px); }
+}
+/* tablets and phones: every section stacks, so one 48px gap between the text and its visual */
+@media (max-width: 900px) {
+  #case > section > .inner:has(> .txt + .vis) { row-gap: 0 !important; }
+  #case > section > .inner > .txt + .vis { margin-top: 48px !important; }
+}
+
+/* ===== Dec 20: bigger pictures wherever the screen has room for them. Each one grows with the
+   screen's width and height, and stops where its section would no longer fit on one screen. ===== */
+@media (min-width: 901px) {
+  /* pain points 2 and 3: Before and After sit closer, and each screenshot is wider */
+  :is(#views, #pending) .an-multi { gap: clamp(64px, 6vw, 96px) !important; }
+  :is(#views, #pending) .an-multi .an-p { width: clamp(300px, min(calc((100vw - 500px) / 2), calc((100vh - 480px - var(--tv-x)) * 1.84)), 680px) !important; }
+  /* each photo, in its three states: the cards fill more of their column */
+  #photos .sx-shot { width: min(100%, clamp(232px, calc((100vh - 540px - var(--tv-x)) * .94), 340px)) !important; }
+  /* the PRs I sent: the stack uses its whole column */
+  .prs { max-width: 720px; height: min(66vh, 600px); }
+}
+/* the redesign: less text above it than the other annotated screenshots, so the page can be taller */
+@media (min-width: 1181px) {
+  #heard .anat { max-width: calc(min(980px, (100vh - 340px - var(--tv-x)) * 1.65) + 440px) !important; }
+}
+
+/* Dec 20: pain points 2 and 3: the pointing labels already say Before / After, so the screenshots
+   carry no title of their own */
+:is(#views, #pending) .an-pl { display: none !important; }
+
+/* ===== Dec 20 review fixes ===== */
+/* 2. findings 05 and 06: readable grey instead of fading the whole row (5.1:1 contrast). They stay
+   secondary: no pain-point tag, regular weight */
+.ax-fd:has(em.is-in) li:not(.pk) { opacity: 1 !important; }
+.ax-fd:has(em.is-in) li:not(.pk), .ax-fd:has(em.is-in) li:not(.pk) * { color: var(--mute) !important; font-weight: 400 !important; }
+/* 4. "Six pain points came up" is a main section title: same size as Research and the rest */
+#findings .txt h2 { font-size: clamp(32px, 3.6vw, 48px) !important; line-height: 1.05 !important; letter-spacing: -.035em !important; }
+/* 8. a word with a hyphen never splits across two lines */
+.nw { white-space: nowrap; }
+/* 9. one kind of line: every dashed hairline in the case study becomes a solid one, like the impact
+   rows. The dotted leader lines on screenshots and the persona arrows stay, they point, not divide */
+#case :is(.an-leg li, .ax-td, #sources .txt .trio > div, .ax-fd li, .sx-rl, .sx-v, #method .ax-l, .ax-df, .ax-dg, .ax-dn, .list.card) { border-top-style: solid !important; }
+#case :is(.ax-fd li:last-child, #method .ax-l:last-child) { border-bottom-style: solid !important; }
+/* 7. on tablets and phones each pain point shows its screenshots before its hypothesis and result,
+   the same order as on desktop */
+@media (max-width: 900px) {
+  :is(#clutter, #views, #pending, #media) .inner { display: flex !important; flex-direction: column; }
+  :is(#clutter, #views, #pending, #media) .txt.narrow { display: contents; }
+  :is(#clutter, #views, #pending, #media) .txt > .kick { order: 1; }
+  :is(#clutter, #views, #pending, #media) .txt > h2 { order: 2; }
+  :is(#clutter, #views, #pending, #media) .txt > p { order: 3; }
+  :is(#clutter, #views, #pending, #media) .vis { order: 4; }
+  :is(#clutter, #views, #pending, #media) .txt > .list { order: 5; margin-top: 40px !important; }
+}
+/* Dec 20: pain point 4. The screenshots are the point, so each one fills its whole column; the table
+   under them gets compact rows instead */
+@media (min-width: 901px) {
+  #media .sx-shot { width: 100% !important; max-width: none !important; margin: 0 !important; }
+  #media .sx-shot .m { width: 100% !important; max-width: none !important; max-height: none !important; height: auto !important; }
+  #media .sx-c { margin-bottom: 16px !important; }
+  #media .sx-v, #media .sx-rl { padding-top: 8px !important; padding-bottom: 8px !important; min-height: 0 !important; font-size: 14px !important; }
+}
+
+/* ===== Dec 20: the screenshots lead, the titles step back one notch =====
+   main section titles 48 → 40, pain point titles 32 → 28 (desktop). The space this frees goes to the images */
+#case .s .txt h2, #findings .txt h2 { font-size: clamp(28px, 2.8vw, 40px) !important; }
+@media (min-width: 901px) {
+  #case :is(#clutter, #views, #pending, #media, #photos) .txt h2 { font-size: 28px !important; }
+}
+@media (min-width: 901px) {
+  /* pain points 2 and 3: wider screenshots (the side labels keep their room) */
+  :is(#views, #pending) .an-multi { gap: 40px !important; }
+  :is(#views, #pending) .an-multi .an-p { width: clamp(300px, min(calc((100vw - 380px) / 2), calc((100vh - 440px - var(--tv-x)) * 1.84)), 720px) !important; }
+  /* pain point 4, each photo */
+  #photos .sx-shot { width: min(100%, clamp(232px, calc((100vh - 470px - var(--tv-x)) * .94), 400px)) !important; }
+}
+@media (min-width: 1181px) {
+  #heard .anat { max-width: calc(min(1040px, (100vh - 300px - var(--tv-x)) * 1.65) + 440px) !important; }
+}
+
+/* Dec 20: pain point 4 on big screens. The table (and the screenshots in it) grows past the page's
+   1240px column when the screen has the width and the height for it; the hypothesis follows its columns */
+@media (min-width: 1400px) and (min-height: 1000px) {
+  #media { --sxw: clamp(1240px, min(calc(100vw - 2 * var(--pad-x) - 80px), calc(184px + (100vh - 640px) * 2.72)), 1680px); }
+  #media .sx, #media .list.card { width: var(--sxw) !important; max-width: none !important; margin-left: calc((100% - var(--sxw)) / 2) !important; margin-right: 0 !important; }
+  #media .list.card li > div { column-gap: 28px !important; margin-left: calc(128px + 28px) !important; }
+  #media .sx { column-gap: 28px !important; }
+}
+/* phones: Before and After stack, each screenshot full width; each value says which side it belongs to */
+@media (max-width: 600px) {
+  #media .sx { grid-template-columns: 1fr !important; }
+  #media .sx-c { margin-bottom: 24px !important; }
+  #media .sx-shot { width: 100% !important; max-width: none !important; }
+  #media .sx-shot .m { width: 100% !important; max-height: none !important; }
+  #media .sx-v { padding: 2px 0 6px !important; }
+  #media .sx-v::before { content: "After · "; color: var(--mute); white-space: pre; }
+  #media .sx-v.is-before::before { content: "Before · "; }
+}
+
+/* ===== Dec 20: one paragraph width for the whole case study =====
+   Every body paragraph has the same width at any given screen size: 560px (about 60 characters at
+   18px) from 1440 up, a little less on smaller laptops, whether its section is stacked or side by side.
+   Side-by-side sections get a text column of that same width, with one gap. */
+#case { --measure: 560px; }
+@media (min-width: 901px) { #case { --measure: clamp(400px, 39vw, 560px); } }
+#case .s .txt > p:not(.ax-task), #case .s .txt.narrow p:not(.ax-task) { max-width: var(--measure) !important; }
+@media (min-width: 901px) {
+  .slides #case .s-split > .inner { grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr) !important; column-gap: clamp(48px, 6vw, 88px) !important; }
+}
+
+/* ===== Dec 20: every pain point slide starts at the same spot =====
+   No vertical centring: the eyebrow sits 40px under the top bar on all of them, so the eyebrow and the
+   title land in the same place slide after slide, and the screenshots get all the room below.
+   "Each photo" has no eyebrow: its title lands where the other titles do. */
+@media (min-width: 901px) {
+  .slides #case :is(#clutter, #views, #pending, #media, #photos) { align-items: flex-start !important; padding-top: 96px !important; }
+  .slides #case #photos { padding-top: calc(96px + var(--pp-kick, 48px)) !important; }
+}

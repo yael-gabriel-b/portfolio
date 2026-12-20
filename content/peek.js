@@ -24,7 +24,8 @@ window.CASE_STUDY = {
   homeLabel: 'Yael Gabriel',
   /* the top bar matches the homepage: same names, same places */
   nav: [
-    { label: 'Peek case study', href: '#top', cur: true },
+    { label: 'Peek', href: '#top', cur: true },
+    { label: '<span class="nl-x">Reviews </span>Moderation', href: 'moderation.html' },
     { label: 'Other cool stuff', href: 'other.html' },
     { label: 'CV', href: 'media/Yael-Gabriel-CV.pdf', blank: true }
   ],
@@ -141,7 +142,7 @@ window.CASE_STUDY = {
     },
 
     {
-      id: 'funnel', chapter: 'Growing Peek', layout: 'split', beats: 2, waits: { list: 1 },
+      id: 'funnel', chapter: 'Growing Peek', layout: 'split', beats: 2, autoplay: 1900, waits: { list: 1 },
       kick: 'Optimize the channel we had',
       title: 'I found the biggest drop at the invite: most shoppers never even entered the flow.<span class="t-next">So I A/B tested it.</span>',
       list: { title: 'Hypothesis', card: true, items: [
@@ -430,7 +431,10 @@ window.CASE_STUDY = {
       id: 'stands', chapter: 'The Peek brand', layout: 'statement',
       kick: 'Where Peek stands today',
       title: 'We unlocked growth through an existing channel.<span class="t-next">Now we’re discovering what makes Peek worth returning to, testing assumptions to learn <mark class="hl-y">what to kill and what to build</mark>.</span>',
-      footer: { kick: 'Next', title: 'Other cool stuff', text: 'Side projects in speculative, critical and interaction design.', href: 'other.html', label: 'Take a look' },
+      footer: [
+        { kick: 'Next', title: 'Reviews Moderation', href: 'moderation.html', label: 'Read it' },
+        { kick: 'Next', title: 'Other cool stuff', href: 'other.html', label: 'Take a look' }
+      ],
       contact: true
     },
 
