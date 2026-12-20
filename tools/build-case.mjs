@@ -11,16 +11,14 @@ const [, , SRC, OUT] = process.argv;
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(SRC, 'utf8'), ctx);
 // The homepage uses the same system: its content file is turned into the same kind of sections.
-// Project slides take their numbers and role straight from each case study's own cover.
-const caseCover = (file) => { const c = { window: {} }; vm.runInNewContext(fs.readFileSync(file, 'utf8'), c); return c.window.CASE_STUDY.sections.find((x) => x.layout === 'cover'); };
 const HOME = ctx.window.HOME;
 const C = HOME ? {
   title: 'Senior Product Designer', homeHref: '#top', homeLabel: 'Yael Gabriel', home: true,
   nav: [ { label: 'Peek', href: 'peek.html' }, { label: '<span class="nl-x">Reviews </span>Moderation', href: 'moderation.html' }, { label: HOME.other.title, href: HOME.other.href }, { label: 'CV', href: 'media/Yael-Gabriel-CV.pdf', blank: true } ],
+  // the original order: the hello and about, three things about me, then the selected work
   sections: [
-    { id: 'top', layout: 'home-cover' },
-    ...HOME.traits.filter((t) => t.kind === 'case').map((t, i) => ({ id: t.href.replace('.html', ''), layout: 'project', t, n: i, cover: caseCover(`content/${t.href.replace('.html', '.js')}`) })),
-    ...HOME.traits.filter((t) => t.kind !== 'case').map((t, i) => ({ id: `about-${i + 1}`, layout: 'trait', t, n: i })),
+    { id: 'top', layout: 'home-hero' },
+    { id: 'work', layout: 'home-work' },
     { id: 'stands', layout: 'statement', kick: 'Next', bare: true, footer: [ { kick: 'Next', title: HOME.other.title, href: HOME.other.href, label: 'Take a look' } ], contact: true }
   ]
 } : ctx.window.CASE_STUDY;
@@ -272,40 +270,28 @@ for (const s of C.sections) {
   const vis = s.visual && V[s.visual.type] ? V[s.visual.type](s.visual, s) : '';
   const src = '';
 
-  if (s.layout === 'home-cover') {
+  if (s.layout === 'home-hero') {
     const [hola, name] = HOME.hello.split('<br>');
+    const [prs, sys] = HOME.traits.filter((t) => t.kind !== 'case');
+    const ints = [['media/other/nomads-s2.webp', 'Nomads in the City'], ['media/other/spec-c1.webp', 'Speculative design'], ['media/other/gv-h1.webp', 'Green Valley']];
+    const tile = (cls, vis, t, d, href) => `<${href ? `a href="${href}"` : 'figure'} class="tile ${cls} rv" style="--i:${d}"><span class="tv">${vis}</span><span class="tc"><b>${t.title}</b><span>${t.text}</span></span></${href ? 'a' : 'figure'}>`;
+    frame({ id: s.id, cls: 'hm hero', body: `<div class="inner">
+      <div class="me"><h1 class="hello"><span class="hola rv">${hola.replace(/<[^>]+>/g, '')}</span><span class="rv" style="--i:1">${name}</span></h1>
+        <p class="lede rv" style="--i:2">${HOME.about}</p></div>
+      <p class="list-t rv" style="--i:3">${HOME.traitsLabel}</p>
+      <div class="tiles">
+        ${tile('t-prs', prs.images.filter((im) => !im.live).map((im) => media(im.src, im.alt)).join(''), prs, 3)}
+        ${tile('t-sys', `<video src="${sys.src}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(sys.alt)}"></video>`, { title: sys.title, text: sys.text }, 4).replace('</figure>', `<details class="explain"><summary>${sys.hint}</summary><p>${sys.explain}</p></details></figure>`)}
+        ${tile('t-int', ints.map(([src, alt]) => media(src, alt)).join(''), { title: 'I’m interdisciplinary', text: HOME.other.title }, 5, HOME.other.href)}
+      </div></div>` });
+    continue;
+  }
+
+  if (s.layout === 'home-work') {
     const work = HOME.traits.filter((t) => t.kind === 'case');
-    frame({ id: s.id, tl: C.title, tr: HOME.origin[HOME.origin.length - 1].place, cls: 'cover home', body: `<div class="inner">
-      <div class="stage"><p class="hola rv">${hola.replace(/<[^>]+>/g, '')}</p><h1 class="display">${name}</h1></div>
-      <div class="band"><p class="lede rv">${HOME.about}</p>
-        <div class="rv" style="--i:1"><p class="fl">Selected work</p><ul class="ruled">${work.map((t) => `<li><a href="#${t.href.replace('.html', '')}"><span>${t.name}</span><span class="d">${t.kick}</span></a></li>`).join('')}</ul></div>
-        <div class="rv" style="--i:2"><p class="fl">${HOME.aboutLabel}</p><ul class="ruled">${HOME.origin.map((o) => `<li><span class="d">${o.k}</span><span>${o.place}</span></li>`).join('')}</ul></div></div></div>` });
-    continue;
-  }
-
-  if (s.layout === 'project') {
-    const t = s.t, cv = s.cover;
-    const stats = cv.facts.flatMap((f) => f.stats || []);
-    const role = cv.facts.find((f) => f.text);
-    // Peek shows the same desk-and-phones set as its own cover; Moderation its desktop page
-    const visual = t.video
-      ? `<div class="rv" style="--i:1">${V.pk({ alt: cv.visual.alt })}</div>`
-      : `<figure class="wide rv" style="--i:1">${screen(t.desk.src, t.desk.alt)}</figure>`;
-    frame({ id: s.id, tl: 'Selected work', tr: t.kick, cls: 'project', body: `<div class="inner split"><div class="txt">
-      <h2 class="display-s rv">${t.name}</h2>
-      <p class="lede rv" style="--i:1">${t.line}</p>
-      <div class="pstats rv" style="--i:2">${stats.map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>
-      ${role ? `<div class="prole rv" style="--i:3"><p class="fl">${role.label}</p><p class="d">${role.text}</p></div>` : ''}
-      <a class="go big rv" style="--i:4" href="${t.href}">${t.cta}</a></div>
-      <div class="vis">${visual}</div></div>` });
-    continue;
-  }
-
-  if (s.layout === 'trait') {
-    const t = s.t;
-    const visual = t.kind === 'prs' ? V.prs({ items: t.images }) : `<figure class="wide rv" style="--i:1">${screen(t.src, t.alt)}</figure>`;
-    const more = t.explain ? `<details class="explain rv" style="--i:2"><summary>${t.hint}</summary><p>${t.explain}</p></details>` : '';
-    frame({ id: s.id, tl: HOME.traitsLabel, tr: '', cls: 'trait', body: `<div class="inner split"><div class="txt"><h2 class="title rv">${t.title}</h2><div class="copy rv" style="--i:1"><p>${t.text}</p></div>${more}</div><div class="vis">${visual}</div></div>` });
+    frame({ id: s.id, cls: 'hm work', body: `<div class="inner"><p class="list-t rv">Selected work</p><div class="cards">${work.map((t, i) => `<a class="wcard rv" style="--i:${i + 1}" href="${t.href}">
+        <span class="wimg">${media(t.desk.src, t.desk.alt)}</span>
+        <span class="wtxt"><span class="lab">${t.kick}</span><b>${t.name}</b><span class="d">${t.line}</span><span class="go">${t.cta}</span></span></a>`).join('')}</div></div>` });
     continue;
   }
 
