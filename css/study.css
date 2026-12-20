@@ -582,16 +582,17 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 /* ============ HOMEPAGE: the original order and hierarchy, in the case-study type and spacing ============ */
 .frame.hm { min-height: 0; align-items: start; }
 .hm .corner { display: none; }
-.hm.hero { padding-top: 112px; padding-bottom: var(--s5); }
+.hm.hero { padding-top: 104px; padding-bottom: 0; }
 .hm .inner { max-width: var(--max); margin: 0 auto; width: 100%; }
-.hm .me { max-width: 760px; }
+/* the hello on the left, the about line beside it: one band, so the work shows on the first screen */
+.hm .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: end; }
 .hello { display: grid; justify-items: start; font-size: clamp(56px, 6.4vw, 96px); font-weight: 500; line-height: .92; letter-spacing: -.055em; }
 .hello .hola { font-family: var(--f-hand); font-weight: 400; font-size: .5em; letter-spacing: 0; line-height: 1; margin: 0 0 .06em .04em; transform: rotate(-4deg); }
-.hm .me .lede { margin-top: var(--s4); font-size: var(--lead); line-height: 1.35; letter-spacing: -.015em; max-width: 30em; }
+.hm .me .lede { margin: 0 0 .3em; font-size: var(--lead); line-height: 1.35; letter-spacing: -.015em; max-width: 30em; }
 .hm.hero .list-t { margin-top: var(--s6); margin-bottom: var(--s3); }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
 .tile { display: grid; align-content: start; gap: var(--s3); margin: 0; text-decoration: none; color: inherit; }
-.tile .tv { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: var(--card); }
+.tile .tv { position: relative; display: block; aspect-ratio: 16 / 8.5; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: var(--card); }
 .tile .tc { display: grid; gap: 2px; font-size: var(--small); line-height: 1.45; }
 .tile .tc b { font-weight: 500; }
 .tile .tc > span { color: var(--mute); }
@@ -607,8 +608,9 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 @media (hover: hover) and (pointer: fine) { .t-int:hover .tc > span { color: var(--ink); text-decoration-color: var(--ink); } .t-int:hover .tv img:nth-child(1) { transform: translateX(-6px); } .t-int:hover .tv img:nth-child(3) { transform: translateX(6px); } }
 .hm .explain { margin-top: -4px; }
 /* selected work: two cards side by side */
-.hm.work { padding-top: var(--s6); padding-bottom: var(--s6); }
-.hm.work .list-t { margin-bottom: var(--s3); }
+.hm.work { padding-top: var(--s5); padding-bottom: var(--s6); }
+/* the work is the main thing: its heading reads as a heading, not a small label */
+.hm.work .list-t { margin-bottom: var(--s4); font-size: var(--lead); font-weight: 500; color: var(--ink); letter-spacing: -.015em; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
 .wcard { display: grid; gap: var(--s4); text-decoration: none; color: inherit; }
 .wimg { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; box-shadow: var(--card); background: #fff; }
@@ -626,6 +628,7 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 
 @media (max-width: 960px) {
   /* phones: the three things swipe sideways instead of stacking, so the work comes sooner */
+  .hm .me { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   .tiles { display: flex; gap: var(--s3); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad-x) * -1); padding: 4px var(--pad-x) 12px; scrollbar-width: none; }
   .tiles::-webkit-scrollbar { display: none; }
   .tile { flex: 0 0 72%; scroll-snap-align: start; }
