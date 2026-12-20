@@ -801,3 +801,24 @@
 .sx.sx-norows .sx-c { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
 .sx.sx-norows .sx-c > .sx-shot { align-self: start; }
 #case #media .list.card li > div { margin-left: 0 !important; }
+
+/* Dec 20: where the labels fold into a legend (laptops and phones), every line keeps one left edge:
+   the number, then the tag on top and its text under it, so tags of different lengths never push
+   the text sideways. Wide screens keep the labels on the picture and never show this list. */
+@media (max-width: 1180px) {
+  .an-leg li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: start; }
+  .an-leg li > i.an-n { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  .an-leg li > i.an-tag { grid-column: 2; grid-row: 1; font-size: 14px !important; line-height: 20px; }
+  .an-leg li > span { grid-column: 2; grid-row: 2; }
+  .an-leg li > i.an-n + span { grid-row: 1; }
+}
+
+/* Dec 20: on phones, lists group by spacing, not rules. A rule stays only where it marks a real
+   break (the intro facts, the chart rows). */
+@media (max-width: 900px) {
+  #case :is(.an-leg li, .ax-fd li, .ax-fd li:last-child, #sources .txt .trio > div, .sx-rl, #method .ax-l, #method .ax-l:last-child) { border-top: 0 !important; border-bottom: 0 !important; }
+  .an-leg li { padding: 8px 0; }
+  .an-leg li:first-child { padding-top: 0; }
+  .ax-fd li { padding: 10px 0; }
+  #case #method .ax-l { padding-top: 12px; padding-bottom: 12px; }
+}
