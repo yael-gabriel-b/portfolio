@@ -579,7 +579,48 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 }
 
 /* ---------- tablet ---------- */
+/* ============ HOMEPAGE: the same frames, type and motion as the case studies ============ */
+/* cover: a big hello, the name set huge, the about line and two ruled lists in the band */
+.cover.home .stage { --word: min(19vw, 30svh); align-content: center; }
+.cover.home .stage > * { grid-area: auto; }
+.cover.home .hola { font-family: var(--f-hand); font-size: calc(var(--word) * .3); line-height: 1; margin-bottom: calc(var(--word) * -.02); transform: rotate(-4deg); }
+.cover.home .band { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+.ruled { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ruled li { border-bottom: 1px solid var(--line); }
+.ruled li, .ruled a { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: 10px 0; font-size: var(--small); }
+.ruled a { width: 100%; padding: 0; text-decoration: none; transition: color var(--d-fast) var(--ease); }
+.ruled .d { color: var(--mute); font-size: var(--meta); text-align: right; }
+@media (hover: hover) and (pointer: fine) { .ruled a:hover span:first-child { text-decoration: underline; text-underline-offset: 4px; } }
+/* project slides: the name, one line, the numbers, the role, one link; the product large on the right */
+.project .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s7); align-items: center; }
+.display-s { font-size: clamp(48px, 5.2vw, 80px); font-weight: 500; line-height: .95; letter-spacing: -.05em; }
+.project .lede { margin-top: var(--s4); font-size: var(--body); line-height: 1.5; max-width: 26em; }
+.pstats { margin-top: var(--s6); display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s4) var(--s3); align-items: center; }
+.pstats .stat { display: contents; }
+.pstats .stat b { margin: 0; font-size: var(--num); font-weight: 500; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+.pstats .stat > span { font-size: var(--small); color: var(--mute); line-height: 1.35; max-width: 18em; }
+.prole { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); max-width: 30em; }
+.prole .fl { font-size: var(--small); font-weight: 500; margin-bottom: 4px; }
+.prole .d { font-size: var(--small); line-height: 1.5; color: var(--mute); }
+.go.big { display: inline-block; margin-top: var(--s5); font-size: var(--small); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; transition: text-decoration-color var(--d-fast) var(--ease); }
+@media (hover: hover) and (pointer: fine) { .go.big:hover { text-decoration-color: var(--ink); } }
+.project .vis .wide .screen img { max-height: calc(100svh - 240px); width: auto; max-width: 100%; margin-left: auto; }
+/* Peek is a phone app: its slide shows the three phones, as large as the frame allows */
+.project .devices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); align-items: end; max-width: calc((100svh - 260px) * 1.38); margin-inline: auto; }
+.project .devices .screen { display: none; }
+.project .devices .phone { max-width: none; margin: 0; }
+/* about: one trait per frame */
+.trait .wide .screen video { width: 100%; display: block; }
+.explain { margin-top: var(--s4); font-size: var(--small); }
+.explain summary { cursor: pointer; color: var(--mute); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; list-style: none; width: max-content; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain[open] summary { color: var(--ink); }
+.explain p { margin-top: var(--s2); line-height: 1.5; max-width: 30em; }
+
 @media (max-width: 960px) {
+  .cover.home .band { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .project .split { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .project .vis { order: -1; }
   :root { --title: 32px; --display: 88px; --phone-w: 100%; }
   .frame { min-height: 0; padding: 120px var(--pad-x) 96px; }
   .split, .split.pair, .stacked > .inner > .head { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }

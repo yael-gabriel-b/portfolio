@@ -5,28 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yael Gabriel · Senior Product Designer</title>
 <!-- When deploying: paste your Adobe Fonts kit link here for Neue Haas Grotesk -->
-<link rel="preload" href="fonts/yael-hand.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/home.css">
-<link rel="stylesheet" href="css/cover.css">
+<link rel="stylesheet" href="css/study.css">
 <script src="js/cv.js" defer></script>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<main id="home"></main>
-
-<!-- 1. content (edit this) -->
-<script src="content/home.js"></script>
-<!-- 2. builds the page from the content. Kept first and undeferred so the words and pictures are
-     on screen as early as possible. -->
-<script src="js/home.js"></script>
-<!-- 3. Dec 6: everything below is deferred, so it is fetched after the page has been drawn instead
-     of before. The globe alone is about 115 KB; it used to hold up the whole page, which on a slow
-     connection looked like nothing was loading. home.js now waits for each of these and picks up
-     when it lands. -->
-<script src="js/vendor/gsap.min.js" defer></script>
-<script src="js/vendor/cobe.min.js" defer></script>
-<script src="js/vendor/d3-array.min.js" defer></script>
-<script src="js/vendor/d3-geo.min.js" defer></script>
-<script src="js/vendor/land-110m.js" defer></script>
-<script src="js/earth.js" defer></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="#top">Yael Gabriel</a><nav aria-label="Main"><a href="peek.html">Peek</a><a href="moderation.html">Reviews Moderation</a><a class="hide-s" href="other.html">Other cool stuff</a><a class="hide-s" href="media/Yael-Gabriel-CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>
+<main id="main">
+<section class="frame cover home" id="top">
+  <p class="corner tl">Senior Product Designer</p>
+  <p class="corner tr">Tel Aviv</p>
+  <p class="corner br"></p>
+  <div class="inner">
+      <div class="stage"><p class="hola rv">Hola!</p><h1 class="display">I’m Yael</h1></div>
+      <div class="band"><p class="lede rv">I’m a product designer who loves figuring out what’s worth building. I ask questions, connect dots, and enjoy bringing ideas to life. I care deeply about what we end up creating.</p>
+        <div class="rv" style="--i:1"><p class="fl">Selected work</p><ul class="ruled"><li><a href="#peek"><span>Peek</span><span class="d">Product strategy + design</span></a></li><li><a href="#moderation"><span>Reviews Moderation</span><span class="d">Design + frontend</span></a></li></ul></div>
+        <div class="rv" style="--i:2"><p class="fl">About</p><ul class="ruled"><li><span class="d">Born</span><span>Venezuela</span></li><li><span class="d">Raised</span><span>Costa Rica</span></li><li><span class="d">Based</span><span>Tel Aviv</span></li></ul></div></div></div>
+</section>
+<section class="frame project" id="peek">
+  <p class="corner tl">Selected work</p>
+  <p class="corner tr">Product strategy + design</p>
+  <p class="corner br"></p>
+  <div class="inner split"><div class="txt">
+      <h2 class="display-s rv">Peek</h2>
+      <p class="lede rv" style="--i:1">Yotpo’s first B2C product: 56% more shoppers joining every day, and the product that could give them a reason to stay.</p>
+      <div class="pstats rv" style="--i:2"><div class="stat"><b>80K</b><span>Members in Peek today</span></div><div class="stat"><b>+56%</b><span>New members joining daily since my redesign</span></div></div>
+      <div class="prole rv" style="--i:3"><p class="fl">Growth</p><p class="d">Owned end to end, by me. I found where shoppers dropped off and redesigned the join page.</p></div>
+      <a class="go big rv" style="--i:4" href="peek.html">Read the case study</a></div>
+      <div class="vis"><div class="rv" style="--i:1"><div class="devices">
+  <div class="screen"><img src="media/home/desk-explore.webp" alt="" width="1800" height="989" loading="lazy" decoding="async"></div>
+  <div class="phone"><div class="shot"><video src="media/home/ph-looking.mp4" poster="media/home/ph-looking.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></div></div>
+  <div class="phone"><div class="shot"><img src="media/home/ph-found.webp" alt="" width="880" height="1905" loading="lazy" decoding="async"></div></div>
+  <div class="phone"><div class="shot"><img src="media/home/ph-review.webp" alt="" width="880" height="1905" loading="lazy" decoding="async"></div></div>
+  <span class="sr">Three Peek app screens: the Explore tab, looking for your next match, and a product ready to try and review</span>
+</div></div></div></div>
+</section>
+<section class="frame project" id="moderation">
+  <p class="corner tl">Selected work</p>
+  <p class="corner tr">Design + frontend</p>
+  <p class="corner br"></p>
+  <div class="inner split"><div class="txt">
+      <h2 class="display-s rv">Reviews Moderation</h2>
+      <p class="lede rv" style="--i:1">Yotpo Reviews’ most used page, redesigned so brands get to work in less than half the time, with 57% fewer support tickets.</p>
+      <div class="pstats rv" style="--i:2"><div class="stat"><b>−57%</b><span>Support tickets</span></div><div class="stat"><b>~6 → 2.6 min</b><span>Time to a first action on the page</span></div></div>
+      <div class="prole rv" style="--i:3"><p class="fl">My role</p><p class="d">Product designer, working with a PM and a dev lead. I owned the research, UX and UI, and built the frontend.</p></div>
+      <a class="go big rv" style="--i:4" href="moderation.html">Read the case study</a></div>
+      <div class="vis"><figure class="wide rv" style="--i:1"><div class="screen"><img src="media/mod/page-desk-published.webp" alt="The redesigned Manage Reviews page on desktop" width="1800" height="1119" loading="lazy" decoding="async"></div></figure></div></div>
+</section>
+<section class="frame trait" id="about-1">
+  <p class="corner tl">A few things about me</p>
+  <p class="corner tr"></p>
+  <p class="corner br"></p>
+  <div class="inner split"><div class="txt"><h2 class="title rv">I ship code</h2><div class="copy rv" style="--i:1"><p>My PRs for Reviews Moderation, Yotpo’s first project built design to code.</p></div></div><div class="vis"><div class="feed pile" role="img" aria-label="Slack message: sent a PR, link blurred; Slack message: sent a PR, link blurred; Slack message: sent a PR, link blurred; Slack message: sent a PR, link blurred; Slack message: sent a PR, link blurred; Slack message: sent a PR, link blurred; Slack message: AND WE’RE LIVE!!!! Good luck to us"><div class="msg" style="--i:0;--x:0%;--y:0%;--r:-2.2deg;z-index:1"><img src="media/mod/pr1.webp" alt="" loading="lazy" decoding="async"></div><div class="msg" style="--i:1;--x:14%;--y:13%;--r:1.6deg;z-index:2"><img src="media/mod/pr2.webp" alt="" loading="lazy" decoding="async"></div><div class="msg" style="--i:2;--x:3%;--y:26%;--r:-1.2deg;z-index:3"><img src="media/mod/pr3.webp" alt="" loading="lazy" decoding="async"></div><div class="msg" style="--i:3;--x:16%;--y:39%;--r:2.4deg;z-index:4"><img src="media/mod/pr4.webp" alt="" loading="lazy" decoding="async"></div><div class="msg" style="--i:4;--x:4%;--y:52%;--r:-1.8deg;z-index:5"><img src="media/mod/pr5.webp" alt="" loading="lazy" decoding="async"></div><div class="msg" style="--i:5;--x:18%;--y:65%;--r:1.4deg;z-index:6"><img src="media/mod/pr6.webp" alt="" loading="lazy" decoding="async"></div><div class="msg live" style="--i:6;--x:40%;--y:72%;--r:-2.6deg;z-index:7"><img src="media/home/pr12.webp" alt="" loading="lazy" decoding="async"></div></div></div></div>
+</section>
+<section class="frame trait" id="about-2">
+  <p class="corner tl">A few things about me</p>
+  <p class="corner tr"></p>
+  <p class="corner br"></p>
+  <div class="inner split"><div class="txt"><h2 class="title rv">I think in systems</h2><div class="copy rv" style="--i:1"><p>Yotpo’s billing page. Every product gets its own, built from the same blocks.</p></div><details class="explain rv" style="--i:2"><summary>What is this?</summary><p>Yotpo sells several products, and each one bills differently. Instead of designing a page per product, I designed the blocks once (plan, usage, payment). Every new product’s billing is assembled from them, not redesigned.</p></details></div><div class="vis"><figure class="wide rv" style="--i:1"><div class="screen"><video src="media/home/billing-modular.mp4" muted loop playsinline autoplay preload="metadata" aria-label="The modular billing page, moving between products"></video></div></figure></div></div>
+</section>
+<section class="frame stands bare" id="stands">
+  <p class="corner tl">Next</p>
+  <p class="corner tr">Senior Product Designer</p>
+  <p class="corner br"></p>
+  <div class="inner">
+      <a class="next rv" style="--i:1" href="other.html"><span class="lab">Next</span><span class="next-t">Other cool stuff</span><span class="go">Take a look</span></a>
+      <div class="foot rv" style="--i:2"><p class="contact"><span>Let’s talk</span><a href="tel:+972587870349">+972 58 787 0349</a><a href="mailto:yaelgabriel25@gmail.com">yaelgabriel25@gmail.com</a><a href="https://www.linkedin.com/in/yael-gabriel/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+</section>
+</main>
+<script src="js/study.js"></script>
 </body>
 </html>
