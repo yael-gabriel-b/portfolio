@@ -410,15 +410,21 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 /* cover: two-word titles get a smaller word, the screen stands in front of its lower half */
 .cover.long .stage { --word: min(8.4vw, 13svh); }
 .cover.long .display { white-space: nowrap; letter-spacing: -.055em; }
-.cover.long .stage { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; padding-bottom: 0; }
+.cover.long .inner { height: auto; min-height: max(560px, calc(100svh - 176px)); grid-template-rows: minmax(calc(13svh + 180px), 1fr) auto; }
+.cover.long .stage { grid-template-rows: auto minmax(240px, 1fr); align-content: stretch; padding-bottom: 0; }
 .cover.long .display { grid-area: 1 / 1; }
-.cover .devices.desk { grid-area: 2 / 1; display: block; height: calc(100% + var(--word) * .42); min-height: 220px; margin-top: calc(var(--word) * -.42); width: auto; max-width: min(820px, 60vw); }
-.cover .devices.desk .screen { height: 100%; }
+.cover .devices.desk { grid-area: 2 / 1; display: block; height: calc(100% + var(--word) * .16); margin-top: calc(var(--word) * -.16); width: auto; max-width: min(820px, 60vw); }
+.cover .devices.desk { position: relative; width: 100%; max-width: none; justify-self: stretch; }
+/* the screenshot fills the room it is given and never sets the cover's height */
+.cover .devices.desk .screen { position: absolute; top: 0; left: 50%; translate: -50% 0; height: 100%; width: auto; aspect-ratio: var(--ar); max-width: min(820px, 100%); }
+.cover .devices.desk .screen img { width: 100%; }
 .cover .devices.desk .screen img { height: 100%; width: auto; max-width: 100%; object-fit: cover; object-position: top left; }
 /* a number too long to sit beside its caption goes above it, for every number in that group */
 .cover .band .stats.long { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 .cover .band .stats.long .stat { display: block; }
 .cover .band .stats.long .stat b { margin-bottom: var(--s1); }
+.cover .band .stats.long .stat b { white-space: nowrap; }
+@media (min-width: 961px) { .cover .band:has(.stats.long) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.3fr); } }
 
 /* annotated screens: the screenshot fits the window, notes sit beside it */
 .anat.desk { --hmax: calc(100svh - 260px); display: flex; justify-content: center; align-items: flex-start; gap: var(--s7); padding: 0 220px; }
@@ -619,8 +625,9 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
   .an-p.desk .an-dot { display: none; }
   .sts { grid-template-columns: minmax(0, 1fr) !important; gap: var(--s6); max-width: none; }
   .sts .screen img { max-height: none; }
-  .cover .devices.desk { height: auto; max-width: 92vw; margin-top: calc(var(--word) * -.3); }
+  .cover .devices.desk { height: auto; max-width: 92vw; margin-top: calc(var(--word) * -.16); }
   .cover .devices.desk .screen img { height: auto; width: 100%; }
+  .cover .devices.desk .screen { position: static; translate: none; width: auto; height: auto; aspect-ratio: auto; max-width: none; }
   .feed { margin: 0; }
 }
 

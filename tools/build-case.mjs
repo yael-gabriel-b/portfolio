@@ -259,7 +259,7 @@ for (const s of C.sections) {
 
   if (s.layout === 'cover') {
     const facts = s.facts.map((f, i) => `<div class="rv" style="--i:${i + 2}"><p class="fl">${f.label}</p>${f.text ? `<p class="d">${f.text}</p>` : ''}${f.stats ? `<div class="stats${f.stats.some((st) => String(st.n).length > 6) ? ' long' : ''}">${f.stats.map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>` : ''}</div>`).join('');
-    const coverVis = s.visual && s.visual.frame === 'desk' ? `<div class="devices desk">${screen(s.visual.src, s.visual.alt)}</div>` : vis;
+    const coverVis = s.visual && s.visual.frame === 'desk' ? `<div class="devices desk" style="--ar:${ar(s.visual.src)}">${screen(s.visual.src, s.visual.alt)}</div>` : vis;
     frame({ id: s.id, tl: 'Intro', cls: `cover${s.title.length > 8 ? ' long' : ''}`, body: `<div class="inner">
       <div class="stage"><h1 class="display">${s.title}</h1>${coverVis}</div>
       <div class="band"><p class="lede rv">${s.lede}</p><div class="copy rv" style="--i:1">${paras(s.body)}</div>${facts}</div></div>` });
