@@ -171,16 +171,17 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .boxes.dim .box:not(.is-on) { opacity: .15; }
 
 /* ---------- cover: one screen ---------- */
-.cover { padding: 104px var(--pad-x) 72px; align-items: stretch; }
-.cover .inner { max-width: none; height: calc(100svh - 176px); min-height: 560px; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s5); }
-.cover .stage { --word: min(21vw, 25svh); min-height: 0; display: grid; justify-items: center; align-content: center; padding-bottom: 3svh; }
+.cover { padding: 104px var(--pad-x) 48px; align-items: stretch; }
+/* the cover is exactly one screen: the pictures take what is left, the words sit on its bottom edge */
+.cover .inner { max-width: none; height: calc(100svh - 152px); min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s4); }
+.cover .stage { --word: min(21vw, 22svh); min-height: 0; container-type: size; display: grid; justify-items: center; align-content: center; padding-bottom: 3svh; }
 .cover .display { grid-area: 1 / 1; font-size: var(--word); line-height: .8; letter-spacing: -.065em; }
-.cover .devices { grid-area: 1 / 1; position: relative; width: min(960px, 66vw, calc(100svh - 120px)); margin-top: calc(var(--word) * .74); }
+.cover .devices { grid-area: 1 / 1; position: relative; width: min(960px, 66vw, calc((100cqh - var(--word) * .74) / .33)); margin-top: calc(var(--word) * .74); }
 .cover .devices { display: grid; grid-template-columns: minmax(0, 3.2fr) repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
 .cover .devices .phone { max-width: none; margin: 0; }
 /* the cover's words sit in one band at the bottom, in two parts: what it is and my story on the left,
    my role and the numbers on the right. Both parts start on the same line and stay short. */
-.cover .band { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s7); text-align: left; align-items: start; max-width: var(--max); width: 100%; margin: 0 auto; }
+.cover .band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); text-align: left; align-items: start; max-width: var(--max); width: 100%; margin: 0 auto; }
 .cover .b-l { display: grid; gap: var(--s4); }
 .cover .lede { font-size: var(--lead); line-height: 1.3; letter-spacing: -.015em; max-width: 26em; }
 .cover .band .copy { max-width: 37em; }
@@ -418,8 +419,8 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 /* cover: two-word titles get a smaller word, the screen stands in front of its lower half */
 .cover.long .stage { --word: min(8.4vw, 13svh); }
 .cover.long .display { white-space: nowrap; letter-spacing: -.055em; }
-.cover.long .inner { height: auto; min-height: max(560px, calc(100svh - 176px)); grid-template-rows: minmax(calc(13svh + 180px), 1fr) auto; }
-.cover.long .stage { grid-template-rows: auto minmax(240px, 1fr); align-content: stretch; padding-bottom: 0; }
+.cover.long .inner { height: calc(100svh - 152px); min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+.cover.long .stage { container-type: normal; grid-template-rows: auto minmax(0, 1fr); align-content: stretch; padding-bottom: 0; }
 .cover.long .display { grid-area: 1 / 1; }
 .cover .devices.desk { grid-area: 2 / 1; display: block; height: calc(100% + var(--word) * .16); margin-top: calc(var(--word) * -.16); width: auto; max-width: min(820px, 60vw); }
 .cover .devices.desk { position: relative; width: 100%; max-width: none; justify-self: stretch; }
@@ -580,7 +581,7 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
   .corner.tl, .corner.tr { top: 80px; }
   .corner.bl, .corner.br { bottom: 28px; }
   .stacked > .inner > .head { margin-bottom: var(--s5); }
-  .cover { padding: 104px var(--pad-x) 72px; }
+  .cover { padding: 104px var(--pad-x) 48px; }
   .stands { padding: 136px var(--pad-x) 40px; }
 }
 
@@ -697,7 +698,9 @@ dialog.film figcaption span { color: var(--mute); }
   .opts { grid-template-columns: minmax(0, 1fr); row-gap: var(--s6); }
   .opt-img { width: 56%; max-width: 280px; margin: 0 auto; }
   .pairs .two { max-width: 440px; }
-  .cover .inner { height: auto; min-height: 0; }
+  .cover .inner, .cover.long .inner { height: auto; min-height: 0; }
+  .cover .stage { container-type: normal; }
+  .cover .devices { width: 78vw; }
   .cover .stage { --word: 30vw; padding-bottom: 14vw; }
   .cover .devices { width: 78vw; }
   .cover .band { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); }
