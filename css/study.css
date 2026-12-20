@@ -457,10 +457,13 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .tbl thead th { text-align: left; font-weight: 400; font-size: var(--meta); color: var(--mute); padding: 0 var(--s4) var(--s2) 0; }
 .tbl tbody th, .tbl tbody td { text-align: left; vertical-align: top; padding: var(--s3) var(--s4) var(--s3) 0; border-top: 1px solid var(--line); font-weight: 400; }
 .tbl tbody th { font-weight: 500; }
+.eyebrow { display: flex; gap: 12px; align-items: baseline; font-size: var(--small); line-height: 1.4; margin-bottom: var(--s3); }
+.eyebrow span:first-child { font-weight: 500; }
+.eyebrow span + span { color: var(--mute); padding-left: 12px; border-left: 1px solid var(--line); }
 .needs { font-size: var(--body); max-width: 900px; margin-inline: auto; }
 .needs col.arw { width: 64px; }
 .needs td.to { padding-right: 0; padding-left: 0; }
-.needs td.to svg { display: block; margin-top: .55em; fill: none; stroke: var(--line); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.needs td.to svg { display: block; margin-top: .55em; fill: none; stroke: var(--mute); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
 .needs td { color: var(--mute); }
 .needs td.ink { color: var(--ink); }
 

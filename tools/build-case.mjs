@@ -265,7 +265,10 @@ V.prs = (v) => `<div class="feed pile" role="img" aria-label="${esc(v.items.map(
 let chapterNo = 0;
 for (const s of C.sections) {
   const tr = s.chapter ? chapterShort(s.chapter) : (STAGE[s.id] && STAGE[s.id] !== s.kick ? STAGE[s.id] : (STAGE[s.id] === '' ? '' : C.title));
-  const title = (tag = 'h2') => `<${tag} class="title rv">${ui(s.title)}</${tag}>`;
+  // a pain point names itself right above its title; the corner then just says which part of the story this is
+  const pp = /^(Pain point \d+)\s*·\s*(.+)$/.exec(s.kick || s.dot || '');
+  const kickTl = pp ? 'Pain points' : s.kick;
+  const title = (tag = 'h2') => `${pp ? `<p class="eyebrow rv"><span>${pp[1]}</span><span>${pp[2]}</span></p>` : ''}<${tag} class="title rv">${ui(s.title)}</${tag}>`;
   const copy = s.body ? `<div class="copy rv" style="--i:1">${paras(s.body)}</div>` : '';
   const vis = s.visual && V[s.visual.type] ? V[s.visual.type](s.visual, s) : '';
   const src = '';
@@ -343,12 +346,12 @@ for (const s of C.sections) {
 
   if (s.visual?.type === 'compare' && !s.visual.items[0].zooms) {
     // before/after pairs: the shared skeleton, words left, screens right
-    frame({ id: s.id, tl: s.kick, tr, br: src, body: `<div class="inner split pair"><div class="txt">${title()}${copyHtml}${extra}</div><div class="vis">${vis}</div></div>` });
+    frame({ id: s.id, tl: kickTl, tr, br: src, body: `<div class="inner split pair"><div class="txt">${title()}${copyHtml}${extra}</div><div class="vis">${vis}</div></div>` });
   } else if (s.layout === 'split' && s.visual?.type !== 'compare') {
-    frame({ id: s.id, tl: s.kick, tr, br: src, body: `<div class="inner split"><div class="txt">${title()}${copyHtml}${extra}</div><div class="vis">${vis}</div></div>` });
+    frame({ id: s.id, tl: kickTl, tr, br: src, body: `<div class="inner split"><div class="txt">${title()}${copyHtml}${extra}</div><div class="vis">${vis}</div></div>` });
   } else {
     // stacked, steps, and the A/B compare: text on top, the visual full width below
-    frame({ id: s.id, tl: s.kick, tr, br: src, cls: 'stacked', body: `<div class="inner"><div class="head">${title()}${copyHtml}${extra}</div>${vis}</div>` });
+    frame({ id: s.id, tl: kickTl, tr, br: src, cls: 'stacked', body: `<div class="inner"><div class="head">${title()}${copyHtml}${extra}</div>${vis}</div>` });
   }
 }
 
