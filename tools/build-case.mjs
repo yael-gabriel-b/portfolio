@@ -19,7 +19,7 @@ const C = HOME ? {
   sections: [
     { id: 'top', layout: 'home-hero' },
     { id: 'work', layout: 'home-work' },
-    { id: 'stands', layout: 'statement', kick: 'Next', bare: true, footer: [ { kick: 'Next', title: HOME.other.title, href: HOME.other.href, label: 'Take a look' } ], contact: true }
+    { id: 'stands', layout: 'statement', kick: '', bare: true, footer: [], contact: true }
   ]
 } : ctx.window.CASE_STUDY;
 
@@ -274,11 +274,11 @@ for (const s of C.sections) {
     const [hola, name] = HOME.hello.split('<br>');
     const [prs, sys] = HOME.traits.filter((t) => t.kind !== 'case');
     const ints = [['media/other/nomads-s2.webp', 'Nomads in the City'], ['media/other/spec-c1.webp', 'Speculative design'], ['media/other/gv-h1.webp', 'Green Valley']];
-    const tile = (cls, vis, t, d, href) => `<${href ? `a href="${href}"` : 'figure'} class="tile ${cls} rv" style="--i:${d}"><span class="tv">${vis}</span><span class="tc"><b>${t.title}</b><span>${t.text}</span></span></${href ? 'a' : 'figure'}>`;
+    const tile = (cls, vis, t, d, href) => `<${href ? `a href="${href}"` : 'figure tabindex="0"'} class="tile ${cls} rv" style="--i:${d}"><span class="tv">${vis}</span><span class="tc"><b>${t.title}</b><span>${t.text}</span></span></${href ? 'a' : 'figure'}>`;
     frame({ id: s.id, cls: 'hm hero', body: `<div class="inner">
       <h1 class="hello"><span class="hola rv">${hola.replace(/<[^>]+>/g, '')}</span><span class="name rv" style="--i:1">${name}</span></h1>
       <div class="band"><p class="lede rv" style="--i:2">${HOME.about}</p>
-      <div class="things"><p class="list-t rv" style="--i:3">${HOME.traitsLabel}</p>
+      <div class="things" aria-label="${HOME.traitsLabel}">
       <div class="tiles">
         ${tile('t-prs', prs.images.filter((im) => !im.live).map((im) => media(im.src, im.alt)).join(''), prs, 3)}
         ${tile('t-sys', `<video src="${sys.src}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(sys.alt)}"></video>`, { title: sys.title, text: sys.text }, 4).replace('</figure>', `<details class="explain"><summary>${sys.hint}</summary><p>${sys.explain}</p></details></figure>`)}
@@ -316,7 +316,7 @@ for (const s of C.sections) {
   if (s.layout === 'statement') {
     const nx = s.footer[0];
     frame({ id: s.id, tl: s.kick || 'Next', tr, cls: `stands${s.bare ? ' bare' : ''}`, body: `<div class="inner">${s.title ? title() : ''}
-      <a class="next rv" style="--i:1" href="${nx.href}"><span class="lab">${nx.kick}</span><span class="next-t">${nx.title}</span><span class="go">${nx.label}</span></a>
+      ${nx ? `<a class="next rv" style="--i:1" href="${nx.href}"><span class="lab">${nx.kick}</span><span class="next-t">${nx.title}</span><span class="go">${nx.label}</span></a>` : ''}
       <div class="foot rv" style="--i:2">${s.contact ? `<p class="contact"><span>Let’s talk</span><a href="tel:+972587870349">+972 58 787 0349</a><a href="mailto:yaelgabriel25@gmail.com">yaelgabriel25@gmail.com</a><a href="https://www.linkedin.com/in/yael-gabriel/" target="_blank" rel="noopener">LinkedIn</a></p>` : ''}</div></div>` });
     continue;
   }

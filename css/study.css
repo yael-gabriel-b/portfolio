@@ -590,7 +590,7 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .hello { display: grid; justify-items: start; font-weight: 500; }
 .hello .name { font-size: min(14vw, 20svh); line-height: .8; letter-spacing: -.065em; margin-left: -.04em; white-space: nowrap; }
 .hello .hola { font-family: var(--f-hand); font-weight: 400; font-size: min(4vw, 6svh); letter-spacing: 0; line-height: 1; margin: 0 0 .1em .1em; transform: rotate(-4deg); }
-.hm .band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6); align-items: start; margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); }
+.hm .band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6); align-items: start; margin-top: var(--s6); }
 .hm .band .lede { font-size: var(--lead); line-height: 1.35; letter-spacing: -.015em; max-width: 22em; }
 .hm.hero .list-t { margin: 0 0 var(--s3); }
 /* the three things are small: a side note to the work, never its equal */
@@ -600,6 +600,12 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .tile .tc { display: grid; gap: 2px; font-size: var(--meta); line-height: 1.45; }
 .tile .tc b { font-weight: 500; }
 .tile .tc > span { color: var(--mute); }
+/* each thing shows its title; the line under it and "What is this?" appear on hover or focus. Space is kept, so nothing moves */
+@media (hover: hover) and (pointer: fine) {
+  .tile .tc > span, .tile .explain { opacity: 0; translate: 0 -4px; transition: opacity var(--d-fast) var(--ease), translate var(--d-fast) var(--ease); }
+  .tile:is(:hover, :focus-visible, :focus-within) .tc > span, .tile:is(:hover, :focus-visible, :focus-within) .explain, .tile .explain[open] { opacity: 1; translate: 0 0; }
+}
+.tile:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; border-radius: 10px; }
 /* the PRs: a small messy pile */
 .t-prs .tv img { position: absolute; width: 76%; left: calc(4% + var(--k) * 3%); top: calc(6% + var(--k) * 13%); rotate: var(--r); border-radius: 6px; box-shadow: 0 1px 2px rgba(10,10,10,.08), 0 4px 12px rgba(10,10,10,.06); }
 .t-prs .tv img:nth-child(1) { --k: 0; --r: -2deg; } .t-prs .tv img:nth-child(2) { --k: 1; --r: 1.5deg; } .t-prs .tv img:nth-child(3) { --k: 2; --r: -1deg; }
