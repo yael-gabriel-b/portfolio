@@ -34,7 +34,7 @@ window.CASE_STUDY = {
       lede: 'Yotpo Reviews’ most used page, redesigned so brands get to work in less than half the time.',
       body: [
         'Yotpo Reviews collects reviews for online stores, and this page is where each brand decides which ones go live. But the page buried that decision: it was cluttered, slow to set up, and unclear about what was published. Brands were slow to act, and support tickets piled up.',
-        '<strong class="sb">The goal: make deciding fast, without taking away control.</strong> After interviewing 30+ brands, I redesigned the page around that one decision and tested it with 5 brands. I also built its frontend, the first project on Yotpo’s new design system, and it ran as a closed beta with 24 brands before launch.'
+        '<strong class="sb">The goal: make deciding fast, without taking away control.</strong> After interviewing 30+ brands, I redesigned the page around that one decision and tested it with 5 brands. I also built its frontend, the first project on Yotpo’s new design system. It’s now live for every brand.'
       ],
       facts: [
         { label: 'My role', text: 'Product designer, working with a PM and a dev lead. I owned the research, UX and UI, and built the frontend.' },
@@ -48,7 +48,7 @@ window.CASE_STUDY = {
       id: 'anatomy', layout: 'stacked', dot: 'The page',
       kick: 'The page',
       title: 'Moderation is where brands decide which reviews go live on their store',
-      body: [ 'Every review lands on this page, and about 11,900 brands open it every month. They come for one main job: decide. A few side jobs support it.' ],
+      body: [ 'Every review lands on this page, and about <b class="ink">13K people</b> open it every month. They come for one main job: decide. A few side jobs support it.' ],
       /* the jobs to be done, on the page: the main job first, then what happens around it. x, y = the point; lx, ly = the label, in % of the screenshot */
       visual: { type: 'anatomy', src: 'media/mod/page-desk-published.webp', alt: 'The Manage Reviews page, with the jobs marked on it: the main job, getting to what is waiting (the Pending tabs) and deciding (the status on each card), and around it, finding reviews with saved Views and acting on them with reply, tag and share',
         items: [
@@ -207,8 +207,8 @@ window.CASE_STUDY = {
       ] },
       visual: { type: 'states',
         cols: [
-          { before: true, at: 0, tag: 'Before', label: 'A checkbox, no status', d: 'The text’s status sits at the bottom. Each photo only gets a checkbox.', src: 'media/mod/old-card-media.webp', alt: 'The old review card: three photos, each with a blue checkbox, and the review’s Published button at the very bottom of the card', marks: [ [6.1, 41.9, 3.1, 3.9], [20.6, 41.9, 3.1, 3.9], [6.1, 61.6, 3.1, 3.9], [5.7, 92.2, 15.2, 5.1] ],},
-          { at: 0, tag: 'After', label: 'Text published, one photo pending', d: 'The text’s status leads the card. Each photo shows its own, so one can wait while the rest go live.', src: 'media/mod/state-media-one-pending.webp', alt: 'The new review card: a Published status for the review at the top, and its media box marked Pending media moderation: the third photo selected, with publish and hide buttons on it, and three thumbnails, the first two with a check mark', marks: [ [3.7, 3.7, 10.8, 5.3], [75.3, 24.0, 14.5, 4.8], [78.2, 73.4, 8.9, 6.5] ],}
+          { before: true, at: 0, tag: 'Before', label: 'One status for the whole review', d: 'Photos only had a checkbox, so brands couldn’t tell which ones shoppers could see.', src: 'media/mod/old-card-media.webp', alt: 'The old review card: three photos, each with a blue checkbox, and the review’s Published button at the very bottom of the card', marks: [ [6.1, 41.9, 3.1, 3.9], [20.6, 41.9, 3.1, 3.9], [6.1, 61.6, 3.1, 3.9], [5.7, 92.2, 15.2, 5.1] ],},
+          { at: 0, tag: 'After', label: 'A status for the text, and one for each photo', d: 'Here the text is live, and the third photo still waits for a decision.', src: 'media/mod/state-media-one-pending.webp', alt: 'The new review card: a Published status for the review at the top, and its media box marked Pending media moderation: the third photo selected, with publish and hide buttons on it, and three thumbnails, the first two with a check mark', marks: [ [3.7, 3.7, 10.8, 5.3], [75.3, 24.0, 14.5, 4.8], [78.2, 73.4, 8.9, 6.5] ],}
         ] }
     },
     {
