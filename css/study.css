@@ -373,7 +373,12 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .road li.future .h3 { color: var(--mute); }
 
 /* ---------- name ---------- */
-.points { margin-top: var(--s5); }
+/* sources: one quiet line each, the label in a fixed column, so three sources take three short lines */
+.points { margin-top: var(--s5); display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s2) var(--s4); max-width: 34em; }
+.points li { display: contents; }
+.points li + li { margin-top: 0; }
+.points .h3 { font-size: var(--small); font-weight: 500; line-height: 1.5; letter-spacing: 0; }
+.points .d { font-size: var(--small); line-height: 1.5; color: var(--mute); margin: 0; }
 .trio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-items: start; }
 .trio .logo { background: var(--bg); border-radius: var(--r-panel); padding: var(--s4); box-shadow: var(--card); }
 .trio .screen { box-shadow: var(--card); background: var(--bg); border-radius: var(--r-panel); }
@@ -452,7 +457,10 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .tbl thead th { text-align: left; font-weight: 400; font-size: var(--meta); color: var(--mute); padding: 0 var(--s4) var(--s2) 0; }
 .tbl tbody th, .tbl tbody td { text-align: left; vertical-align: top; padding: var(--s3) var(--s4) var(--s3) 0; border-top: 1px solid var(--line); font-weight: 400; }
 .tbl tbody th { font-weight: 500; }
-.needs { font-size: var(--body); max-width: 900px; }
+.needs { font-size: var(--body); max-width: 900px; margin-inline: auto; }
+.needs col.arw { width: 64px; }
+.needs td.to { padding-right: 0; padding-left: 0; }
+.needs td.to svg { display: block; margin-top: .55em; fill: none; stroke: var(--line); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
 .needs td { color: var(--mute); }
 .needs td.ink { color: var(--ink); }
 

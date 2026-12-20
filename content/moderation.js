@@ -232,7 +232,7 @@ window.CASE_STUDY = {
       title: 'How I tested every fix',
       bullets: [ '5 brands used the page as they normally would', 'Each feature was one task, scored on its own', 'Every task scored on three levels', 'Then a closed beta with 24 brands' ],
       task: '“Go through today’s reviews as you normally would, until you feel your work is done.”',
-      visual: { type: 'levels', title: 'Usability testing framework',
+      visual: { type: 'levels',
         items: [
           { at: 0, t: 'Saw it', q: 'Did they notice it, without being told?' },
           { at: 1, t: 'Understood it', q: 'Could they say what it means?' },

@@ -221,8 +221,8 @@ V.anatomy = (v, s) => {
   return v.panels ? `<div class="anat desk two${wide ? ' even' : ''}">${v.panels.map((p, k) => annot(p, '', under(s, k))).join('')}</div>` : `<div class="anat desk">${annot(v, 'solo')}</div>`;
 };
 
-V.needs = (v) => `<table class="tbl needs rv"><thead><tr><th scope="col">${v.heads[0]}</th><th scope="col">${v.heads[1]}</th></tr></thead>
-  <tbody>${v.rows.map((r, i) => `<tr style="--i:${i}"><td>${r.a}</td><td class="ink">${r.b}</td></tr>`).join('')}</tbody></table>`;
+V.needs = (v) => `<table class="tbl needs rv"><colgroup><col><col class="arw"><col></colgroup><thead><tr><th scope="col">${v.heads[0]}</th><td aria-hidden="true"></td><th scope="col">${v.heads[1]}</th></tr></thead>
+  <tbody>${v.rows.map((r, i) => `<tr style="--i:${i}"><td>${r.a}</td><td class="to" aria-hidden="true"><svg viewBox="0 0 24 12" width="24" height="12"><path d="M0 6h22M17 1l5 5-5 5"/></svg></td><td class="ink">${r.b}</td></tr>`).join('')}</tbody></table>`;
 
 V.findings = (v) => `<ol class="road find">${v.items.map((it, i) => `<li class="${it.pain ? 'now' : 'future'} rv" style="--i:${i}"><span class="n">${String(i + 1).padStart(2, '0')}</span><div><p class="h3">${it.t}</p></div>${it.tag ? `<span class="pill line">${it.tag}</span>` : ''}</li>`).join('')}</ol>`;
 

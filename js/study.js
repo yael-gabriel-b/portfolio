@@ -59,7 +59,17 @@
       pl.setAttribute('points', pts); svg.append(pl);
     });
   };
-  const all = () => { document.querySelectorAll('.compare[data-link]').forEach(draw); document.querySelectorAll('.an').forEach(drawAn); };
+  // before and after side by side: the hypothesis and the result start on the same line, under the taller screen
+  const alignHr = (a) => {
+    const ps = [...a.querySelectorAll(':scope > .an-p')], hs = ps.map((p) => p.querySelector(':scope > .hr'));
+    if (ps.length < 2 || hs.some((h) => !h)) return;
+    hs.forEach((h) => { h.style.marginTop = ''; });
+    const r = ps.map((p) => p.getBoundingClientRect());
+    if (r[1].top >= r[0].bottom - 1) return; // stacked on a phone
+    const off = hs.map((h, i) => h.getBoundingClientRect().top - r[i].top), m = Math.max(...off);
+    hs.forEach((h, i) => { if (m - off[i] > .5) h.style.marginTop = `calc(var(--s4) + ${(m - off[i]).toFixed(1)}px)`; });
+  };
+  const all = () => { document.querySelectorAll('.compare[data-link]').forEach(draw); document.querySelectorAll('.an').forEach(drawAn); document.querySelectorAll('.anat.two').forEach(alignHr); };
   addEventListener('resize', all);
   addEventListener('load', all);
   document.fonts && document.fonts.ready.then(all);
