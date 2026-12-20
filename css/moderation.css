@@ -323,6 +323,10 @@
     max-width: min(1040px, calc((100vh - 380px) * 1.65 + 272px)); }
   .s-stacked .anat:not(.an-multi) .an-leg { margin: 0; }
   .s-stacked .anat:not(.an-multi) figcaption { grid-column: 1; margin-top: 0; }
+  .s-stacked .anat:not(.an-multi):has(> .an-pl) { row-gap: 4px; }
+  .s-stacked .anat:not(.an-multi) > .an-pl { grid-column: 1; align-self: end; }
+  .s-stacked .anat:not(.an-multi) > .an-pl ~ .an-shot { grid-column: 1; align-self: start; }
+  .s-stacked .anat:not(.an-multi) > .an-pl ~ .an-leg { grid-column: 2; grid-row: 1 / span 2; }
   /* the old page is a taller picture, and its ticket count shares the screen */
   #problem .anat { max-width: calc((100vh - 470px) * 1.3 + 272px); }
 }
@@ -788,3 +792,7 @@
 /* Dec 20: the "Each photo" table uses pain point 4's table size, 14px with 8px rows, so both
    pain point 4 tables match (its column titles stay as they are) */
 #case #photos .sx > :is(.sx-rl, .sx-v) { font-size: 14px !important; padding-top: 8px !important; padding-bottom: 8px !important; min-height: 0 !important; }
+
+/* Dec 20: a states diagram without its table: just the pictures, each with a short line under its title */
+.sx.sx-norows { grid-template-columns: repeat(var(--n), minmax(0, 1fr)) !important; }
+.sx-c figcaption small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--mute); }

@@ -107,7 +107,7 @@ window.CASE_STUDY = {
       title: 'Yotpo’s most used page was also its most confusing',
       body: [ 'Brands spent about 6 minutes before their first action, and the page drove <b class="ink">72 support tickets a week</b>. The challenge: make it simple, without taking away control.' ],
       /* the old page, taken apart: one problem lands per step */
-      visual: { type: 'anatomy', src: 'media/mod/old-page-full.webp', alt: 'The old Moderation page: a long filters sidebar, then a review with three photos, each with a blue checkbox, the shopper details in the same gray as the review, and the Published status at the bottom, in the row of action buttons', caption: 'The page before the redesign',
+      visual: { type: 'anatomy', src: 'media/mod/old-page-full.webp', alt: 'The old Moderation page: a long filters sidebar, then a review with three photos, each with a blue checkbox, the shopper details in the same gray as the review, and the Published status at the bottom, in the row of action buttons', label: 'Page before the redesign',
         items: [
           { box: [41.8, 10.8, 55.8, 89.2], tone: 'flat', x: 97.6, y: 22, lx: 104, ly: 22, side: 'l', at: 0, tag: '1 · Hard to scan', t: 'No hierarchy, every review looks alike' },
           { box: [17.9, 10.5, 21.8, 89.5], tone: 'flat', x: 17.9, y: 30, lx: -4, ly: 30, side: 'r', at: 0, tag: '2 · Setup', t: 'Set up from scratch, every session' },
@@ -136,8 +136,8 @@ window.CASE_STUDY = {
     {
       id: 'clutter', layout: 'stacked', beats: 2, dot: 'Pain point 1 · Hard to scan',
       kick: 'Pain point 1 · Hard to scan',
-      title: 'Every part of a review looked the same, so nothing stood out.',
-      body: [ 'Brands had to read the whole card to find what mattered: is this review published, and does it need a reply? Now the status comes first.' ],
+      title: 'To understand where a review stood, brands had to read all of it',
+      body: [ 'Is it published? Does it need a reply? Every part of the card had the same weight, and the status sat at the bottom. Now it comes first.' ],
       list: { title: 'Hypothesis', card: true, items: [
         { title: 'If each part of a review has its own place, brands find what matters without reading everything.', text: 'After launch, brands got from opening the page to their first action in 2.6 minutes, down from ~6.' }
       ] },
@@ -160,7 +160,7 @@ window.CASE_STUDY = {
     {
       id: 'views', layout: 'stacked', beats: 2, dot: 'Pain point 2 · Setup',
       kick: 'Pain point 2 · Setup',
-      title: 'It made you set up the page, every single time.',
+      title: 'Brands had to set up the page, every single time.',
       body: [ 'Every session started the same way: rebuild the filters for the job at hand. Now it’s saved as a View: a set of filters that lives as a tab on the page, for everyone on the store. One click, and the reviews for that job are waiting.' ],
       list: { title: 'Hypothesis', card: true, items: [
         { title: 'Teams repeat the same setup every day. Saving it gets them to the reviews faster.', text: 'After launch, layout and filter tickets went from 36 to 3.' }
@@ -177,7 +177,7 @@ window.CASE_STUDY = {
     {
       id: 'pending', layout: 'stacked', beats: 2, dot: 'Pain point 3 · Priority',
       kick: 'Pain point 3 · Priority',
-      title: 'It made every action look equally important.',
+      title: 'Every action looked equally important.',
       body: [ 'Publish or hide is a must. The rest are options. Now the must comes first.' ],
       list: { title: 'Hypothesis', card: true, items: [
         { title: 'If people can tell a must from an option, they decide faster.', text: 'After launch, tickets about publishing, hiding and replying fell 71%.' }
@@ -206,12 +206,9 @@ window.CASE_STUDY = {
         { title: 'If the text and each photo show their own status, brands can tell what shoppers see.', text: 'In usability testing, all 5 brands understood a review with text and media both pending, and acted on it correctly.' }
       ] },
       visual: { type: 'states',
-        rows: [ 'Text', 'Media', 'On the store' ],
         cols: [
-          { before: true, at: 0, tag: 'Before', label: 'A checkbox, no status', src: 'media/mod/old-card-media.webp', alt: 'The old review card: three photos, each with a blue checkbox, and the review’s Published button at the very bottom of the card', marks: [ [6.1, 41.9, 3.1, 3.9], [20.6, 41.9, 3.1, 3.9], [6.1, 61.6, 3.1, 3.9], [5.7, 92.2, 15.2, 5.1] ],
-            vals: [ 'A button at the bottom', 'A checkbox on each', 'Unclear' ] },
-          { at: 0, tag: 'After', label: 'Text published, media pending', src: 'media/mod/state-text-live-long.webp', alt: 'The new review card: a Published status for the review, and a Pending media moderation status on its photo', marks: [ [3.7, 3.7, 10.8, 5.3], [74.7, 26.1, 15.9, 3.8] ],
-            vals: [ 'Published, at the top', 'Pending, on the photo', 'Text only' ] }
+          { before: true, at: 0, tag: 'Before', label: 'A checkbox, no status', d: 'The text’s status sits at the bottom. Each photo only gets a checkbox.', src: 'media/mod/old-card-media.webp', alt: 'The old review card: three photos, each with a blue checkbox, and the review’s Published button at the very bottom of the card', marks: [ [6.1, 41.9, 3.1, 3.9], [20.6, 41.9, 3.1, 3.9], [6.1, 61.6, 3.1, 3.9], [5.7, 92.2, 15.2, 5.1] ],},
+          { at: 0, tag: 'After', label: 'Text published, media pending', d: 'The text’s status leads the card. The media has its own, on the photo.', src: 'media/mod/state-text-live-long.webp', alt: 'The new review card: a Published status for the review, and a Pending media moderation status on its photo', marks: [ [3.7, 3.7, 10.8, 5.3], [74.7, 26.1, 15.9, 3.8] ],}
         ] }
     },
     {

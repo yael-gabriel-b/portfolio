@@ -587,7 +587,7 @@
           (p.label ? '<p class="an-pl">' + p.label + '</p>' : '') + panel(p) + '</div>';
       }).join('') + (v.caption ? '<figcaption>' + v.caption + '</figcaption>' : '') + '</figure>';
     }
-    return '<figure class="anat" data-r data-media>' + panel(v) + (v.caption ? '<figcaption>' + v.caption + '</figcaption>' : '') + '</figure>';
+    return '<figure class="anat" data-r data-media>' + (v.label ? '<p class="an-pl">' + v.label + '</p>' : '') + panel(v) + (v.caption ? '<figcaption>' + v.caption + '</figcaption>' : '') + '</figure>';
   };
 
   V.states = function (v) {
@@ -603,16 +603,17 @@
     };
     var at = function (c) { return c.at != null ? ' data-in="' + c.at + '"' : ''; };
     var n = v.cols.length;
-    var head = '<div class="sx-h"></div>' + v.cols.map(function (c, k) {
+    var noRows = !v.rows || !v.rows.length;
+    var head = (noRows ? '' : '<div class="sx-h"></div>') + v.cols.map(function (c, k) {
       var shot = c.src ? '<div class="sx-shot">' + media(c, 'm').replace('loading="lazy"', 'loading="eager"') +
         (c.marks || []).map(function (m) { return '<span class="sx-mk" style="left:' + m[0] + '%;top:' + m[1] + '%;width:' + m[2] + '%;height:' + m[3] + '%"></span>'; }).join('') + '</div>' : card(c);
       return '<figure class="sx-c' + (c.before ? ' is-before' : '') + '"' + at(c) + ' style="--k:' + k + '">' + shot +
-        '<figcaption>' + (c.tag ? '<i>' + c.tag + '</i>' : '') + '<b>' + c.label + '</b></figcaption></figure>';
+        '<figcaption>' + (c.tag ? '<i>' + c.tag + '</i>' : '') + '<b>' + c.label + '</b>' + (c.d ? '<small>' + c.d + '</small>' : '') + '</figcaption></figure>';
     }).join('');
-    var rows = v.rows.map(function (r, i) {
+    var rows = (v.rows || []).map(function (r, i) {
       return '<div class="sx-rl">' + r + '</div>' + v.cols.map(function (c, k) { return '<div class="sx-v' + (c.before ? ' is-before' : '') + '"' + at(c) + ' style="--k:' + k + '">' + c.vals[i] + '</div>'; }).join('');
     }).join('');
-    return '<div class="sx" style="--n:' + n + '">' + head + rows + '</div>' + (v.note ? '<p class="sx-note"' + (v.noteAt != null ? ' data-in="' + v.noteAt + '"' : '') + '>' + v.note + '</p>' : '');
+    return '<div class="sx' + (noRows ? ' sx-norows' : '') + '" style="--n:' + n + '">' + head + rows + '</div>' + (v.note ? '<p class="sx-note"' + (v.noteAt != null ? ' data-in="' + v.noteAt + '"' : '') + '>' + v.note + '</p>' : '');
   };
 
   /* ---- research and testing diagrams: black and white, numbered, dashed rules ---- */
