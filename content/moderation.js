@@ -33,7 +33,7 @@ window.CASE_STUDY = {
       title: 'Reviews Moderation',
       lede: 'Yotpo Reviews’ most used page, redesigned so brands get to work in less than half the time.',
       body: [
-        'Yotpo Reviews collects reviews for online stores, and this page is where each brand decides which ones go live. But the page buried that decision: it was cluttered, slow to set up, and unclear about what was published. Brands were slow to act, and support tickets piled up.',
+        'Reviews Moderation is where each brand decides which reviews go live on their site. But the page’s UX buried that decision. Brands were slow to act, and support tickets piled up.',
         '<strong class="sb">The goal: make deciding fast, without taking away control.</strong> After interviewing 30+ brands, I redesigned the page, tested it with 5 brands and built its frontend. It’s now live for every brand.'
       ],
       facts: [
@@ -76,8 +76,7 @@ window.CASE_STUDY = {
     {
       id: 'sources', layout: 'split', dot: 'Research',
       kick: 'Research',
-      title: 'I gathered what brands said, then checked it against what they actually did',
-      body: [ 'Every note went on one board. Most of it was usability pain points.' ],
+      title: 'I gathered what brands said and checked what they actually did',
       points: [
         { t: 'People', d: '30+ brand interviews, moderators, support.' },
         { t: 'Feedback', d: 'NPS, churn reasons, tickets.' },
@@ -233,7 +232,7 @@ window.CASE_STUDY = {
       title: 'How I tested every fix',
       bullets: [ '5 brands used the page as they normally would', 'Each feature was one task, scored on its own', 'Every task scored on three levels', 'Then a closed beta with 24 brands' ],
       task: '“Go through today’s reviews as you normally would, until you feel your work is done.”',
-      visual: { type: 'levels',
+      visual: { type: 'levels', title: 'Usability testing framework',
         items: [
           { at: 0, t: 'Saw it', q: 'Did they notice it, without being told?' },
           { at: 1, t: 'Understood it', q: 'Could they say what it means?' },

@@ -416,15 +416,12 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .cover .devices.desk { grid-area: 2 / 1; display: block; height: calc(100% + var(--word) * .16); margin-top: calc(var(--word) * -.16); width: auto; max-width: min(820px, 60vw); }
 .cover .devices.desk { position: relative; width: 100%; max-width: none; justify-self: stretch; }
 /* the screenshot fills the room it is given and never sets the cover's height */
-.cover .devices.desk .screen { position: absolute; top: 0; left: 50%; translate: -50% 0; height: 100%; width: auto; aspect-ratio: var(--ar); max-width: min(820px, 100%); }
+.cover .devices.desk .screen { position: absolute; top: 0; left: 50%; translate: -50% 0; height: 100%; width: auto; aspect-ratio: var(--ar); max-width: min(1040px, 100%); }
 .cover .devices.desk .screen img { width: 100%; }
 .cover .devices.desk .screen img { height: 100%; width: auto; max-width: 100%; object-fit: cover; object-position: top left; }
-/* a number too long to sit beside its caption goes above it, for every number in that group */
-.cover .band .stats.long { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
-.cover .band .stats.long .stat { display: block; }
-.cover .band .stats.long .stat b { margin-bottom: var(--s1); }
-.cover .band .stats.long .stat b { white-space: nowrap; }
-@media (min-width: 961px) { .cover .band:has(.stats.long) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.3fr); } }
+/* long numbers keep Peek's number-and-caption rows; their column just gets the room */
+.cover .band .stats.wide .stat b { white-space: nowrap; }
+@media (min-width: 961px) { .cover .band:has(.stats.wide) { grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr) minmax(0, .85fr) minmax(0, 1.75fr); } }
 
 /* annotated screens: the screenshot fits the window, notes sit beside it */
 .anat.desk { --hmax: calc(100svh - 260px); display: flex; justify-content: center; align-items: flex-start; gap: var(--s7); padding: 0 220px; }
@@ -434,13 +431,12 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .anat.desk:not(.two) .an-p.desk { flex: none; width: min(100%, calc(var(--hmax) * var(--ar))); }
 .an-p.desk .an { display: block; }
 .an-p.desk .screen img { width: 100%; height: auto; }
-/* very wide pairs stack, one above the other, so neither shrinks to a strip */
-.anat.desk.two.stack { --hmax: calc((100svh - 380px) / 2); flex-direction: column; align-items: center; gap: var(--s5); }
-.anat.desk.two.stack .an-p.desk { flex: none; width: min(720px, calc(var(--hmax) * var(--ar))); max-width: none; }
+/* two wide cards sit side by side at the same width, with just the room their notes need */
+.anat.desk.two.even { padding-inline: 200px; gap: var(--s5); }
+.anat.desk.two.even .an-p.desk { flex: 1 1 0; max-width: none; }
 .an-p.desk .box { border-radius: 6px; }
-.box.must { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(10, 10, 10, .06); }
-.box.can { border-style: dashed; border-color: rgba(10, 10, 10, .4); box-shadow: none; background: none; }
-.box.flat { border-color: rgba(10, 10, 10, .4); box-shadow: none; }
+/* one highlight everywhere: a thin dashed outline, no fill */
+.box, .box.must, .box.can, .box.flat { border: 1px dashed rgba(10, 10, 10, .5); background: none; box-shadow: none; }
 .an-p.desk .an-note { width: 190px; }
 
 
@@ -459,18 +455,22 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 /* before and after cards, side by side; their caption under them */
 .sts { display: grid; gap: var(--s6); align-items: start; max-width: calc((100svh - 420px) * 3.8); }
 .sts .screen img { width: 100%; height: auto; }
-.sts > figure { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
-.sts { grid-template-rows: auto auto auto; }
+/* label, screen, caption and hypothesis/result share rows across the pair */
+.sts > figure { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+.sts { grid-template-rows: auto auto auto auto; }
 .sts figcaption { margin-top: var(--s3); }
-.sts figcaption .pill { margin-bottom: var(--s2); }
 .sts .d, .sts .h3 { font-size: var(--small); }
-.st .screen { max-width: min(100%, calc((100svh - 560px) * .94)); }
+.st .an { position: relative; width: min(100%, calc((100svh - 560px) * .94)); }
+.st .screen { width: 100%; }
 .st thead th { vertical-align: top; }
 
 /* usability: three levels, one row, numbered like the A/B notes */
+.lv-t { margin-bottom: var(--s4); }
 .levels { display: grid; gap: var(--s5); }
-.levels li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--s3); }
-.levels .num { grid-row: 1 / 3; margin-top: 3px; }
+.levels li { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--s3); }
+.levels .num { grid-row: 1 / 3; margin-top: 2px; width: 28px; height: 28px; font-size: var(--meta); }
+.levels .h3 { font-size: var(--lead); }
+.levels .d { font-size: var(--body); }
 .bul { margin-top: var(--s4); display: grid; gap: var(--s2); }
 .bul li { position: relative; padding-left: 18px; font-size: var(--body); }
 .bul li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
@@ -511,6 +511,10 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 
 /* design to code: the PRs arrive like messages */
 .feed { display: grid; gap: var(--s2); max-width: 560px; margin-left: auto; }
+/* the PR messages pile up, slightly turned, the launch message on top */
+.feed.pile { display: block; position: relative; width: 100%; max-width: 620px; height: min(62svh, 540px); margin: 0 auto; }
+.feed.pile .msg { position: absolute; left: var(--x); top: var(--y); width: 80%; rotate: var(--r); box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 14px 34px -10px rgba(0, 0, 0, .16); }
+.feed.pile .msg.live { width: 54%; box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 14px 34px -10px rgba(0, 0, 0, .16), 0 0 0 2px var(--hl); }
 .msg { background: var(--bg); border-radius: var(--r-panel); box-shadow: var(--card); overflow: hidden; }
 .msg img { width: 100%; }
 .msg.live { width: 64%; justify-self: start; box-shadow: var(--card), 0 0 0 2px var(--hl); }
@@ -521,14 +525,12 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .hr p:not(.list-t) { font-size: var(--small); line-height: 1.5; }
 .hr .hyp-t { font-style: italic; }
 .an-p.desk .hr { width: 0; min-width: 100%; max-width: none; }
-/* a stacked pair: hypothesis and result side by side under both, mirroring each other */
-.hr-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); width: min(720px, 100%); margin: var(--s2) auto 0; }
-.hr-row .hr { max-width: none; }
 
 /* the close without a statement: Next takes the middle */
-/* a close with no statement keeps Peek's close exactly: Next and the contact line sit in the same rows */
-.stands.bare .next { grid-row: 2; }
-.stands.bare .foot { grid-row: 3; }
+/* a close with no statement follows the last section directly: Next, then the contact line */
+.stands.bare { min-height: 0; padding-top: var(--s6); }
+.stands.bare .inner { min-height: 0; grid-template-rows: auto auto; gap: var(--s7); }
+.stands.bare .corner { display: none; }
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -618,8 +620,9 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
   .split > .vis > .one { width: 56%; max-width: 280px; margin: 0 auto; }
   .stands .inner { grid-template-rows: auto; min-height: 0; }
   .anat.desk { flex-direction: column; align-items: stretch; padding: 0; gap: var(--s6); }
-  .an-p.desk, .anat.desk.two.stack .an-p.desk { width: 100%; max-width: none; flex: none; }
-  .anat.desk.two { margin-inline: 0; }
+  .an-p.desk, .anat.desk.two.even .an-p.desk { width: 100%; max-width: none; flex: none; }
+  .anat.desk.two, .anat.desk.two.even { margin-inline: 0; padding-inline: 0; }
+  .an-p.desk .box, .an-p.desk .an-dot { display: none; }
   .an-p.desk .an { display: block; }
   .an-p.desk .an-note { position: static; width: auto; transform: none; text-align: left !important; margin-top: var(--s3); }
   .an-p.desk .an-dot { display: none; }
@@ -686,6 +689,6 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
   .hscale { margin-left: calc(5.5em + var(--s3)); }
   .pairs-t .pr { font-size: var(--body); }
   .pairs-t .dl { width: auto; }
-  .hr-row { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .feed.pile { height: 380px; }
   .contact { gap: var(--s2) var(--s4); }
 }

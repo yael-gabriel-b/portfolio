@@ -206,7 +206,7 @@ const V_anatomy_phone = V.anatomy;
 V.anatomy = (v, s) => {
   if (!DESK) return V_anatomy_phone(v, s);
   const wide = v.panels && v.panels.reduce((t, p) => t + ar(p.src), 0) > 4;
-  return v.panels ? `<div class="anat desk two${wide ? ' stack' : ''}">${v.panels.map((p, k) => annot(p, '', wide ? '' : under(s, k))).join('')}</div>${wide && under(s, 0) ? `<div class="hr-row rv">${under(s, 0)}${under(s, 1)}</div>` : ''}` : `<div class="anat desk">${annot(v, 'solo')}</div>`;
+  return v.panels ? `<div class="anat desk two${wide ? ' even' : ''}">${v.panels.map((p, k) => annot(p, '', under(s, k))).join('')}</div>` : `<div class="anat desk">${annot(v, 'solo')}</div>`;
 };
 
 V.needs = (v) => `<table class="tbl needs rv"><thead><tr><th scope="col">${v.heads[0]}</th><th scope="col">${v.heads[1]}</th></tr></thead>
@@ -221,10 +221,10 @@ V.states = (v, s) => {
     return `<div class="inv-wrap rv"><table class="inv-t st" style="--n:${n}"><thead><tr><td></td>${v.cols.map((c) => `<th scope="col"><div class="draw">${marked(c)}</div><span class="inv-h"><b>${c.label}</b></span></th>`).join('')}</tr></thead>
     <tbody>${v.rows.map((r, ri) => `<tr><th scope="row">${r}</th>${v.cols.map((c) => `<td>${c.vals[ri]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
-  return `<div class="sts" style="grid-template-columns:${v.cols.map((c) => `minmax(0, ${ar(c.src)}fr)`).join(' ')}">${v.cols.map((c, i) => `<figure class="rv draw" style="--i:${i}">${marked(c)}<figcaption><span class="pill ${c.before ? 'line' : 'ink'}">${c.tag}</span><p class="h3">${c.label}</p><p class="d">${c.d}</p></figcaption>${under(s, i)}</figure>`).join('')}</div>`;
+  return `<div class="sts" style="grid-template-columns:${v.cols.map((c) => `minmax(0, ${ar(c.src)}fr)`).join(' ')}">${v.cols.map((c, i) => `<figure class="rv draw" style="--i:${i}"><span class="lab">${c.tag}</span>${marked(c)}<figcaption><p class="h3">${c.label}</p><p class="d">${c.d}</p></figcaption>${under(s, i)}</figure>`).join('')}</div>`;
 };
 
-V.levels = (v) => `<ol class="levels">${v.items.map((it, i) => `<li class="rv" style="--i:${i}"><span class="num">${i + 1}</span><p class="h3">${it.t}</p><p class="d">${it.q}</p></li>`).join('')}</ol>`;
+V.levels = (v) => `${v.title ? `<p class="list-t lv-t rv">${v.title}</p>` : ''}<ol class="levels">${v.items.map((it, i) => `<li class="rv" style="--i:${i}"><span class="num">${i + 1}</span><p class="h3">${it.t}</p><p class="d">${it.q}</p></li>`).join('')}</ol>`;
 
 V.dots = (v) => {
   const cell = (str) => `<td class="dset">${[...str].map((c, k) => `<i class="${c === 'Y' ? 'y' : 'n'}" style="--k:${k}" title="${v.who[k]}: ${c === 'Y' ? 'yes' : 'no'}"></i>`).join('')}</td>`;
@@ -246,7 +246,8 @@ V.impact = (v) => {
   return `<figure class="imp">${hero}<div class="imp-b">${rows}</div>${v.source ? `<figcaption class="src">${v.source}</figcaption>` : ''}</figure>`;
 };
 
-V.prs = (v) => `<div class="feed" role="img" aria-label="${esc(v.items.map((it) => it.alt).join('; '))}">${v.items.map((it, i) => `<div class="msg${it.live ? ' live' : ''}" style="--i:${i}"><img src="${it.src}" alt="" loading="lazy" decoding="async"></div>`).join('')}</div>`;
+const SPOTS = [[0, 0, -2.2], [14, 13, 1.6], [3, 26, -1.2], [16, 39, 2.4], [4, 52, -1.8], [18, 65, 1.4], [40, 72, -2.6]];
+V.prs = (v) => `<div class="feed pile" role="img" aria-label="${esc(v.items.map((it) => it.alt).join('; '))}">${v.items.map((it, i) => { const p = SPOTS[i % SPOTS.length]; return `<div class="msg${it.live ? ' live' : ''}" style="--i:${i};--x:${p[0]}%;--y:${p[1]}%;--r:${p[2]}deg;z-index:${i + 1}"><img src="${it.src}" alt="" loading="lazy" decoding="async"></div>`; }).join('')}</div>`;
 
 // ---------- sections ----------
 let chapterNo = 0;
@@ -258,7 +259,7 @@ for (const s of C.sections) {
   const src = '';
 
   if (s.layout === 'cover') {
-    const facts = s.facts.map((f, i) => `<div class="rv" style="--i:${i + 2}"><p class="fl">${f.label}</p>${f.text ? `<p class="d">${f.text}</p>` : ''}${f.stats ? `<div class="stats${f.stats.some((st) => String(st.n).length > 6) ? ' long' : ''}">${f.stats.map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>` : ''}</div>`).join('');
+    const facts = s.facts.map((f, i) => `<div class="rv" style="--i:${i + 2}"><p class="fl">${f.label}</p>${f.text ? `<p class="d">${f.text}</p>` : ''}${f.stats ? `<div class="stats${f.stats.some((st) => String(st.n).length > 6) ? ' wide' : ''}">${f.stats.map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>` : ''}</div>`).join('');
     const coverVis = s.visual && s.visual.frame === 'desk' ? `<div class="devices desk" style="--ar:${ar(s.visual.src)}">${screen(s.visual.src, s.visual.alt)}</div>` : vis;
     frame({ id: s.id, tl: 'Intro', cls: `cover${s.title.length > 8 ? ' long' : ''}`, body: `<div class="inner">
       <div class="stage"><h1 class="display">${s.title}</h1>${coverVis}</div>
