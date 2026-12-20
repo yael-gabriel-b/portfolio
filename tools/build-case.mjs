@@ -1,6 +1,8 @@
-// Builds peek.html from content/peek.js, word for word. Run from the repo root:
-//   node tools/build-peek.mjs content/peek.js peek.html && node tools/check-content.mjs content/peek.js peek.html
-// Styles: css/peek.css · behaviour: js/peek.js
+// Builds a case study page from its content file, word for word. One system for every case study:
+// the same frames, type, images, annotations, motion and footer. Run from the repo root:
+//   node tools/build-case.mjs content/peek.js peek.html && node tools/check-content.mjs content/peek.js peek.html
+//   node tools/build-case.mjs content/moderation.js moderation.html && node tools/check-content.mjs content/moderation.js moderation.html
+// Styles: css/study.css · behaviour: js/study.js
 // Only layout and interaction are decided here; every string comes from the content file.
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -14,9 +16,22 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 // UI only: the content's inline pill becomes the system pill.
 const ui = (h) => String(h ?? '').replace(/<i class="k-pill">/g, '<i class="pill ink k-pill">');
 const isVid = (src) => /\.mp4$/.test(src);
+// the real size of a webp, read from its header, so paired screens can share one height and nothing jumps on load
+const dims = (src) => {
+  try {
+    const b = fs.readFileSync(src);
+    if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (kind === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (kind === 'VP8L') return [1 + (((b[22] & 0x3f) << 8) | b[21]), 1 + (((b[24] & 0xf) << 10) | (b[23] << 2) | ((b[22] & 0xc0) >> 6))];
+  } catch (e) { /* not on disk */ }
+  return null;
+};
+const ar = (src) => { const d = dims(src); return d ? +(d[0] / d[1]).toFixed(3) : 1.6; };
 const media = (src, alt, extra = '') => isVid(src)
   ? `<video src="${src}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(alt)}"${extra}></video>`
-  : `<img src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
+  : `<img src="${src}" alt="${esc(alt)}"${(() => { const d = dims(src); return d ? ` width="${d[0]}" height="${d[1]}"` : ''; })()} loading="lazy" decoding="async"${extra}>`;
 const phone = (src, alt, inner = '', ar = '') => `<div class="phone"><div class="shot"${ar ? ` style="--ar:${ar}"` : ''}>${media(src, alt)}${inner}</div></div>`;
 const screen = (src, alt) => `<div class="screen">${media(src, alt)}</div>`;
 const paras = (b) => (b || []).map((p) => `<p>${ui(p)}</p>`).join('');
@@ -24,8 +39,14 @@ const paras = (b) => (b || []).map((p) => `<p>${ui(p)}</p>`).join('');
 let frames = [];
 const frame = ({ tl = '', tr = '', br = '', cls = '', body, id = '' }) => frames.push({ tl, tr, br, cls, body, id });
 
-const chapterShort = (ch) => (ch && C.chapterNames[ch]) || 'Peek';
-const chapters = ['Growing Peek', 'Retaining Peek members', 'The Peek brand'];
+const chapterShort = (ch) => (ch && C.chapterNames && C.chapterNames[ch]) || C.title;
+const chapters = C.sections.filter((s) => s.layout === 'chapter').map((s) => s.title);
+// Peek is a phone app, Moderation a desktop page: the same frame language, the right device
+const DESK = /Moderation/.test(C.title);
+// a case study without chapter dividers names its stage in the top-right corner, using its own kicks
+const STAGE = DESK ? { top: '', anatomy: 'Research', persona: 'Research', sources: 'Research', findings: 'Research', problem: 'Research',
+  heard: 'The redesign', clutter: 'The redesign', views: 'The redesign', pending: 'The redesign', media: 'The redesign', photos: 'The redesign',
+  method: 'Usability testing', tested: 'Usability testing', faster: 'Impact', result: 'Impact', built: 'Design to code', stands: 'Reviews Moderation' } : {};
 
 // ---------- the phone crop math, for boxes on 560 x 1503 invite screens ----------
 const VIS = (560 * 19.5 / 9) / 1503; // share of the screen a 9:19.5 phone shows
@@ -56,7 +77,7 @@ V.screens = (v) => {
 
 V.pairs = (v) => `<div class="pairs">${v.steps.map((s, i) => `<div class="rv" style="--i:${i}"><span class="lab">${s.kick}</span><p class="h3">${s.title}</p><div class="two">${[s.a, s.b].map((m) => `<figure><span class="lab">${m.label}</span>${phone(m.src, m.alt)}</figure>`).join('')}</div></div>`).join('')}</div>`;
 
-V.image = (v) => `<figure class="one rv">${phone(v.src, v.alt)}${v.caption ? `<figcaption class="cap">${v.caption}</figcaption>` : ''}</figure>`;
+V.image = (v) => DESK ? `<figure class="wide rv">${screen(v.src, v.alt)}${v.caption ? `<figcaption class="cap">${v.caption}</figcaption>` : ''}</figure>` : `<figure class="one rv">${phone(v.src, v.alt)}${v.caption ? `<figcaption class="cap">${v.caption}</figcaption>` : ''}</figure>`;
 
 // two options as a table: one row each, the chosen row in ink; the screen beside it
 V.options = (v) => {
@@ -161,21 +182,86 @@ V.brand = (v) => `<div class="brand-v"><figure class="rv"><span class="lab">${v.
   <div class="emails4">${v.emails.map((e, i) => `<figure class="rv" style="--i:${i + 1}"><span class="lab">${e.label}</span>${phone(e.src, e.alt)}</figure>`).join('')}</div></div>`;
 
 const nav = C.nav.map((n) => `<a${n.cur ? ' aria-current="page"' : ''}${/Other|CV/.test(n.label) && !n.cur ? ' class="hide-s"' : ''} href="${n.href}"${n.blank ? ' target="_blank" rel="noopener"' : ''}>${n.label.replace(/<span class="nl-x">(.*?)<\/span>/, '$1')}</a>`).join('');
-const NAV = nav.replace(/ class="hide-s"/g, '');
+
+
+// ---------- desktop screens: the same annotation language as Peek's phones ----------
+// one screenshot, its boxes, dots, dotted leaders and notes, landing in the order the story tells them
+const under = (s, k) => {
+  if (!s || !s.list || !s.list.card) return '';
+  const it = s.list.items[0];
+  return k === 0 ? `<div class="hr"><p class="list-t">${s.list.title}</p><p class="hyp-t">${it.title}</p></div>`
+    : k === 1 ? `<div class="hr"><p class="list-t">Result</p><p>${it.bench || it.text}</p></div>` : '';
+};
+const annot = (f, cls = '', foot = '') => {
+  const items = f.items || [];
+  const boxes = items.filter((it) => it.box).map((it) => { const [x, y, w, h] = it.box; return `<span class="box ${it.tone || 'flat'}" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%;--i:${it.at || 0}"></span>`; }).join('');
+  const pts = (o, end) => [[o.x, o.y], ...(o.via || []), ...(end ? [end] : [])].map(([x, y]) => `${x},${y}`).join(' ');
+  const dots = items.flatMap((it) => [it, ...(it.also || [])]).map((o) => `<span class="an-dot" style="--x:${o.x}%;--y:${o.y}%"></span>`).join('');
+  const paths = items.flatMap((it) => [`<i class="an-path" data-pts="${pts(it, [it.lx, it.ly])}"></i>`, ...(it.also || []).map((o) => `<i class="an-path" data-pts="${pts(o)}"></i>`)]).join('');
+  const strong = (t) => /^(Main job|After|First)$/.test(t);
+  const notes = items.map((it) => `<div class="an-note ${it.side === 'r' ? 'r' : 'l'}" style="--lx:${it.lx}%;--ly:${it.ly}%;--i:${it.at || 0}">${it.tag ? `<span class="pill ${strong(it.tag) ? 'ink' : 'line'}">${it.tag}</span>` : ''}<p class="h3">${it.t}</p>${it.d ? `<p class="d">${it.d}</p>` : ''}</div>`).join('');
+  return `<figure class="an-p desk rv ${cls}" style="--ar:${ar(f.src)}">${f.label ? `<span class="lab">${f.label}</span>` : ''}<div class="an"><div class="screen">${media(f.src, f.alt)}</div>${boxes}${dots}${paths}<svg class="an-svg" aria-hidden="true"></svg>${notes}</div>${foot}</figure>`;
+};
+const V_anatomy_phone = V.anatomy;
+V.anatomy = (v, s) => {
+  if (!DESK) return V_anatomy_phone(v, s);
+  const wide = v.panels && v.panels.reduce((t, p) => t + ar(p.src), 0) > 4;
+  return v.panels ? `<div class="anat desk two${wide ? ' stack' : ''}">${v.panels.map((p, k) => annot(p, '', wide ? '' : under(s, k))).join('')}</div>${wide && under(s, 0) ? `<div class="hr-row rv">${under(s, 0)}${under(s, 1)}</div>` : ''}` : `<div class="anat desk">${annot(v, 'solo')}</div>`;
+};
+
+V.needs = (v) => `<table class="tbl needs rv"><thead><tr><th scope="col">${v.heads[0]}</th><th scope="col">${v.heads[1]}</th></tr></thead>
+  <tbody>${v.rows.map((r, i) => `<tr style="--i:${i}"><td>${r.a}</td><td class="ink">${r.b}</td></tr>`).join('')}</tbody></table>`;
+
+V.findings = (v) => `<ol class="road find">${v.items.map((it, i) => `<li class="${it.pain ? 'now' : 'future'} rv" style="--i:${i}"><span class="n">${String(i + 1).padStart(2, '0')}</span><div><p class="h3">${it.t}</p></div>${it.tag ? `<span class="pill line">${it.tag}</span>` : ''}</li>`).join('')}</ol>`;
+
+const marked = (c) => `<div class="an"><div class="screen">${media(c.src, c.alt)}</div>${(c.marks || []).map(([x, y, w, h], k) => `<span class="box flat" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%;--i:${k}"></span>`).join('')}</div>`;
+V.states = (v, s) => {
+  if (v.rows) {
+    const n = v.cols.length;
+    return `<div class="inv-wrap rv"><table class="inv-t st" style="--n:${n}"><thead><tr><td></td>${v.cols.map((c) => `<th scope="col"><div class="draw">${marked(c)}</div><span class="inv-h"><b>${c.label}</b></span></th>`).join('')}</tr></thead>
+    <tbody>${v.rows.map((r, ri) => `<tr><th scope="row">${r}</th>${v.cols.map((c) => `<td>${c.vals[ri]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  return `<div class="sts" style="grid-template-columns:${v.cols.map((c) => `minmax(0, ${ar(c.src)}fr)`).join(' ')}">${v.cols.map((c, i) => `<figure class="rv draw" style="--i:${i}">${marked(c)}<figcaption><span class="pill ${c.before ? 'line' : 'ink'}">${c.tag}</span><p class="h3">${c.label}</p><p class="d">${c.d}</p></figcaption>${under(s, i)}</figure>`).join('')}</div>`;
+};
+
+V.levels = (v) => `<ol class="levels">${v.items.map((it, i) => `<li class="rv" style="--i:${i}"><span class="num">${i + 1}</span><p class="h3">${it.t}</p><p class="d">${it.q}</p></li>`).join('')}</ol>`;
+
+V.dots = (v) => {
+  const cell = (str) => `<td class="dset">${[...str].map((c, k) => `<i class="${c === 'Y' ? 'y' : 'n'}" style="--k:${k}" title="${v.who[k]}: ${c === 'Y' ? 'yes' : 'no'}"></i>`).join('')}</td>`;
+  return `<figure class="dots"><table class="tbl dt"><thead><tr><td></td>${v.levels.map((l) => `<th scope="col">${l}</th>`).join('')}<th scope="col" class="nt">${v.notesTitle}</th></tr></thead>
+  <tbody>${v.rows.map((r, i) => `<tr style="--r:${i}"><th scope="row">${r.f}</th>${r.s.map(cell).join('')}<td class="nt">${r.note ? `<span class="pill line">${r.note[0]}</span><span class="d">${r.note[1]}</span>` : ''}</td></tr>`).join('')}</tbody></table>
+  <figcaption class="src">${v.caption}</figcaption></figure>`;
+};
+
+V.impact = (v) => {
+  const h = v.hero;
+  const hero = `<div class="imp-h rv"><div class="stat was"><b>${h.was}</b></div><span class="arr" aria-hidden="true">→</span><div class="stat"><b>${h.now}</b></div><span class="pill good">${h.delta}</span><p class="imp-u">${h.unit}</p></div>`;
+  let rows = '';
+  if (v.rows[0].bars) {
+    rows = `<div class="hbars grow">${v.rows.map((r, i) => `<div class="hb"><span class="hl">${r.label}</span>${r.bars.map((b) => `<span class="track"><span class="bar ${b.tone}" style="--v:${b.v}%;--i:${i}"></span><span class="hv" style="--v:${b.v}%">${b.t}</span></span>`).join('')}</div>`).join('')}
+      <div class="hscale">${v.scale.map((t) => `<span>${t}</span>`).join('')}</div></div>`;
+  } else {
+    rows = `${v.lead ? `<p class="list-t">${v.lead}</p>` : ''}<table class="tbl pairs-t rv" style="--i:1"><tbody>${v.rows.map((r) => `<tr><th scope="row">${r.label}</th><td class="pr"><span class="was">${r.pair[0]}</span> → <b>${r.pair[1]}</b></td><td class="dl"><span class="pill good">${r.delta}</span></td></tr>`).join('')}</tbody></table>`;
+  }
+  return `<figure class="imp">${hero}<div class="imp-b">${rows}</div>${v.source ? `<figcaption class="src">${v.source}</figcaption>` : ''}</figure>`;
+};
+
+V.prs = (v) => `<div class="feed" role="img" aria-label="${esc(v.items.map((it) => it.alt).join('; '))}">${v.items.map((it, i) => `<div class="msg${it.live ? ' live' : ''}" style="--i:${i}"><img src="${it.src}" alt="" loading="lazy" decoding="async"></div>`).join('')}</div>`;
 
 // ---------- sections ----------
 let chapterNo = 0;
 for (const s of C.sections) {
-  const tr = s.chapter ? chapterShort(s.chapter) : 'Peek';
+  const tr = s.chapter ? chapterShort(s.chapter) : (STAGE[s.id] && STAGE[s.id] !== s.kick ? STAGE[s.id] : (STAGE[s.id] === '' ? '' : C.title));
   const title = (tag = 'h2') => `<${tag} class="title rv">${ui(s.title)}</${tag}>`;
   const copy = s.body ? `<div class="copy rv" style="--i:1">${paras(s.body)}</div>` : '';
   const vis = s.visual && V[s.visual.type] ? V[s.visual.type](s.visual, s) : '';
   const src = '';
 
   if (s.layout === 'cover') {
-    const facts = s.facts.map((f, i) => `<div class="rv" style="--i:${i + 2}"><p class="fl">${f.label}</p><p class="d">${f.text}</p>${f.stats ? `<div class="stats">${f.stats.map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>` : ''}</div>`).join('');
-    frame({ id: s.id, tl: 'Intro', cls: 'cover', body: `<div class="inner">
-      <div class="stage"><h1 class="display">${s.title}</h1>${vis}</div>
+    const facts = s.facts.map((f, i) => `<div class="rv" style="--i:${i + 2}"><p class="fl">${f.label}</p>${f.text ? `<p class="d">${f.text}</p>` : ''}${f.stats ? `<div class="stats${f.stats.some((st) => String(st.n).length > 6) ? ' long' : ''}">${f.stats.map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>` : ''}</div>`).join('');
+    const coverVis = s.visual && s.visual.frame === 'desk' ? `<div class="devices desk">${screen(s.visual.src, s.visual.alt)}</div>` : vis;
+    frame({ id: s.id, tl: 'Intro', cls: `cover${s.title.length > 8 ? ' long' : ''}`, body: `<div class="inner">
+      <div class="stage"><h1 class="display">${s.title}</h1>${coverVis}</div>
       <div class="band"><p class="lede rv">${s.lede}</p><div class="copy rv" style="--i:1">${paras(s.body)}</div>${facts}</div></div>` });
     continue;
   }
@@ -191,20 +277,23 @@ for (const s of C.sections) {
 
   if (s.layout === 'statement') {
     const nx = s.footer[0];
-    frame({ id: s.id, tl: s.kick, tr, cls: 'stands', body: `<div class="inner">${title()}
+    frame({ id: s.id, tl: s.kick || 'Next', tr, cls: `stands${s.bare ? ' bare' : ''}`, body: `<div class="inner">${s.title ? title() : ''}
       <a class="next rv" style="--i:1" href="${nx.href}"><span class="lab">${nx.kick}</span><span class="next-t">${nx.title}</span><span class="go">${nx.label}</span></a>
-      <div class="foot rv" style="--i:2"><nav aria-label="Footer">${NAV}</nav>${s.contact ? `<p class="contact"><span>Let’s talk</span><a href="tel:+972587870349">+972 58 787 0349</a><a href="mailto:yaelgabriel25@gmail.com">yaelgabriel25@gmail.com</a><a href="https://www.linkedin.com/in/yael-gabriel/" target="_blank" rel="noopener">LinkedIn</a></p>` : ''}</div></div>` });
+      <div class="foot rv" style="--i:2">${s.contact ? `<p class="contact"><span>Let’s talk</span><a href="tel:+972587870349">+972 58 787 0349</a><a href="mailto:yaelgabriel25@gmail.com">yaelgabriel25@gmail.com</a><a href="https://www.linkedin.com/in/yael-gabriel/" target="_blank" rel="noopener">LinkedIn</a></p>` : ''}</div></div>` });
     continue;
   }
 
   // text block shared by split and stacked
   let extra = '';
-  if (s.list && s.visual?.type !== 'compare') {
+  const hypUnder = DESK && s.list?.card && (s.visual?.panels || (s.visual?.type === 'states' && !s.visual.rows));
+  if (s.list && s.visual?.type !== 'compare' && !hypUnder) {
     extra = s.list.card
-      ? `<div class="panel hyp rv" style="--i:2"><p class="list-t">${s.list.title}</p>${s.list.items.map((it) => `<p class="h3">${it.title}</p>${it.bench ? `<p class="d">${it.bench}</p>` : ''}`).join('')}</div>`
+      ? `<div class="panel hyp rv" style="--i:2"><p class="list-t">${s.list.title}</p>${s.list.items.map((it) => `<p class="h3">${it.title}</p>${it.bench || it.text ? `<p class="d">${it.bench || it.text}</p>` : ''}`).join('')}</div>`
       : `<div class="list rv" style="--i:2">${s.list.title ? `<p class="list-t">${s.list.title}</p>` : ''}<ul>${s.list.items.map((it) => `<li><p class="h3">${it.title}</p><p class="d">${it.text}</p></li>`).join('')}</ul></div>`;
   }
   if (s.points) extra += `<ul class="list points rv" style="--i:2">${s.points.map((p) => `<li><p class="h3">${p.t}</p><p class="d">${p.d}</p></li>`).join('')}</ul>`;
+  if (s.bullets) extra += `<ul class="bul rv" style="--i:1">${s.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`;
+  if (s.task) extra += `<p class="panel task rv" style="--i:2">${s.task}</p>`;
   if (s.link) extra += `<div class="actions rv" style="--i:3"><a class="btn" href="${s.link.href}" target="_blank" rel="noopener">${s.link.label}</a></div>`;
   let copyHtml = copy;
   if (s.visual?.type === 'experiment' || /class="xf"/.test((s.body || []).join(''))) {
@@ -231,7 +320,7 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${C.title} · ${C.homeLabel}</title>
 <!-- When deploying: paste your Adobe Fonts kit link here for Neue Haas Grotesk -->
-<link rel="stylesheet" href="css/peek.css">
+<link rel="stylesheet" href="css/study.css">
 <script src="js/cv.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -246,7 +335,7 @@ ${frames.map((f, i) => `<section class="frame ${f.cls}"${f.id ? ` id="${f.id}"` 
   ${f.body}
 </section>`).join('\n')}
 </main>
-<script src="js/peek.js"></script>
+<script src="js/study.js"></script>
 </body>
 </html>`;
 fs.writeFileSync(OUT, html);

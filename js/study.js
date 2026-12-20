@@ -3,7 +3,7 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
-  document.querySelectorAll('.rv, .grow, .late, .draw, .compare, .cover, .venn').forEach((el) => io.observe(el));
+  document.querySelectorAll('.rv, .grow, .late, .draw, .compare, .cover, .venn, .an-p, .feed, .dots').forEach((el) => io.observe(el));
 
   // pause videos that are off screen
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,7 +42,7 @@
     const svg = an.querySelector('.an-svg');
     svg.textContent = '';
     if (getComputedStyle(svg).display === 'none') return;
-    const c = an.getBoundingClientRect(), ph = an.querySelector('.phone').getBoundingClientRect();
+    const c = an.getBoundingClientRect(), ph = an.querySelector('.phone, .screen').getBoundingClientRect();
     an.querySelectorAll('.an-path').forEach((el) => {
       const pts = el.dataset.pts.split(' ').map((pair) => {
         const [x, y] = pair.split(',').map(Number);
@@ -57,6 +57,7 @@
   addEventListener('load', all);
   document.fonts && document.fonts.ready.then(all);
   all();
+  document.querySelectorAll('.an img').forEach((img) => img.complete || img.addEventListener('load', all, { once: true }));
 
   // pointing at a change lights up its box on both screens, and its line
   document.querySelectorAll('.compare[data-link]').forEach((cmp) => {
