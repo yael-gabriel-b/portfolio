@@ -1,0 +1,208 @@
+/* ============================================================
+   CASE STUDIES: the layout system both case studies share (Peek and Reviews Moderation).
+   Loaded after site.css. Each case study's own diagrams stay in its own file.
+
+   - one text column, var(--measure): the eyebrow, the title and every paragraph share it
+   - section titles in even steps: 28 on phones and tablets, 36 on laptops, 40 from 1400 up
+   - one rhythm: title → paragraph 16px, words → visual 72px (desktop)
+   ============================================================ */
+
+/* ===== one paragraph width for the whole case study =====
+   560px (about 60 characters at 18px) from 1440 up, a little less on smaller laptops, whether the
+   section is stacked or side by side. Side-by-side sections get a text column of that same width. */
+#case { --measure: 560px; }
+@media (min-width: 901px) { #case { --measure: clamp(400px, 39vw, 560px); } }
+#case .s .txt > p:not(.ax-task), #case .s .txt.narrow p:not(.ax-task) { max-width: var(--measure) !important; }
+@media (min-width: 901px) {
+  .slides #case :is(.s-split, .s-steps) > .inner { grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr) !important; column-gap: clamp(48px, 6vw, 88px) !important; }
+}
+
+/* ===== one column for every section's words ===== */
+#case .s:not(#top) .txt > :is(h2, .kick) { max-width: var(--measure) !important; }
+
+/* ===== one rhythm for every section ===== */
+@media (min-width: 901px) {
+  #case .s:not(#top) .txt > h2 + p { margin-top: 16px !important; }
+  #case .s:not(#top) .inner > .txt + .vis.wide { margin-top: 72px !important; }
+}
+
+/* "balance" made each title and paragraph as narrow as it could, so widths jumped from section to
+   section. Every title and paragraph fills the shared column; "pretty" only avoids a lone last word. */
+#case .s:not(#top) .txt > :is(h2, p) { text-wrap: pretty !important; }
+
+/* ===== section titles in even steps ===== */
+@media (max-width: 900px) { #case .s .txt h2 { font-size: 28px !important; } }
+@media (min-width: 901px) { #case .s .txt h2 { font-size: 36px !important; } }
+@media (min-width: 1400px) { #case .s .txt h2 { font-size: 40px !important; } }
+
+/* Dec 20: one type scale for Peek. Every section uses the same seven roles, so a reader learns the
+   page once: chapter 56/700 · section title 40/600 (36 laptops) · item title 20/500 · body 18/400 ·
+   item text 16/400 grey · labels and captions 14/400 grey · tags 12/500. No bold inside body text:
+   the yellow highlight is the only emphasis. Charts, the matrix and the cover keep their own scale. */
+body.peek .chap-t { font-size: 40px !important; line-height: .95 !important; }
+@media (min-width: 901px) { body.peek .chap-t { font-size: 56px !important; } }
+
+/* item titles: list steps, step names, roadmap, card headings, captions under visuals */
+body.peek #case .s :is(.list li > div > b, .steps .step > b, .rd > div > b, .o2-h h3, .trio > div > b, .rq p,
+  figure.screen figcaption > b, .ig-c figcaption > b, .shift figcaption > b) {
+  font-size: 20px !important; font-weight: 500 !important; line-height: 1.3 !important; color: var(--ink) !important; }
+body.peek #case .s .rq p mark { font-weight: 500 !important; }
+
+/* item text: under an item title, always 16 grey */
+body.peek #case .s :is(.list li > div > p, .steps .step > p, .rd > div > :is(p, span:not(.rd-s)), .xf > span,
+  .shift figcaption, figure.screen figcaption > .note, .o2-s > p) {
+  font-size: 16px !important; font-weight: 400 !important; line-height: 1.5 !important; color: var(--mute) !important; }
+
+/* body: no bold. The closing lines and highlighted sentences read at body size and weight */
+body.peek #case .s .txt > p :is(b, strong, b.ink, mark), body.peek #case .s .txt > p .close-l {
+  font-size: inherit !important; font-weight: 400 !important; }
+
+/* labels and captions: 14 grey */
+body.peek #case .s :is(.list-t, .xf small, figure.screen figcaption > .lab, .steps .step > .lab) {
+  font-size: 14px !important; font-weight: 400 !important; color: var(--mute) !important; text-transform: none; letter-spacing: 0; }
+
+/* tags and chips: 12/500 */
+body.peek #case .s :is(.ex-tag, .xp-status, .inv-st, .o2-badge, .rd-s, .chip) { font-size: 12px !important; font-weight: 500 !important; }
+body.peek #case .s :is(.compare figcaption, .triov figcaption, .ig-v) { color: var(--mute) !important; font-weight: 400 !important; }
+body.peek #case .s .compare figcaption, body.peek #case .s .triov figcaption { font-size: 14px !important; }
+body.peek #case .s .ig-v { font-size: 16px !important; }
+body.peek #case .s figure.screen figcaption > .note b { font-weight: 400 !important; color: var(--ink); }
+/* item text is grey now, so the steps not selected dim less, to stay readable */
+body.peek .beats .list.follow li:not(.is-on) { opacity: .7 !important; }
+/* Dec 20 (UI review): steps not selected stay readable, about 3:1 even for grey text */
+body.peek .step:not(.on) { opacity: .7 !important; }
+body.peek .step.on .lab { color: var(--ink) !important; }
+/* Experiment 01: one column under the body now */
+body.peek #case .xf { grid-template-columns: 1fr; }
+
+/* Dec 20 (UI review): the matrix fits a phone. It used to be 520px wide inside a 335px box and
+   scrolled sideways with no hint, hiding the Content column and the chosen cell. Now all three
+   columns fit: tighter padding, headers wrap, the first column a little wider. */
+@media (max-width: 600px) {
+  body.peek #matrix .vx { overflow: visible !important; }
+  body.peek #matrix .vx table { min-width: 0 !important; width: 100%; }
+  body.peek #matrix .vx tbody th { width: 34% !important; font-size: 15px !important; padding-left: 0 !important; }
+  body.peek #matrix .vx th, body.peek #matrix .vx td { padding-left: 8px !important; padding-right: 4px !important; word-break: normal; overflow-wrap: anywhere; }
+  body.peek #matrix .vx thead tr.vx-ax th[colspan] { padding-left: 8px !important; }
+  body.peek #matrix .vx thead th, body.peek #matrix .vx thead tr.vx-ax th, body.peek #matrix .vx thead th.corner { font-size: 14px !important; }
+  body.peek #matrix .vx th small { font-size: 12px !important; }
+  body.peek #matrix .vx thead th.corner { padding-left: 0 !important; }
+}
+
+/* Dec 20 (UI review): the funnel stays readable. Step labels never go under 12px, the steps outside
+   the focus fade to 55% instead of 30% so their numbers and labels can still be read, and the last
+   column's tag sits flush right so it is never cut off by the screen edge. */
+body.peek .funnel .flab { font-size: 12px !important; }
+body.peek .funnel .fcol.is-out { opacity: .55 !important; }
+@media (max-width: 600px) {
+  body.peek .funnel .fcol:last-child .chip { align-self: flex-end; }
+}
+/* on a phone the step labels wrap to three lines, so the invite thumbnail needs more room below them */
+@media (max-width: 600px) { body.peek .funnel.has-thumb { padding-bottom: 136px !important; } }
+
+/* Dec 20: captions under images follow Reviews Moderation's annotation pattern, so both case studies
+   annotate the same way: label 14/500 grey · title 16/500 black · detail 14/400 grey. Lists in the
+   text column keep their 20px item titles. */
+body.peek #case .s .vis :is(figure.screen figcaption > .lab, .compare figcaption, .triov figcaption, .pair figcaption, .steps-v figcaption) {
+  font-size: 14px !important; font-weight: 500 !important; color: var(--mute) !important; font-style: normal !important; }
+body.peek #case .s .vis :is(figure.screen figcaption > b, .ig-c figcaption > b, .shift figcaption > b, .jtbd) {
+  font-size: 16px !important; font-weight: 500 !important; color: var(--ink) !important; font-style: normal !important; line-height: 1.35 !important; }
+body.peek #case .s .vis :is(figure.screen figcaption > .note, figure.screen figcaption > span:not(.lab), .shift figcaption, .fthumb figcaption, .ig-v) {
+  font-size: 14px !important; font-weight: 400 !important; color: var(--mute) !important; line-height: 1.45 !important; }
+body.peek #case .s .vis figure.screen figcaption > .note b { font-size: 14px !important; color: var(--ink) !important; }
+
+/* ===== Dec 20: Peek · Infrastructure in practice — Moderation's anatomy pattern (screens pointed at,
+   thin dotted leaders out to quiet labels), copied here scoped to Peek so Moderation's own file stays as is ===== */
+body.peek .anat { margin: 0 auto; width: 100%; }
+body.peek .an-shot { position: relative; }
+body.peek .an-shot .m { display: block; width: 100%; height: auto; }
+/* the screens are cut above the nav bar; their bottom fades out instead of ending on a hard edge */
+/* framed like every other phone on Peek: black bezel, same proportions */
+body.peek #split .an-shot .m { box-sizing: border-box; aspect-ratio: 9 / 19; border: 3px solid var(--ink); border-radius: 28px; object-fit: cover; object-position: top; background: var(--bg); }
+body.peek .an-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+body.peek .an-svg polyline { fill: none; stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 1.5; stroke-dasharray: 0 4; stroke-linecap: round; stroke-linejoin: round; }
+body.peek .an-dot { position: absolute; width: 0; height: 0; }
+body.peek .an-dot b { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px #fff; }
+body.peek .an-dot b em { display: none; }
+body.peek .an-lab { position: absolute; width: 0; height: 0; }
+body.peek .an-box { position: absolute; top: 0; display: block; width: max-content; max-width: 184px; transform: translateY(-8px); color: var(--ink); }
+body.peek .an-l .an-box { left: 0; padding-left: 12px; }
+body.peek .an-r .an-box { right: 0; padding-right: 12px; text-align: right; }
+body.peek .an-box i { display: block; font-style: normal; font-size: 14px; font-weight: 500; line-height: 16px; color: var(--mute); }
+body.peek .an-box b { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; letter-spacing: -.01em; line-height: 1.25; }
+body.peek .an-box small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--mute); }
+body.peek .an-leg { display: none; list-style: none; margin: 12px 0 0; padding: 0; }
+body.peek .an-leg li { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; font-size: 14px; line-height: 1.4; color: var(--mute); border-top: 1px solid var(--line); }
+body.peek .an-leg li > i.an-n { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-style: normal; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; align-self: flex-start; }
+/* each line in the list keeps its small grey tag above the words, like the labels on desktop */
+body.peek .an-leg li { display: grid; grid-template-columns: 20px 1fr; column-gap: 10px; align-items: start; }
+body.peek .an-leg li > i.an-tag { grid-column: 2; font-style: normal; font-size: 12px; font-weight: 500; color: var(--mute); }
+body.peek .an-leg li > span { grid-column: 2; }
+body.peek .an-leg li > i.an-n { grid-row: 1 / span 2; }
+body.peek .an-leg li b { display: block; color: var(--ink); font-weight: 500; }
+body.peek .an-pl { margin: 0 0 12px; font-size: 14px; font-weight: 500; color: var(--mute); text-align: center; }
+/* the two screens side by side, the new one a little bigger; labels run out to the free side */
+body.peek #split .an-multi { display: flex; justify-content: center; align-items: flex-start; gap: clamp(48px, 6vw, 96px); padding: 0 200px; box-sizing: border-box; max-width: none; }
+body.peek #split .an-p { flex: none; }
+/* before and after: the same size, side by side */
+body.peek #split .an-p { width: clamp(200px, min(20vw, calc((100vh - 370px) * .46)), 280px); }
+/* motion: the screens arrive, then each point lands and its label slides out along the leader */
+body.peek .beats .anat [data-in] { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
+body.peek .beats .anat [data-in]:not(.is-in) { opacity: 0; transition-duration: 180ms; transition-delay: 0ms; }
+body.peek .beats .an-svg [data-in]:not(.is-in) { transform: none; }
+body.peek .beats .an-dot[data-in]:not(.is-in) { transform: scale(.9); }
+body.peek .beats .an-lab.an-l[data-in]:not(.is-in) { transform: translateX(-8px); }
+body.peek .beats .an-lab.an-r[data-in]:not(.is-in) { transform: translateX(8px); }
+body.peek .beats .an-svg .is-in { transition-delay: 60ms; }
+body.peek .beats .an-lab.is-in { transition-delay: 120ms; }
+/* narrower screens: the labels fold into a numbered list under each screen, the dots carry the numbers */
+@media (max-width: 900px) {
+  body.peek #split .an-multi { padding: 0; gap: 16px; }
+  body.peek #split .an-p:first-child, body.peek #split .an-p:last-child { width: auto; flex: 1 1 0; margin-top: 0; }
+  body.peek .an-lab, body.peek .an-svg { display: none; }
+  body.peek .an-leg { display: block; }
+  body.peek .an-dot b { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  body.peek .an-dot b em { display: block; font-style: normal; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; color: #fff; }
+}
+body.peek #split .an-box { max-width: 240px; }
+
+/* Dec 20: Experiment 01's question names its two halves again: a small pill after each highlight
+   (the value exchange: what shoppers get, Rewards, for what they give, Data) */
+body.peek #experiment .txt h2 .k-nw { white-space: nowrap; }
+body.peek #experiment .txt h2 .k-pill { display: inline-block; margin: 0 2px 0 8px; padding: 4px 8px; vertical-align: .45em; font-style: normal;
+  font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0; border-radius: 99px; background: var(--ink); color: var(--bg); }
+
+/* ===== Dec 20: Peek chapter screens list all three chapters. This chapter is the title (black, 56px);
+   the others sit in the same size, quiet grey, and take you there. Numbers read as small labels. ===== */
+body.peek .chap-ix { list-style: none; margin: 0; padding: 0; }
+body.peek .chap-ix li { display: flex; align-items: baseline; gap: 20px; }
+body.peek .chap-ix li + li { margin-top: 8px; }
+body.peek .chap-ix .chap-n { flex: none; width: 24px; font-size: 14px; font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; }
+body.peek .chap-ix h2.chap-t { margin: 0; }
+body.peek .chap-ix li:not(.is-on) .chap-t { color: color-mix(in srgb, var(--ink) 18%, var(--bg)); }
+body.peek .chap-ix li:not(.is-on) .chap-n { color: color-mix(in srgb, var(--ink) 25%, var(--bg)); }
+body.peek .s-chapter .kick { margin-bottom: 16px; }
+/* the numbers hang in the margin: the label, the titles and chapter one's stats share one left edge */
+/* chapter one's results: the same quiet pill as chapter two's Ongoing, right after the title */
+body.peek .chap-ix li.is-on { flex-wrap: wrap; }
+body.peek .chap-ix .chap-pill { display: inline-flex; align-items: center; gap: 8px; margin-left: 0; align-self: center; padding: 8px 14px;
+  border-radius: 999px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .14); font-size: 14px; line-height: 1.3; color: var(--mute); white-space: nowrap; }
+body.peek .chap-ix .chap-pill b { color: var(--ink); font-weight: 500 !important; }
+body.peek .chap-ix .chap-pill i { font-style: normal; color: var(--mute); }
+body.peek .chap-ix .chap-pill > span { white-space: nowrap; }
+@media (max-width: 900px) { body.peek .chap-ix li.is-on h2.chap-t { flex: 1 1 0; min-width: 0; } body.peek .chap-ix .chap-pill { flex-wrap: wrap; row-gap: 4px; margin: 12px 0 4px 44px; padding: 0; box-shadow: none; white-space: normal; } }
+
+/* the Ongoing sticker reads as part of chapter two's line: a small pill right after "members", centred on the
+   words, the same pill phones already use */
+body.peek .chap-ix .chap-last { position: static; display: inline; white-space: nowrap; }
+body.peek .chap-ix .chap-last .sticker { position: relative; left: auto; right: auto; top: auto; translate: none; transform: none !important;
+  display: inline-flex; flex-direction: row; align-items: center; gap: 8px; width: auto; height: auto; margin: 0 0 0 20px; vertical-align: .7em;
+  padding: 8px 14px 8px 12px; border-radius: 999px; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px rgba(0, 0, 0, .14);
+  font-size: 14px; line-height: 1.3; letter-spacing: 0; white-space: nowrap; text-align: left; }
+body.peek .chap-ix .chap-last .sticker i { margin: 0; background: var(--ink); }
+body.peek .chap-ix .chap-last .sticker b { font-size: 14px; line-height: 1.3; font-weight: 500 !important; }
+body.peek .chap-ix .chap-last .sticker small { font-size: 14px; line-height: 1.3; opacity: 1; color: var(--mute); font-weight: 400; }
+@media (max-width: 900px) {
+  body.peek .chap-ix .chap-last { white-space: normal; }
+  body.peek .chap-ix .chap-last .sticker { display: flex; width: fit-content; margin: 12px 0 4px; vertical-align: baseline; }
+}

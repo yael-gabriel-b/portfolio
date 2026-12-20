@@ -217,7 +217,7 @@ window.CASE_STUDY = {
     {
       id: 'photos', layout: 'stacked', beats: 3, dot: 'Pain point 4 · Each photo',
       title: 'One review can have many photos and videos. Each one gets its own decision.',
-      body: [ 'The same review in three states. Every photo carries its own status, right on its thumbnail.' ],
+      body: [ 'Brands only publish their best photos, so one decision for all media wasn’t enough. Each photo gets its own status, right on its thumbnail.' ],
       visual: { type: 'states',
         rows: [ 'Media', 'On the store' ],
         cols: [
@@ -291,9 +291,9 @@ window.CASE_STUDY = {
 
     {
       id: 'built', layout: 'split', beats: 4, dot: 'Frontend',
-      kick: 'Frontend',
-      title: 'I designed the page, then built its frontend',
-      body: [ 'The pilot: could a designer own the frontend? I built it on the new design system, engineering owned the backend.', '<b class="ink"><mark class="hl-y">Yotpo’s first project built design to code.</mark></b>' ],
+      kick: 'Design to code',
+      title: 'Live in 1.5 quarters, against an estimate of 5',
+      body: [ 'The pilot: could a designer own the frontend? I built it on the new design system while engineering built the backend in parallel. No handoff rounds.', '<b class="ink"><mark class="hl-y">Now designers across the team open their own PRs.</mark></b>' ],
       visual: { type: 'prs', steps: 4, items: [
         { src: 'media/mod/pr1.webp', alt: 'Slack: Yael sent a PR, link blurred' },
         { src: 'media/mod/pr2.webp', alt: 'Slack: Yael sent a PR, link blurred' },

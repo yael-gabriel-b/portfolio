@@ -570,6 +570,8 @@
    title above it), and a bold figure never splits from its words */
 #case .txt > h2 + p { text-wrap: balance; }
 #case b.ink { white-space: nowrap; }
+/* the design-to-code highlight is a full sentence, so it wraps on small screens */
+#case #built b.ink, #case #built b.ink mark { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* ===== Dec 20: the two impact sections, simplified. Three sizes (the big number, 16px text, 12px
    source and scale), two weights (500 for what matters, 400 for the rest), two colours (ink, grey).
@@ -717,12 +719,7 @@
    Every body paragraph has the same width at any given screen size: 560px (about 60 characters at
    18px) from 1440 up, a little less on smaller laptops, whether its section is stacked or side by side.
    Side-by-side sections get a text column of that same width, with one gap. */
-#case { --measure: 560px; }
-@media (min-width: 901px) { #case { --measure: clamp(400px, 39vw, 560px); } }
-#case .s .txt > p:not(.ax-task), #case .s .txt.narrow p:not(.ax-task) { max-width: var(--measure) !important; }
-@media (min-width: 901px) {
-  .slides #case .s-split > .inner { grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr) !important; column-gap: clamp(48px, 6vw, 88px) !important; }
-}
+/* moved to css/case.css, shared with Peek */
 
 /* ===== Dec 20: every pain point slide starts at the same spot =====
    No vertical centring: the eyebrow sits 40px under the top bar on all of them, so the eyebrow and the
@@ -747,7 +744,7 @@
 /* ===== Dec 20: one column for every section's words =====
    The eyebrow, the title and the paragraph share one width, var(--measure): 560px from 1440 up,
    a little less on smaller laptops. Every section reads as the same structure, stacked or side by side. */
-#case .s:not(#top) .txt > :is(h2, .kick) { max-width: var(--measure) !important; }
+/* moved to css/case.css, shared with Peek */
 
 /* Dec 20: "The problem" starts at the same spot as the pain points (no vertical centring), and the
    old page takes the room that frees up */
@@ -761,15 +758,12 @@
 /* ===== Dec 20: one rhythm for every section, taken from "Each photo" (the reference):
    eyebrow → title as before, title → paragraph 16px, words → visual 72px (the visual's own top
    offset, such as a label row, sits inside that). Desktop only; phones keep their tighter stack. */
-@media (min-width: 901px) {
-  #case .s:not(#top) .txt > h2 + p { margin-top: 16px !important; }
-  #case .s:not(#top) .inner > .txt + .vis.wide { margin-top: 72px !important; }
-}
+/* moved to css/case.css, shared with Peek */
 
 /* Dec 20: "balance" made each paragraph and title as narrow as it could while keeping its line
    count, so one section read 306px wide and the next 490. Every title and paragraph now fills the
    shared column; "pretty" only stops a single word from being left alone on the last line. */
-#case .s:not(#top) .txt > :is(h2, p) { text-wrap: pretty !important; }
+/* moved to css/case.css, shared with Peek */
 /* Dec 20: section titles in even steps instead of a fluid size (35.7px at 1280 broke the even-size rule):
    28 on phones and tablets, 36 on laptops, 40 from 1400 up. Pain point titles stay 28. */
 @media (max-width: 900px) { #case .s .txt h2, #findings .txt h2 { font-size: 28px !important; } }

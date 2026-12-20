@@ -18,7 +18,7 @@
       if (items.length < 2) return;
       var dots = document.createElement('div');
       dots.className = 'hs-dots'; dots.setAttribute('aria-hidden', 'true');
-      dots.innerHTML = items.map(function () { return '<i></i>'; }).join('') + '<span>Swipe</span>';
+      dots.innerHTML = items.map(function () { return '<i></i>'; }).join(''); /* Dec 20: no "Swipe" word, the dots and the cut-off next screen say it */
       row.insertAdjacentElement('afterend', dots);
       var ds = [].slice.call(dots.querySelectorAll('i'));
       var set = function () {

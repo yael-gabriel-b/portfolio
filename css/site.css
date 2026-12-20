@@ -372,7 +372,7 @@ figcaption { font-size: 14px; color: var(--mute); margin-top: 12px; }
 /* chapter sticker, layered over the title */
 .chap-in { position: relative; }
 .sticker { position: absolute; left: min(70%, 960px); top: 24px; width: 140px; height: 140px; border-radius: 50%; background: var(--ink); color: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; padding: 16px; transform: rotate(-9deg); box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .45); z-index: 2; }
-.sticker i { width: 7px; height: 7px; border-radius: 50%; background: var(--bg); animation: blink 1.6s ease-in-out infinite; }
+.sticker i { width: 7px; height: 7px; border-radius: 50%; background: var(--bg); } /* Dec 20: no blink */
 .sticker b { font-size: 20px; letter-spacing: -.02em; }
 .sticker small { font-size: 12px; line-height: 1.25; opacity: .75; }
 @keyframes blink { 50% { opacity: .25; } }
@@ -802,12 +802,12 @@ kbd { font: inherit; font-size: 12px; border: 1px solid var(--line); border-radi
 .venn text { text-anchor: middle; fill: var(--ink); font-family: var(--f); }
 .vn-t { font-size: 28px; font-weight: 500; letter-spacing: -.03em; }
 .vn-d { font-size: 18px; fill: var(--mute) !important; }
-.vn-l, .vn-r { transition: transform 1.1s cubic-bezier(.6, 0, .2, 1); }
+.vn-l, .vn-r { transition: transform .7s cubic-bezier(.6, 0, .2, 1); }
 .beats .venn:not(.is-hl) .vn-l { transform: translateX(-80px); }
 .beats .venn:not(.is-hl) .vn-r { transform: translateX(80px); }
 .vn-lens circle { fill: var(--good-bg); stroke: none; }
 .vn-o { font-size: 20px; font-weight: 600; fill: var(--good) !important; letter-spacing: -.01em; }
-.vn-lens { transition: opacity .5s .9s; }
+.vn-lens { transition: opacity .35s .45s; }
 .beats .venn:not(.is-hl) .vn-lens { opacity: 0; transition-delay: 0s; }
 
 /* value exchange matrix: axes, then possible exchanges, then the first experiment */
@@ -2038,3 +2038,17 @@ h2:not(.chap-t), h2:not(.chap-t) :is(mark, b, strong, span) { font-weight: 600 !
    get 10px of invisible padding above and below, so each one is at least 40px tall to tap */
 .dots button { height: 24px; }
 #bar a, .hbar a { padding-block: 10px; margin-block: -10px; }
+
+/* Dec 20: the steps of a following list are clickable */
+.list.follow li[data-on] { cursor: pointer; }
+.list.follow li[data-on]:hover { opacity: 1; }
+.list.follow li[data-on]:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
+
+/* Dec 20: no rule between the "Next" line and "Let's talk" on the case studies */
+.st-contact, #stands.s-statement:not(:has(> .inner)) .st-contact { border-top: 0 !important; }
+
+/* Dec 20: the handwritten "yes, just design." note: sits on the title's baseline, clear of the highlight,
+   with its arrow pointing straight back at "design" */
+#held .reread-note { vertical-align: baseline; margin-left: .9em; font-size: 22px; line-height: 1; transform: rotate(-3deg); transform-origin: 0 100%; }
+#held .reread-note svg { width: 1.1em; height: .9em; margin-right: .25em; vertical-align: -.05em; transform: scaleX(-1) rotate(40deg); }
+@media (max-width: 900px) { #held .reread-note { display: block; margin: 10px 0 0 auto; font-size: 20px; } #held .reread-note svg { transform: scaleX(-1); vertical-align: .3em; } }

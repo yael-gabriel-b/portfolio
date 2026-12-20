@@ -6,7 +6,7 @@
 
 window.HOME = {
   hello: '<span class="hola">Hola!</span><br>I’m Yael',
-  about: 'I’m a product designer who loves figuring out what’s worth building. I ask questions, connect dots, get my hands dirty, and care deeply about what we end up building.',
+  about: 'I’m a product designer who loves figuring out what’s worth building. I ask questions, connect dots, and enjoy bringing ideas to life. I care deeply about what we end up creating.',
 
   /* the globe: where I'm from, shown on hover */
   origin: [
@@ -23,7 +23,7 @@ window.HOME = {
     {
       kind: 'prs',
       title: 'I ship code',
-      text: 'Some of my PRs, as I sent them to the team on Slack.',
+      text: 'My PRs for Reviews Moderation, Yotpo’s first project built design to code.',
       images: [
         { src: 'media/mod/pr1.webp', alt: 'Slack message: sent a PR, link blurred' },
         { src: 'media/mod/pr2.webp', alt: 'Slack message: sent a PR, link blurred' },
@@ -48,7 +48,7 @@ window.HOME = {
       href: 'peek.html',
       kick: 'Product strategy + design',
       name: 'Peek',
-      line: 'Yotpo’s first B2C product: growing a community of shoppers, and building the product that could give them a reason to stay.',
+      line: 'Yotpo’s first B2C product: 56% more shoppers joining every day, and the product that could give them a reason to stay.',
       img: { src: 'media/peek-cover-v8.jpg' },
       desk: { src: 'media/home/desk-explore.webp', alt: 'The Peek web app on desktop: Explore' },
       video: 'media/peek-cover-v8.mp4',
@@ -59,7 +59,7 @@ window.HOME = {
       href: 'moderation.html',
       kick: 'Design + frontend',
       name: 'Reviews Moderation',
-      line: 'Yotpo Reviews’ most used page, redesigned so brands get to work in less than half the time.',
+      line: 'Yotpo Reviews’ most used page, redesigned so brands get to work in less than half the time, with 57% fewer support tickets.',
       desk: { src: 'media/mod/page-desk-published.webp', alt: 'The redesigned Manage Reviews page on desktop' },
       cta: 'Read the case study'
     }

@@ -22,6 +22,8 @@ window.CASE_STUDY = {
   title: 'Peek',
   homeHref: 'index.html',
   homeLabel: 'Yael Gabriel',
+  /* same motion as Reviews Moderation: sections land almost at once, steps play by themselves */
+  reveal: 'quick',
   /* the top bar matches the homepage: same names, same places */
   nav: [
     { label: 'Peek', href: '#top', cur: true },
@@ -30,6 +32,7 @@ window.CASE_STUDY = {
     { label: 'CV', href: 'media/Yael-Gabriel-CV.pdf', blank: true }
   ],
   /* chapters live on the dots at the right edge, not in the top bar */
+  chapterIndex: true,
   chapterNames: { 'Growing Peek': 'Growing Peek', 'Retaining Peek members': 'Retaining members', 'The Peek brand': 'The brand' },
 
   sections: [
@@ -104,8 +107,8 @@ window.CASE_STUDY = {
     /* ---------- CHAPTER ONE ---------- */
     {
       id: 'growing', chapter: 'Growing Peek', layout: 'chapter',
-      kick: 'Chapter one', title: 'Growing Peek',
-      stats: [ { n: '80K', l: 'Members in Peek today' }, { n: '+56%', l: 'New members joining daily since my redesign' } ]
+      title: 'Growing Peek',
+      stats: [ { n: '80K', l: 'Members in Peek today', short: 'members today' }, { n: '+56%', l: 'New members joining daily since my redesign', short: 'new members a day' } ]
     },
 
     {
@@ -126,15 +129,15 @@ window.CASE_STUDY = {
       title: 'Keep the community growing. How?',
       /* step 1: two options, side by side. step 2: one is ruled out, the other is what we did */
       visual: { type: 'options', items: [
-        { kick: 'Option 1', title: 'Open new channels', text: 'Two ways to bring shoppers in from outside:',
+        { title: 'Open new channels',
           stats: [
-            { big: '~$12K', what: 'Paid ads', desc: 'Buying ads to reach new shoppers', why: 'a day, ~$30 per new member' },
-            { big: '6', what: 'Brand partners', desc: 'Asking brands to promote Peek to their shoppers', why: 'of 101 brands agreed' }
+            { big: '~$12K', what: 'Paid ads', why: 'a day, ~$30 per new member' },
+            { big: '6', what: 'Brand partners', why: 'of 101 brands agreed' }
           ],
           verdict: 'Too costly, and brands didn’t bite' },
-        { kick: 'Option 2', title: 'Optimize the channel we had', text: 'The invite on the review thank you page.',
+        { title: 'Optimize the channel we had',
           stats: [
-            { big: '$0', what: 'The invite', desc: 'Already live, already bringing people in', why: 'extra cost, ~400 new members a day' }
+            { big: '$0', what: 'The invite', why: 'extra cost, ~400 new members a day' }
           ],
           img: { src: 'media/invite-variant-a.webp', alt: 'The thank you page invitation, as it was (variant A)' },
           verdict: 'Free, and already working', badge: 'What we did', chosen: true }
@@ -218,13 +221,14 @@ window.CASE_STUDY = {
        Part two discovers what makes Peek valuable (opportunity → matrix → first experiment). */
     {
       id: 'retaining', chapter: 'Retaining Peek members', layout: 'chapter',
-      kick: 'Chapter two', title: 'Retaining Peek members',
+      title: 'Retaining Peek members',
       sticker: { title: 'Ongoing', text: 'An open question, exploring now' },
     },
 
     /* PART ONE: BUILDING THE FOUNDATION */
     {
       id: 'problem', chapter: 'Retaining Peek members', layout: 'split', dot: 'The problem',
+      kick: 'The problem',
       title: 'Sampling got shoppers to join, but knowing them is the business.',
       body: [
         'With Peek, Yotpo owns a direct relationship with shoppers. Brands pay a lot to find new buyers, and the better we know our shoppers, the better we can match them with the right brands.',
@@ -238,14 +242,15 @@ window.CASE_STUDY = {
 
     {
       id: 'decision', chapter: 'Retaining Peek members', layout: 'split', dot: 'The decision',
-      title: 'To build a relationship, we added a web app, and kept the emails as the way in',
+      kick: 'The decision',
+      title: 'We didn’t know yet what would keep them, so we built a place to find out',
       body: [
         'Email worked well for sampling, but every interaction depended on us reaching out first.',
-        '<b>A dedicated home lets shoppers explore, express interest, and engage on their own terms, while giving us a place to test new offerings.</b>',
+        'A dedicated home lets shoppers explore, express interest, and engage on their own terms, while giving us a place to test new offerings.',
         '<b class="ink"><mark class="hl-y">But we still didn’t know what would make them stay.</mark></b>'
       ],
       /* step 1: the emails. step 2: the web app arrives, the first product reveal */
-      visual: { type: 'shift', beforeDelay: 0.6, nowDelay: 1.7, link: 'lead into',
+      visual: { type: 'shift', beforeDelay: 0, nowDelay: 0.4, link: 'lead into',
         before: { k: 'Emails', t: 'Still the way in', items: [
           { src: 'media/email-apply.webp', alt: 'Peek email: We found something for you' },
           { src: 'media/email-picked.webp', alt: 'Peek email: The product is on its way to you' },
@@ -256,21 +261,23 @@ window.CASE_STUDY = {
 
     {
       id: 'infrastructure', chapter: 'Retaining Peek members', layout: 'split', dot: 'UX infrastructure',
+      kick: 'UX infrastructure',
       title: 'How do you design a product when you don’t yet know what it will become?',
       body: [
         '<b class="ink"><mark class="hl-y">You build infrastructure.</mark></b> I structured the app around three lasting member needs.',
-        '<b>This allowed us to experiment with what Peek offered while keeping the experience consistent.</b>'
+        'This allowed us to experiment with what Peek offered while keeping the experience consistent.'
       ],
       /* the three phones show the real screens; hover a phone to see its job */
       visual: { type: 'screens', size: 'large', jobs: true, jobsLabel: 'The job', items: [
-        { src: 'media/tab-explore-v2.mp4', alt: 'Dragging around the Explore grid and expressing interest', label: 'Explore', title: 'Discover what’s available.', note: 'Browse what brands are offering and express interest.', delay: .5 },
-        { src: 'media/tab-invites-v2.mp4', alt: 'Receiving an invitation and managing participation in the Matches tab', label: 'Matches', title: 'See what we’ve found for you.', note: 'Receive opportunities and manage participation.', delay: 1 },
-        { src: 'media/tab-profile-v4.mp4', alt: 'Sharing and updating interests in the Profile tab', label: 'Profile', title: 'Tell us who you are.', note: 'Share and manage your preferences.', delay: 1.5 }
+        { src: 'media/tab-explore-v2.mp4', alt: 'Dragging around the Explore grid and expressing interest', label: 'Explore', title: 'Discover what’s available.', note: 'Browse what brands are offering and express interest.', delay: 0 },
+        { src: 'media/tab-invites-v2.mp4', alt: 'Receiving an invitation and managing participation in the Matches tab', label: 'Matches', title: 'See what we’ve found for you.', note: 'Receive opportunities and manage participation.', delay: .1 },
+        { src: 'media/tab-profile-v4.mp4', alt: 'Sharing and updating interests in the Profile tab', label: 'Profile', title: 'Tell us who you are.', note: 'Share and manage your preferences.', delay: .2 }
       ] }
     },
 
     {
       id: 'sampling-first', chapter: 'Retaining Peek members', layout: 'split', dot: 'Sampling first',
+      kick: 'Sampling first',
       title: 'First, we built it for sampling, then we made it infrastructure for everything else',
       body: [ 'Sampling was the use case already running, and the first reason shoppers would open the app. The structure underneath was built so new offerings could plug in.' ],
       visual: { type: 'image', src: 'media/sampling-sheet-v2.mp4', alt: 'The Peek web app: a match, tapping Apply, then the sheet moving through Applied, Preparing your order, On its way, Try and review, and Reviewed', frame: 'plain', size: 'narrow', caption: 'Sampling in the web app' }
@@ -282,7 +289,7 @@ window.CASE_STUDY = {
       title: 'One Matches tab, same building blocks, any kind of invitation',
       body: [
         'Sampling was the first invitation, not the only one. I designed a shared structure for invitations, allowing different product teams to test new offerings without redesigning the experience.',
-        '<b>Teams can experiment independently. Shoppers always know where to go.</b>'
+        'Teams can experiment independently. Shoppers always know where to go.'
       ],
       /* the kinds of invitation first, then the building blocks they share */
       /* each invitation is a column: the screen on top, its building blocks read straight down below it */
@@ -300,13 +307,37 @@ window.CASE_STUDY = {
 
     /* PART TWO: DISCOVERING WHAT MAKES PEEK VALUABLE */
     {
-      id: 'opportunity', chapter: 'Retaining Peek members', layout: 'split', beats: 2, waits: { body: [0, 1] }, dot: 'The opportunity',
+      /* Dec 20: the infrastructure, tested. Feedback said the Matches page was unclear; the fix rearranged
+         the same building blocks instead of rebuilding the app. Shown the way Moderation shows screens:
+         the screenshot leads, a few labels point at what changed. */
+      id: 'split', chapter: 'Retaining Peek members', layout: 'stacked', beats: 2, autoplay: 500, dot: 'Infrastructure in practice',
+      kick: 'Infrastructure in practice',
+      title: 'The Matches tab was doing two jobs, so I split them',
+      body: [ 'Shoppers found it unclear: it offered and tracked at once. The same building blocks let me separate the two, without rebuilding.' ],
+      visual: { type: 'anatomy', panels: [
+        { label: 'Matches tab · Before', src: 'media/matches/before.webp', alt: 'The old Matches page: the Milk RX Hand Renewal Cream match with Apply to get it, then In progress and Done tabs, with Energy Multiplier marked Review now and Velvet Harvest Candle Preparing below', at: 0,
+          items: [
+            { x: 4.5, y: 79.3, via: [[-4, 79.3], [-4, 60]], lx: -8, ly: 60, side: 'r', tag: 'Before', at: 1, t: 'Two jobs on one page', d: 'New offers and your ongoing orders compete for the same screen.',
+              also: [ { x: 4, y: 42, via: [[-4, 42], [-4, 79.3]] } ] }
+          ] },
+        { label: 'Matches tab · After', src: 'media/tab-invites-v2.mp4', poster: 'media/matches/after.webp', alt: 'The new Matches page: a Yours row with Energy Multiplier marked Review now and a red dot, then the match, Milk RX Hand Renewal Cream. Tapping See all opens Yours, the full tracker', at: 0,
+          items: [
+            { x: 94, y: 67.3, via: [[104, 67.3], [104, 40]], lx: 108, ly: 40, side: 'l', tag: 'After', at: 1, t: 'Offers first, orders one tap away', d: 'The page leads with the match. A row of your orders opens Yours, the full tracker.',
+              also: [ { x: 75.5, y: 19, via: [[104, 19], [104, 67.3]] } ] }
+          ] }
+      ] }
+    },
+
+    {
+      id: 'opportunity', chapter: 'Retaining Peek members', layout: 'split', beats: 2, autoplay: 150, dot: 'The opportunity',
+      kick: 'The opportunity',
       title: 'With a home in place, what would make shoppers come back beyond free products?',
       body: [
         'Returning needs to be valuable for shoppers and create value for brands.',
         'So we looked for value exchanges that could serve both.'
       ],
-      /* step 1: two separate circles. step 2: they come together and the overlap lights up */
+      /* Dec 20: one motion. Both paragraphs show at once; the circles come together right as the slide
+         arrives (autoplay 150ms) and the overlap lights up */
       visual: { type: 'venn', joinAt: 1,
         alt: 'Two circles. Shoppers: something worth returning for. Brands: something worth paying for. Where they overlap: the opportunity.',
         left: { t: 'Shoppers', d: [ 'Something', 'worth', 'returning for.' ] },
@@ -316,7 +347,8 @@ window.CASE_STUDY = {
     },
 
     {
-      id: 'matrix', chapter: 'Retaining Peek members', layout: 'split', beats: 2, dot: 'The matrix',
+      id: 'matrix', chapter: 'Retaining Peek members', layout: 'split', beats: 2, autoplay: 1000, dot: 'The matrix',
+      kick: 'The matrix',
       title: 'Instead of betting on one idea, I mapped the value exchanges we could test',
       body: [
         'What could shoppers give, and what would they find valuable enough to receive in return?',
@@ -340,13 +372,12 @@ window.CASE_STUDY = {
 
     {
       id: 'experiment', chapter: 'Retaining Peek members', layout: 'split', dot: 'The experiment',
-      kick: '<span class="ex-tag">Example</span><span class="xp-status">Testing now</span> Experiment 01 · Rewards for data',
-      title: 'Can future rewards motivate shoppers to share more about themselves?',
-      question: { k: 'Research question',
-        q: 'Can <mark data-k="reward">access to creator campaigns</mark> motivate shoppers to <mark data-k="data">share their social accounts</mark>?' },
+      kick: 'Experiment 01 · Testing now',
+      /* Dec 20: the research question is the title now, so the slide asks one question, not two */
+      title: 'Can <mark class="hl-y">access to creator </mark><span class="k-nw"><mark class="hl-y">campaigns</mark><i class="k-pill">Rewards</i></span> motivate shoppers to <mark class="hl-y">share their social </mark><span class="k-nw"><mark class="hl-y">accounts</mark><i class="k-pill">Data</i></span>?',
       body: [
         'With content emerging as a commercial opportunity, we chose creator campaigns as our first test of this value exchange.',
-        '<span class="xf"><span><small>The test</small>A simple opt-in to future creator campaigns, measuring sign-up rate.</span><span><small>What this unlocks</small>An early signal of shoppers’ willingness to share data, and a potential creator pool to explore a new offering for brands.</span></span>'
+        '<span class="xf"><span><small>What this unlocks</small>An early signal of shoppers’ willingness to share data, and a potential creator pool to explore a new offering for brands.</span></span>'
       ],
       /* the designed experience, in three moments */
       visual: { type: 'experiment',
@@ -362,9 +393,7 @@ window.CASE_STUDY = {
       kick: 'Looking ahead',
       title: 'We built the foundation, now we’re discovering what makes it valuable',
       body: [
-        'Peek now has a dedicated home for shoppers, designed to evolve as we learn.',
-        'We’re currently testing our first value exchange, with more hypotheses to explore.',
-        '<span class="close-l">Ultimately, success isn’t just about getting shoppers to come back. It’s about finding a reason to return that creates lasting value for both shoppers and brands.</span>'
+        'Ultimately, success isn’t just about getting shoppers to come back. It’s about finding a reason to return that creates lasting value for both shoppers and brands.'
       ],
       visual: { type: 'roadmap', steps: [
         { n: '01', t: 'Build the foundation', d: 'A dedicated, adaptable member experience.', status: 'Built', state: 'done' },
@@ -376,7 +405,7 @@ window.CASE_STUDY = {
     /* ---------- CHAPTER THREE ---------- */
     {
       id: 'brand', chapter: 'The Peek brand', layout: 'chapter',
-      kick: 'Chapter three', title: 'The Peek brand'
+      title: 'The Peek brand'
     },
 
     {
@@ -384,7 +413,7 @@ window.CASE_STUDY = {
       kick: 'Where it started',
       title: 'It launched as the Yotpo Community, but shoppers don’t know Yotpo',
       body: [ 'Yotpo is B2B, so the name meant nothing to shoppers. And “community” felt like a big commitment.',
-        '<b>So I created a brand of its own: shopper facing, light, easy to say yes to.</b>' ],
+        'So I created a brand of its own: shopper facing, light, easy to say yes to.' ],
       visual: { type: 'compare', items: [
         { label: 'Before: Yotpo Community', src: 'media/invite-variant-a.webp', alt: 'The original invitation: Join Yotpo community, powered by Yotpo' },
         { label: 'After: Peek', src: 'media/invite-variant-b.webp', alt: 'The same invitation as Peek: the Peek logo and Join to try products' }

@@ -594,3 +594,6 @@ html, body { font-size: 18px; }
 .oth .ndv h2 { font-size: clamp(48px, 6.67vw, 96px); }
 /* Dec 20: bigger tap targets on the top-bar links: invisible padding, same look */
 .hbar a, #bar a { padding-block: 10px; margin-block: -10px; }
+
+/* Dec 20: no rule between Previous / Next and "Let's talk" on the project pages */
+.opn ~ .ofoot, main:has(.opn) + .ofoot { border-top: 0; }

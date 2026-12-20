@@ -240,7 +240,7 @@
     return '<div class="o2">' + fork + '<div class="o2-g">' + v.items.map(function (o) {
       return '<div class="o2-c' + (o.chosen ? ' yes' : ' no') + '" ' + (o.chosen ? 'data-hl="1"' : 'data-out="1"') + '>' +
         (o.badge ? '<span class="o2-badge">' + o.badge + '</span>' : '') +
-        '<div class="o2-h"><span class="o2-k">' + esc(o.kick) + '</span><h3>' + o.title + '</h3><p>' + o.text + '</p></div>' +
+        '<div class="o2-h">' + (o.kick ? '<span class="o2-k">' + esc(o.kick) + '</span>' : '') + '<h3>' + o.title + '</h3>' + (o.text ? '<p>' + o.text + '</p>' : '') + '</div>' +
         '<div class="o2-b"><div class="o2-stats">' + o.stats.map(function (st) {
           return '<div class="o2-s"><span>' + st.what + '</span>' + (st.desc ? '<em class="o2-d">' + st.desc + '</em>' : '') + '<b>' + st.big + (st.unit ? ' <small>' + st.unit + '</small>' : '') + '</b><p>' + st.why + '</p></div>';
         }).join('') + '</div>' + (o.img ? '<div class="phone o2-ph">' + media(o.img, 'm') + '</div>' : '') + '</div>' +
@@ -755,9 +755,20 @@
       t = t.slice(0, cut) + '<span class="chap-last">' + t.slice(cut) +
         '<span class="sticker" data-pop><i></i><b>' + s.sticker.title + '</b><small>' + s.sticker.text + '</small></span></span>';
     }
-    return '<div class="inner chap-in">' + (s.kick ? '<div class="kick" data-r>' + s.kick + '</div>' : '') + '<h2 class="chap-t" data-r>' + t + '</h2>' +
+    /* Dec 20: chapter index. Every chapter screen lists all the chapters, this one in black and the others
+       quiet, so a chapter reads as a step in the story, not a title alone on a page */
+    var head = '<h2 class="chap-t" data-r>' + t + '</h2>';
+    if (C.chapterIndex) {
+      var chs = C.sections.filter(function (x) { return x.layout === 'chapter'; });
+      head = '<ol class="chap-ix" data-r>' + chs.map(function (x, k) {
+        var n = '<span class="chap-n">' + (k < 9 ? '0' : '') + (k + 1) + '</span>';
+        return x.id === s.id ? '<li class="is-on">' + n + '<h2 class="chap-t">' + t + '</h2>' + (s.stats ? '<span class="chap-pill">' + s.stats.map(function (x) { return '<span><b>' + x.n + '</b> ' + (x.short || x.l) + '</span>'; }).join('<i>·</i>') + '</span>' : '') + '</li>'
+          : '<li>' + n + '<span class="chap-t">' + x.title + '</span></li>';
+      }).join('') + '</ol>';
+    }
+    return '<div class="inner chap-in">' + (s.kick ? '<div class="kick" data-r>' + s.kick + '</div>' : '') + head +
       (s.badge ? '<span class="badge" data-r>' + s.badge + '</span>' : '') +
-      (s.stats ? statsHTML(s.stats, 'big') : '') +
+      (s.stats && !C.chapterIndex ? statsHTML(s.stats, 'big') : '') +
       (s.parts ? '<ol class="parts">' + s.parts.map(function (p) { return '<li data-r><span>' + p.k + '</span>' + p.t + '</li>'; }).join('') + '</ol>' : '') + '</div>';
   };
   /* the closing line: words fill in as you scroll */
@@ -978,7 +989,11 @@
       var col = svg.parentNode, prevCol = col.previousElementSibling;
       var a = prevCol.querySelector('.cb'), b = col.querySelector('.cb');
       var w = col.offsetWidth, gap = col.offsetLeft - prevCol.offsetLeft - prevCol.offsetWidth;
-      var x1 = -gap - prevCol.offsetWidth / 2, y1 = a.offsetTop, x2 = w, y2 = b.offsetTop;
+      /* Dec 20 (UI review): the line ends just above the value label at the bar's left edge, instead of
+         the bar's far corner, so it no longer runs through the "9.3%" */
+      var sr = svg.getBoundingClientRect(), fv = col.querySelector('.fval');
+      var y2 = fv && fv.getBoundingClientRect().height ? fv.getBoundingClientRect().top - sr.top - 6 : b.offsetTop;
+      var x1 = -gap - prevCol.offsetWidth / 2, y1 = a.offsetTop, x2 = 0;
       var gp = col.querySelector('.fgap'); if (gp) gp.style.top = a.offsetTop + 'px';
       var ln = svg.querySelector('line'), cs = svg.querySelectorAll('circle');
       ln.setAttribute('x1', x1); ln.setAttribute('y1', y1); ln.setAttribute('x2', x2); ln.setAttribute('y2', y2);
@@ -986,6 +1001,21 @@
     });
   }
   placeDrops(); window.addEventListener('resize', placeDrops); window.addEventListener('load', placeDrops);
+
+  /* Dec 20: phone corners keep one proportion at every size, 13% of the phone's width, like a real
+     phone. Fixed pixel corners looked far too round once a phone shrank on a small screen. The screen
+     inside keeps the same curve, less the frame's border. */
+  var PHONES = '.phone, .compare .shot, .collage .cl-phone, .collage .cl-left, .collage .cl-right, #sampling-first video.m, .o2-ph, .cpk-ph, #split .an-shot .m';
+  var roundPhone = function (el) {
+    var w = el.getBoundingClientRect().width; if (!w) return;
+    var r = Math.round(w * 0.13), bw = parseFloat(getComputedStyle(el).borderTopWidth) || 0;
+    el.style.setProperty('border-radius', r + 'px', 'important');
+    el.querySelectorAll(':scope > .m, :scope > img, :scope > video').forEach(function (m) { m.style.setProperty('border-radius', Math.max(0, r - bw) + 'px', 'important'); });
+  };
+  if (window.ResizeObserver) {
+    var phoneRO = new ResizeObserver(function (es) { es.forEach(function (e) { roundPhone(e.target); }); });
+    document.querySelectorAll(PHONES).forEach(function (el) { phoneRO.observe(el); });
+  }
   /* venn → axes: the tags glide into the matrix's axes (a simple FLIP) */
   root.querySelectorAll('.vnx').forEach(function (box) {
     var tags = [].slice.call(box.querySelectorAll('.vn-tags i, .vn-ax')), last = box.classList.contains('is-hl'), rects = null;
@@ -1063,44 +1093,45 @@
     /* charts: bars grow once when the chart comes into view, then badges land */
     root.querySelectorAll('[data-chart]').forEach(function (ch) {
       var isF = ch.classList.contains('funnel'), ST = { trigger: ch, start: 'top 75%', once: true };
-      /* funnel (Dec 20: faster): the bars rise, the drop line draws, all within about 1.8s */
+      /* funnel (Dec 20: faster): the bars rise, the drop line draws, all within about 0.8s */
       if (isF) {
-        gsap.from(ch.querySelectorAll('.cb'), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.8, delay: 0.15, ease: 'power3.out', stagger: 0.05, scrollTrigger: ST });
-        gsap.from(ch.querySelectorAll('.fval'), { autoAlpha: 0, y: 6, duration: 0.4, delay: 0.35, stagger: 0.05, ease: 'power2.out', scrollTrigger: ST });
-        gsap.from(ch.querySelectorAll('.fgap'), { autoAlpha: 0, duration: 0.4, delay: 0.9, ease: 'power2.out', scrollTrigger: ST });
+        gsap.from(ch.querySelectorAll('.cb'), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.5, delay: 0.05, ease: 'power3.out', stagger: 0.04, scrollTrigger: ST });
+        gsap.from(ch.querySelectorAll('.fval'), { autoAlpha: 0, y: 6, duration: 0.3, delay: 0.2, stagger: 0.04, ease: 'power2.out', scrollTrigger: ST });
+        gsap.from(ch.querySelectorAll('.fgap'), { autoAlpha: 0, duration: 0.3, delay: 0.5, ease: 'power2.out', scrollTrigger: ST });
       }
-      if (!isF) gsap.from(ch.querySelectorAll('.cb, .dbar'), { scaleY: 0, transformOrigin: '50% 100%', duration: 1.1, ease: 'power3.out', stagger: 0.012,
+      if (!isF) gsap.from(ch.querySelectorAll('.cb, .dbar'), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.5, ease: 'power3.out', stagger: { amount: 0.2 },
         scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
       /* funnel: the green line draws itself and its end points land, after the bars have risen */
       var dl = ch.querySelector('.fdrop line');
       if (dl) {
-        gsap.fromTo(dl, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.6, delay: 0.95, ease: 'power2.inOut', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
+        gsap.fromTo(dl, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.35, delay: 0.45, ease: 'power2.inOut', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
         var cs = ch.querySelectorAll('.fdrop circle');
-        gsap.fromTo(cs[0], { opacity: 0 }, { opacity: 1, duration: 0.2, delay: 0.9, immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
-        gsap.fromTo(cs[1], { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.3, delay: 1.5, ease: 'back.out(2)', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
+        gsap.fromTo(cs[0], { opacity: 0 }, { opacity: 1, duration: 0.15, delay: 0.45, immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
+        gsap.fromTo(cs[1], { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.2, delay: 0.75, ease: 'back.out(2)', immediateRender: true, scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
       }
-      if (!isF) gsap.from(ch.querySelectorAll('.lift, .dmark, .fgap'), { autoAlpha: 0, y: 8, scale: 0.8, duration: 0.6, delay: 0.9, ease: 'back.out(2)',
+      if (!isF) gsap.from(ch.querySelectorAll('.lift, .dmark, .fgap'), { autoAlpha: 0, y: 8, scale: 0.8, duration: 0.3, delay: 0.5, ease: 'back.out(2)',
         scrollTrigger: { trigger: ch, start: 'top 75%', once: true } });
     });
 
     /* "how it works" is a journey: a path draws while the phones arrive one by one */
     root.querySelectorAll('.journey').forEach(function (j) {
       var tl = gsap.timeline({ scrollTrigger: { trigger: j, start: 'top 75%', once: true } });
-      tl.from(j.querySelector('.path'), { scaleX: 0, transformOrigin: '0 50%', duration: 1.8, ease: 'power2.inOut' }, 0)
-        .from(j.querySelectorAll('[data-j]'), { y: 48, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.22 }, 0.05);
+      /* Dec 20: same order, done in about 0.8s */
+      tl.from(j.querySelector('.path'), { scaleX: 0, transformOrigin: '0 50%', duration: 0.8, ease: 'power2.inOut' }, 0)
+        .from(j.querySelectorAll('[data-j]'), { y: 24, autoAlpha: 0, duration: 0.4, ease: 'power2.out', stagger: 0.08 }, 0.05);
     });
 
     /* the sticker lands on top of the chapter title */
     root.querySelectorAll('[data-pop]').forEach(function (st) {
-      gsap.fromTo(st, { scale: 0.5, rotation: -24, autoAlpha: 0 }, { scale: 1, rotation: -9, autoAlpha: 1, duration: 0.7, ease: 'back.out(1.8)', delay: 0.5,
+      gsap.fromTo(st, { scale: 0.5, rotation: -24, autoAlpha: 0 }, { scale: 1, rotation: -9, autoAlpha: 1, duration: 0.35, ease: 'back.out(1.8)', delay: 0.2,
         scrollTrigger: { trigger: st.closest('.s'), start: 'top 60%', once: true } });
     });
 
     /* "only from changing the design": a highlighter swipe, then a handwritten nudge to read it again */
     root.querySelectorAll('.reread').forEach(function (r) {
       var tl = gsap.timeline({ scrollTrigger: { trigger: r, start: 'top 70%', once: true } });
-      tl.fromTo(r.querySelector('mark'), { backgroundSize: '0% 38%' }, { backgroundSize: '100% 38%', duration: 1.1, ease: 'power2.inOut' }, 0.9)
-        .from(r.querySelector('.reread-note'), { autoAlpha: 0, y: -6, rotation: -10, duration: 0.6, ease: 'back.out(2)' }, 1.9);
+      tl.fromTo(r.querySelector('mark'), { backgroundSize: '0% 38%' }, { backgroundSize: '100% 38%', duration: 0.5, ease: 'power2.inOut' }, 0.2)
+        .from(r.querySelector('.reread-note'), { autoAlpha: 0, y: -6, rotation: -10, duration: 0.35, ease: 'back.out(2)' }, 0.7);
     });
 
     /* "no reason to come back": the journey stacks up */
@@ -1133,12 +1164,21 @@
          once, as the section arrives, so the motion still explains but nothing is held back from a reader */
       /* autoplay: N on a section plays its steps by itself, N ms after it arrives, with no pinning */
       var auto = +sec.dataset.autoplay || 0;
+      /* Dec 20: a list that follows the beats can be clicked, so a reader can go back to any step.
+         A click stops the autoplay, so it never jumps ahead of them. */
+      var timers = [];
+      sec.querySelectorAll('.list.follow li[data-on]').forEach(function (li) {
+        li.setAttribute('tabindex', '0'); li.setAttribute('role', 'button');
+        var pick = function () { timers.forEach(clearTimeout); timers = []; setBeat(sec, +li.dataset.on); };
+        li.addEventListener('click', pick);
+        li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); pick(); } });
+      });
       if (C.reveal === 'quick' || auto) {
         /* played by an IntersectionObserver, not ScrollTrigger: a ScrollTrigger here crashed when the
            page reloaded already scrolled past it, which stopped the rest of the page's motion */
         var bio = new IntersectionObserver(function (es) {
           if (!es[0].isIntersecting) return; bio.disconnect();
-          for (var k = 1; k < n; k++) (function (k) { setTimeout(function () { setBeat(sec, k); }, (auto || 700) + (k - 1) * 380); })(k);
+          for (var k = 1; k < n; k++) (function (k) { timers.push(setTimeout(function () { setBeat(sec, k); }, (auto || 700) + (k - 1) * 380)); })(k);
         }, { rootMargin: '0px 0px -30% 0px' });
         bio.observe(sec);
         return;
@@ -1212,70 +1252,69 @@
     ST.addEventListener('refresh', collect);
 
     /* opportunity → matrix: the Venn's badges fly down and land in the matrix (shoppers become its rows).
-       Where each badge sits is remembered while the opportunity slide is on screen, so the flight can
-       play when the matrix arrives however the reader got there: by arrow key or by plain scrolling.
-       Dec 6: scrolling used not to play it at all, because only the arrow keys called it. */
-    var tagSpots = null, flown = false, flewAt = 0;
-    var snapTags = function () {
-      var opp = document.getElementById('opportunity'); if (!opp) return;
-      var r = opp.getBoundingClientRect(), vh = window.innerHeight;
-      if (r.bottom < vh * 0.35 || r.top > vh * 0.65) return;
-      var list = [];
-      opp.querySelectorAll('.vn-tags i').forEach(function (t) {
-        var b = t.getBoundingClientRect(); if (!b.width) return;
-        list.push({ txt: t.textContent.trim(), aim: t.getAttribute('data-to') || t.textContent.trim(),
-          shopper: !!t.closest('.vn-tl'), left: b.left, top: b.top, w: b.width });
-      });
-      if (list.length) tagSpots = list;
-    };
-    /* dy is how far the page still has to travel: on a keyed step the scroll is mid flight, on a
-       free scroll it is already there, so dy is 0. */
-    var flyTags = function (dy, dur) {
-      var mx = document.getElementById('matrix'); if (!mx || !tagSpots) return;
-      flewAt = Date.now();
-      var rowsTh = [].slice.call(mx.querySelectorAll('tbody th')),
-        colsTh = [].slice.call(mx.querySelectorAll('thead tr:not(.vx-ax) th')),
-        ax = mx.querySelector('.vx-ax th[colspan]') || mx.querySelector('thead th');
-      tagSpots.forEach(function (sp, k) {
-        var dest = (sp.shopper ? rowsTh : colsTh).filter(function (th) { return th.textContent.trim().indexOf(sp.aim) === 0; })[0] || (sp.shopper ? null : ax);
-        if (!dest) return;
-        var land = sp.shopper || dest !== ax;
-        var d = dest.getBoundingClientRect(), c = document.createElement('span');
-        if (land && dest.firstChild) { var rg = document.createRange(); rg.selectNodeContents(dest.firstChild); var tr = rg.getBoundingClientRect(); if (tr.width) d = tr; }
-        c.className = 'fly-tag'; c.textContent = sp.txt;
-        c.style.left = sp.left + 'px'; c.style.top = sp.top + 'px';
-        document.body.appendChild(c);
-        if (land) dest.classList.add('fly-wait');
-        var tl = gsap.timeline({ onComplete: function () { c.remove(); dest.classList.remove('fly-wait'); } });
-        var fs = land ? parseFloat(getComputedStyle(dest).fontSize) : 13, padT = parseFloat(getComputedStyle(c).paddingTop) + 1, padL = parseFloat(getComputedStyle(c).paddingLeft) + 1;
-        tl.to(c, { left: land ? d.left - padL : d.left + d.width / 2 - sp.w / 2, top: land ? d.top - dy - padT : d.top - dy + 6, fontSize: fs, duration: dur + 0.35, ease: 'power3.inOut', delay: k * 0.025 }, 0);
-        if (land) tl.to(c, { borderColor: 'rgba(0,0,0,0)', backgroundColor: 'rgba(255,255,255,0)', duration: 0.3 }, dur);
-        else tl.to(c, { autoAlpha: 0, scale: 0.6, duration: 0.35 }, dur - 0.05);
-      });
-    };
-    /* a keyed step onto the matrix plays it while the page is still travelling */
-    var armFly = function (y, target, dur) {
-      var mx = document.getElementById('matrix'); if (!mx || flown) return;
-      var mTop = mx.getBoundingClientRect().top + y;
-      if (Math.abs(target - mTop) > 8) return;
-      flown = true; flyTags(target - y, dur);
-    };
-    /* and a plain scroll plays it as the matrix settles; going back up arms it again */
-    var onFlyScroll = function () {
-      var mx = document.getElementById('matrix'); if (!mx) return;
-      var r = mx.getBoundingClientRect(), vh = window.innerHeight;
-      if (!flown && tagSpots && r.top < vh * 0.3 && r.bottom > vh * 0.5) { flown = true; flyTags(0, 0.55); }
-      /* armed again only well after the flight, so a keyed step (which fires it while the matrix is
-         still a screen below) does not re-arm and play it a second time */
-      else if (flown && r.top > vh * 0.8 && Date.now() - flewAt > 1500) flown = false;
-      snapTags();
-    };
-    var flyTick = false;
-    window.addEventListener('scroll', function () {
-      if (flyTick) return; flyTick = true;
-      requestAnimationFrame(function () { flyTick = false; onFlyScroll(); });
-    }, { passive: true });
-    onFlyScroll();
+       Dec 20: rebuilt the same way as Moderation's findings → old page flight, which stays reliable:
+       - where each badge sits is remembered only while the Venn slide sits still on screen
+       - each badge chases its label's live position every frame, so it lands even while the page moves
+       - one trigger for keys and scrolling alike; going well back up arms it again */
+    var armFly = function () {}; /* keyed steps no longer need their own trigger */
+    (function () {
+      var opp = document.getElementById('opportunity'), mx = document.getElementById('matrix');
+      if (!opp || !mx) return;
+      var spots = null, done = false, doneAt = 0;
+      var snap = function () {
+        var r = opp.getBoundingClientRect(), vh = window.innerHeight;
+        if (Math.abs(r.top) > vh * 0.08) return; /* only while the Venn sits still, not while it scrolls away */
+        var list = [];
+        opp.querySelectorAll('.vn-tags i').forEach(function (t) {
+          var b = t.getBoundingClientRect(); if (!b.width) return;
+          list.push({ txt: t.textContent.trim(), aim: t.getAttribute('data-to') || t.textContent.trim(),
+            shopper: !!t.closest('.vn-tl'), left: b.left, top: b.top, w: b.width,
+            fs: parseFloat(getComputedStyle(t).fontSize) });
+        });
+        if (list.length) spots = list;
+      };
+      var fly = function () {
+        done = true; doneAt = Date.now();
+        var rowsTh = [].slice.call(mx.querySelectorAll('tbody th')),
+          colsTh = [].slice.call(mx.querySelectorAll('thead tr:not(.vx-ax) th')),
+          ax = mx.querySelector('.vx-ax th[colspan]') || mx.querySelector('thead th');
+        spots.forEach(function (sp, k) {
+          var dest = (sp.shopper ? rowsTh : colsTh).filter(function (th) { return th.textContent.trim().indexOf(sp.aim) === 0; })[0] || (sp.shopper ? null : ax);
+          if (!dest) return;
+          var land = sp.shopper || dest !== ax;
+          var c = document.createElement('span');
+          c.className = 'fly-tag'; c.textContent = sp.txt;
+          c.style.left = sp.left + 'px'; c.style.top = sp.top + 'px';
+          document.body.appendChild(c);
+          if (land) dest.classList.add('fly-wait');
+          var padL = parseFloat(getComputedStyle(c).paddingLeft) + 1, padT = parseFloat(getComputedStyle(c).paddingTop) + 1;
+          var fsTo = land ? parseFloat(getComputedStyle(dest).fontSize) : sp.fs;
+          var o = { p: 0 };
+          var aimAt = function () {
+            var d = dest.getBoundingClientRect();
+            if (land && dest.firstChild) { var rg = document.createRange(); rg.selectNodeContents(dest.firstChild); var tr = rg.getBoundingClientRect(); if (tr.width) d = tr; }
+            return land ? { x: d.left - padL, y: d.top - padT } : { x: d.left + d.width / 2 - sp.w / 2, y: d.top + 6 };
+          };
+          gsap.timeline({ delay: k * 0.03, onComplete: function () { c.remove(); dest.classList.remove('fly-wait'); } })
+            .to(o, { p: 1, duration: 0.7, ease: 'power3.inOut', onUpdate: function () {
+              var a = aimAt();
+              c.style.left = (sp.left + (a.x - sp.left) * o.p) + 'px';
+              c.style.top = (sp.top + (a.y - sp.top) * o.p) + 'px';
+              c.style.fontSize = (sp.fs + (fsTo - sp.fs) * o.p) + 'px';
+            } }, 0)
+            .to(c, land ? { borderColor: 'rgba(0,0,0,0)', backgroundColor: 'rgba(255,255,255,0)', duration: 0.25 } : { autoAlpha: 0, scale: 0.6, duration: 0.25 }, 0.5);
+        });
+      };
+      var tick = false;
+      var check = function () {
+        tick = false; snap();
+        var r = mx.getBoundingClientRect(), vh = window.innerHeight;
+        if (!done && spots && r.top < vh * 0.55 && r.bottom > vh * 0.4) fly();
+        else if (done && r.top > vh * 0.9 && Date.now() - doneAt > 1500) done = false;
+      };
+      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
+      check();
+    })();
 
     /* Dec 20 (Moderation): findings → the old page. The pain-point badges leave the findings list and
        land on their labels on the annotated old page, so the reader sees which pain point lives where.
@@ -1403,8 +1442,25 @@
      arrive before anything appeared, which on a slow connection looked like the page was stuck.
      So wait for it rather than giving up on the first try. Ten seconds, then let it be: without
      GSAP the page still reads fine, just without motion. */
+  /* Dec 20: a reload or Back used to land mid-page before the scroll triggers were built, and
+     ScrollTrigger then crashed, leaving every slide below that point invisible. So the page keeps
+     its own place: triggers are built at the top, then the reader is put back where they were. */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var placeKey = 'place:' + location.pathname;
+  window.addEventListener('pagehide', function () { try { sessionStorage.setItem(placeKey, String(Math.round(window.scrollY))); } catch (e) {} });
+  var returning = function () {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    return nav && (nav.type === 'reload' || nav.type === 'back_forward');
+  };
+  var startAtTop = function () {
+    var y = 0;
+    try { y = returning() && !location.hash ? +sessionStorage.getItem(placeKey) || 0 : 0; } catch (e) {}
+    if (!location.hash) window.scrollTo(0, 0);
+    startMotion();
+    if (y) window.scrollTo(0, y);
+  };
   var waitForMotion = function (tries) {
-    if (window.gsap && window.ScrollTrigger) { startMotion(); return; }
+    if (window.gsap && window.ScrollTrigger) { startAtTop(); return; }
     if (tries > 300) return;
     setTimeout(function () { waitForMotion(tries + 1); }, 32);
   };
