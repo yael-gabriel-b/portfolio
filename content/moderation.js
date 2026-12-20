@@ -278,12 +278,12 @@ window.CASE_STUDY = {
       body: [ 'Almost half the tickets asked how the page works.' ],
       visual: { type: 'impact',
         hero: { was: '72', now: '~31', delta: '57% fewer', unit: 'Support tickets a week' },
-        lead: 'Where the page changed',
+        lead: 'Where the page changed, tickets a week',
         rows: [
-          { label: 'Layout and filters', pair: [ '36', '3' ], delta: '92% fewer' },
-          { label: 'Publishing, hiding and replying', pair: [ '388', '111' ], delta: '71% fewer' }
+          { label: 'Layout and filters', pair: [ '3', '&lt;1' ], delta: '92% fewer' },
+          { label: 'Publishing, hiding and replying', pair: [ '32', '9' ], delta: '71% fewer' }
         ],
-        source: 'Tickets in the 12 weeks before launch, against the last 12 weeks. Source: Salesforce.' }
+        source: 'Weekly averages, 12 weeks before launch against the last 12 weeks. Source: Salesforce.' }
     },
 
     {

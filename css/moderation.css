@@ -821,4 +821,5 @@
   .an-leg li:first-child { padding-top: 0; }
   .ax-fd li { padding: 10px 0; }
   #case #method .ax-l { padding-top: 12px; padding-bottom: 12px; }
+  #case #result .im-r.im-pr { border-top: 0 !important; padding: 8px 0 !important; }
 }
