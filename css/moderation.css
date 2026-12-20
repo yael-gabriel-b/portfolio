@@ -785,3 +785,12 @@
 #case .sx > .sx-rl:not(.sx-rl ~ .sx-rl) + .sx-v + .sx-v,
 #case .sx > .sx-rl:not(.sx-rl ~ .sx-rl) + .sx-v + .sx-v + .sx-v { border-top: 0 !important; }
 #case .s .list.card { border-top: 0 !important; }
+
+/* Dec 20: pain point 4's Hypothesis and Result use the comparison table's size, 14px (labels 500,
+   text 400), so both tables under the screenshots read as one */
+#case #media .list.card li > div, #case #media .list.card li > div :is(b, p) { font-size: 14px !important; line-height: 1.5 !important; }
+#case #media .list.card li > div::before { font-size: 14px !important; }
+
+/* Dec 20: the "Each photo" table uses pain point 4's table size, 14px with 8px rows, so both
+   pain point 4 tables match (its column titles stay as they are) */
+#case #photos .sx > :is(.sx-rl, .sx-v) { font-size: 14px !important; padding-top: 8px !important; padding-bottom: 8px !important; min-height: 0 !important; }

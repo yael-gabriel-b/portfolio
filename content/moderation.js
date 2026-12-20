@@ -33,7 +33,7 @@ window.CASE_STUDY = {
       title: 'Reviews Moderation',
       lede: 'Yotpo Reviews’ most used page, redesigned so brands get to work in less than half the time.',
       body: [
-        'Yotpo Reviews collects reviews for online stores, and this page is where each brand decides which ones go live. But the page buried that decision: it was cluttered, slow to set up, and unclear about what was live. Brands were slow to act, and support tickets piled up.',
+        'Yotpo Reviews collects reviews for online stores, and this page is where each brand decides which ones go live. But the page buried that decision: it was cluttered, slow to set up, and unclear about what was published. Brands were slow to act, and support tickets piled up.',
         '<strong class="sb">The goal: make deciding fast, without taking away control.</strong> After interviewing 30+ brands, I redesigned the page around that one decision and tested it with 5 brands. I also built its frontend, the first project on Yotpo’s new design system, and it ran as a closed beta with 24 brands before launch.'
       ],
       facts: [
@@ -137,7 +137,7 @@ window.CASE_STUDY = {
       id: 'clutter', layout: 'stacked', beats: 2, dot: 'Pain point 1 · Hard to scan',
       kick: 'Pain point 1 · Hard to scan',
       title: 'Every part of a review looked the same, so nothing stood out.',
-      body: [ 'Brands had to read the whole card to find what mattered: is this review live, and does it need a reply? Now the status comes first.' ],
+      body: [ 'Brands had to read the whole card to find what mattered: is this review published, and does it need a reply? Now the status comes first.' ],
       list: { title: 'Hypothesis', card: true, items: [
         { title: 'If each part of a review has its own place, brands find what matters without reading everything.', text: 'After launch, brands got from opening the page to their first action in 2.6 minutes, down from ~6.' }
       ] },
@@ -201,7 +201,7 @@ window.CASE_STUDY = {
       id: 'media', layout: 'stacked', dot: 'Pain point 4 · Media approval',
       kick: 'Pain point 4 · Media approval',
       title: 'Text and media follow different rules, but the card showed one status.',
-      body: [ 'Text can go live on its own, while photos and videos wait for the brand. The old card had one status for both, so brands couldn’t tell what shoppers could see. Now the text and each photo get their own status.' ],
+      body: [ 'Text can be published on its own, while photos and videos wait for the brand. The old card had one status for both, so brands couldn’t tell what shoppers could see. Now the text and each photo get their own status.' ],
       list: { title: 'Hypothesis', card: true, items: [
         { title: 'If the text and each photo show their own status, brands can tell what shoppers see.', text: 'In usability testing, all 5 brands understood a review with text and media both pending, and acted on it correctly.' }
       ] },
@@ -210,7 +210,7 @@ window.CASE_STUDY = {
         cols: [
           { before: true, at: 0, tag: 'Before', label: 'A checkbox, no status', src: 'media/mod/old-card-media.webp', alt: 'The old review card: three photos, each with a blue checkbox, and the review’s Published button at the very bottom of the card', marks: [ [6.1, 41.9, 3.1, 3.9], [20.6, 41.9, 3.1, 3.9], [6.1, 61.6, 3.1, 3.9], [5.7, 92.2, 15.2, 5.1] ],
             vals: [ 'A button at the bottom', 'A checkbox on each', 'Unclear' ] },
-          { at: 0, tag: 'After', label: 'Text live, media waiting', src: 'media/mod/state-text-live-long.webp', alt: 'The new review card: a Published status for the review, and a Pending media moderation status on its photo', marks: [ [3.7, 3.7, 10.8, 5.3], [74.7, 26.1, 15.9, 3.8] ],
+          { at: 0, tag: 'After', label: 'Text published, media pending', src: 'media/mod/state-text-live-long.webp', alt: 'The new review card: a Published status for the review, and a Pending media moderation status on its photo', marks: [ [3.7, 3.7, 10.8, 5.3], [74.7, 26.1, 15.9, 3.8] ],
             vals: [ 'Published, at the top', 'Pending, on the photo', 'Text only' ] }
         ] }
     },
@@ -223,10 +223,10 @@ window.CASE_STUDY = {
         cols: [
           { at: 0, label: 'Waiting for a decision', src: 'media/mod/m-one-decide3-gloss.webp', alt: 'The media box of the same review, marked Pending media moderation: publish and hide buttons on the large photo, and three thumbnails with no mark yet', marks: [ [33.1, 84, 34.3, 9.9] ],
             vals: [ 'No mark yet. Publish or hide, right on the photo', 'Text only, for now' ] },
-          { at: 1, label: 'All live', src: 'media/mod/m-several3-gloss.webp', alt: 'The media box of a review with three lip gloss photos: a large preview marked Published, and three thumbnails, each with a check mark', marks: [ [33.1, 84, 34.3, 9.9] ],
+          { at: 1, label: 'All published', src: 'media/mod/m-several3-gloss.webp', alt: 'The media box of a review with three lip gloss photos: a large preview marked Published, and three thumbnails, each with a check mark', marks: [ [33.1, 84, 34.3, 9.9] ],
             vals: [ 'A ✓ on every thumbnail', 'All three' ] },
           { at: 2, label: 'Mixed', src: 'media/mod/m-mixed3-gloss.webp', alt: 'The media box of a review with three lip gloss photos: the selected one is marked Hidden. Its thumbnails show a check on the first, a crossed-out eye on the second, and nothing on the third, which still waits for a decision', marks: [ [44.9, 84, 10.5, 9.9], [56.7, 84, 10.5, 9.9] ],
-            vals: [ 'Live, hidden, waiting', 'Only the live one' ] }
+            vals: [ 'Published, hidden, pending', 'Only the published one' ] }
         ] }
     },
 
@@ -290,7 +290,7 @@ window.CASE_STUDY = {
     },
 
     {
-      id: 'built', layout: 'split', dot: 'Frontend',
+      id: 'built', layout: 'split', beats: 4, dot: 'Frontend',
       kick: 'Frontend',
       title: 'I designed the page, then built its frontend',
       body: [ 'The pilot: could a designer own the frontend? I built it on the new design system, engineering owned the backend.', '<b class="ink"><mark class="hl-y">Yotpo’s first project built design to code.</mark></b>' ],
