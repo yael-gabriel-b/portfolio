@@ -192,7 +192,7 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .cover .b-r { display: grid; gap: var(--s4); align-content: start; }
 .cover .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--s4); }
 .cover .fl { font-size: var(--small); line-height: 1.55; font-weight: 500; margin-bottom: 8px; }
-.cover .st-l { margin-bottom: calc(16px - var(--s4)); }
+.cover .band .stats.col { grid-auto-flow: row; gap: var(--s4); margin-top: 8px; }
 .cover .band .stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s4); }
 .cover .band .stat { display: grid; gap: 8px; align-content: start; }
 .cover .band .stat b { margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
