@@ -176,8 +176,9 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .cover .inner { max-width: none; height: calc(100svh - 152px); min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s4); }
 .cover .stage { --word: min(18vw, 19svh); min-height: 0; container-type: size; display: grid; justify-items: center; align-content: center; padding-bottom: 0; }
 .cover .display { grid-area: 1 / 1; font-size: var(--word); line-height: .8; letter-spacing: -.065em; }
-.cover .devices { grid-area: 1 / 1; position: relative; width: min(1120px, 78vw, calc((100cqh - var(--word) * .74) / .33)); margin-top: calc(var(--word) * .74); }
-.cover .devices { display: grid; grid-template-columns: minmax(0, 3.2fr) repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.cover .devices { grid-area: 1 / 1; position: relative; width: min(1120px, 78vw, calc((100cqh - var(--word) * .74) / .375)); margin-top: calc(var(--word) * .74); }
+/* true to life: the desktop screen stands taller than the phones beside it */
+.cover .devices { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
 .cover .devices .phone { max-width: none; margin: 0; }
 /* the cover's words sit in one band at the bottom, in two parts: what it is and my story on the left,
    my role and the numbers on the right. Both parts start on the same line and stay short. */
@@ -767,7 +768,8 @@ dialog.film figcaption span { color: var(--mute); }
   .corner.bl, .corner.br { bottom: 28px; }
   .cover .stage { --word: 36vw; margin-top: 44px; }
   .chapter { padding-top: 156px; }
-  .cover .devices { width: 88vw; }
+  .cover .devices { width: 88vw; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cover .devices .screen { grid-column: 1 / -1; }
   .cover .band { grid-template-columns: minmax(0, 1fr); }
   .cover .roles, .cover .band .stats { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; gap: var(--s4); }
   .row-phones { --n: 2 !important; gap: var(--s4); }
