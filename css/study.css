@@ -174,9 +174,9 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .cover { padding: 104px var(--pad-x) 48px; align-items: stretch; }
 /* the cover is exactly one screen: the pictures take what is left, the words sit on its bottom edge */
 .cover .inner { max-width: none; height: calc(100svh - 152px); min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s4); }
-.cover .stage { --word: min(21vw, 22svh); min-height: 0; container-type: size; display: grid; justify-items: center; align-content: center; padding-bottom: 3svh; }
+.cover .stage { --word: min(18vw, 19svh); min-height: 0; container-type: size; display: grid; justify-items: center; align-content: center; padding-bottom: 0; }
 .cover .display { grid-area: 1 / 1; font-size: var(--word); line-height: .8; letter-spacing: -.065em; }
-.cover .devices { grid-area: 1 / 1; position: relative; width: min(960px, 66vw, calc((100cqh - var(--word) * .74) / .33)); margin-top: calc(var(--word) * .74); }
+.cover .devices { grid-area: 1 / 1; position: relative; width: min(1120px, 78vw, calc((100cqh - var(--word) * .74) / .33)); margin-top: calc(var(--word) * .74); }
 .cover .devices { display: grid; grid-template-columns: minmax(0, 3.2fr) repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
 .cover .devices .phone { max-width: none; margin: 0; }
 /* the cover's words sit in one band at the bottom, in two parts: what it is and my story on the left,
