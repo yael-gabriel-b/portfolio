@@ -212,6 +212,7 @@ window.CASE_STUDY = {
     },
     {
       id: 'photos', layout: 'stacked', beats: 3, dot: 'Pain point 4 · Each photo',
+      kick: 'Pain point 4 · Media approval',
       title: 'One review can have many photos and videos. Each one gets its own decision.',
       body: [ 'Brands only publish their best photos, so one decision for all media wasn’t enough. Each photo gets its own status, right on its thumbnail.' ],
       visual: { type: 'states',
