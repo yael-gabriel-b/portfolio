@@ -522,7 +522,7 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .hbars { display: grid; gap: var(--s3); }
 .hb { display: grid; grid-template-columns: 7em minmax(0, 1fr); align-items: center; gap: var(--s3); }
 .hb .hl { font-size: var(--meta); color: var(--mute); }
-.hb .track { position: relative; height: 12px; }
+.hb .track { position: relative; height: 12px; margin-right: 5.5em; } /* room for the value after a full bar */
 .hb .hbar { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); border-radius: 0 2px 2px 0; background: var(--line); transform-origin: 0 50%; }
 .hb .hbar.now { background: var(--ink); }
 .hb .hv { position: absolute; left: calc(var(--v) + 10px); top: 50%; transform: translateY(-50%); font-size: var(--meta); white-space: nowrap; }
@@ -790,11 +790,11 @@ dialog.film figcaption span { color: var(--mute); }
   .opt-t tr + tr { border-top: 1px solid var(--line); }
   .opt-t td:empty { display: none; }
   .cols { --h: 190px; gap: 4px; margin-top: 72px; }
-  .col-labels { gap: 4px; font-size: 10px; }
-  .col .v { font-size: 10px; letter-spacing: -.02em; }
-  .col > .pill, .grp > .pill { font-size: 10px; padding: 4px 6px; }
+  .col-labels { gap: 4px; font-size: 12px; }
+  .col .v { font-size: 12px; letter-spacing: -.02em; }
+  .col > .pill, .grp > .pill { font-size: 12px; padding: 4px 6px; }
   .grp { gap: 2px; }
-  .bracket span, .gap-l { font-size: 11px; }
+  .bracket span, .gap-l { font-size: 12px; }
   .daily { height: 180px; gap: 1px; }
   .reach { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
   .ring { width: 200px; }
@@ -817,4 +817,17 @@ dialog.film figcaption span { color: var(--mute); }
   .pairs-t .dl { width: auto; }
   .feed.pile { height: 380px; }
   .contact { gap: var(--s2) var(--s4); }
+}
+
+/* phones: the step charts keep their size and scroll sideways instead of crushing their numbers;
+   the two circles shrink to fit the screen, their words kept inside the lines */
+@media (max-width: 560px) {
+  figure:has(> .cols) { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: var(--s2); }
+  figure:has(> .cols) > .cols, figure:has(> .cols) > .col-labels, figure:has(> .cols) > .legend { min-width: 600px; }
+  figure.dots { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: var(--s2); }
+  figure.dots > .dt { min-width: 520px; }
+  .venn { height: min(260px, 60vw); max-width: 100%; }
+  .venn .c { padding: 0 11%; }
+  .venn .c .h3, .venn .c .d { font-size: 13px; }
+  .venn .c .d { max-width: 6.5em; }
 }
