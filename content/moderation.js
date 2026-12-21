@@ -33,8 +33,7 @@ window.CASE_STUDY = {
       title: 'Reviews Moderation',
       lede: 'Yotpo Reviews’ most used page, redesigned so brands get to work in less than half the time.',
       body: [
-        'Yotpo Reviews collects reviews for online stores, and this page is where each brand decides which ones go live. But the page buried that decision: it was cluttered, slow to set up, and unclear about what was published. Brands were slow to act, and support tickets piled up.',
-        '<strong class="sb">The goal: make deciding fast, without taking away control.</strong> After interviewing 30+ brands, I redesigned the page around that one decision and tested it with 5 brands. I also built its frontend, the first project on Yotpo’s new design system. It’s now live for every brand.'
+        'Reviews Moderation is where each brand decides which reviews go live on their site. But the page’s UX buried that decision. Brands were slow to act, and support tickets piled up. <strong class="sb">The goal: make deciding fast, without taking away control.</strong> After interviewing 30+ brands, I redesigned the page, tested it with 5 brands and built its frontend. It’s now live for every brand.'
       ],
       facts: [
         { label: 'My role', text: 'Product designer, working with a PM and a dev lead. I owned the research, UX and UI, and built the frontend.' },
@@ -76,8 +75,7 @@ window.CASE_STUDY = {
     {
       id: 'sources', layout: 'split', dot: 'Research',
       kick: 'Research',
-      title: 'I gathered what brands said, then checked it against what they actually did',
-      body: [ 'Every note went on one board. Most of it was usability pain points.' ],
+      title: 'I gathered what brands said and checked what they actually did',
       points: [
         { t: 'People', d: '30+ brand interviews, moderators, support.' },
         { t: 'Feedback', d: 'NPS, churn reasons, tickets.' },
@@ -213,6 +211,7 @@ window.CASE_STUDY = {
     },
     {
       id: 'photos', layout: 'stacked', beats: 3, dot: 'Pain point 4 · Each photo',
+      kick: 'Pain point 4 · Media approval',
       title: 'One review can have many photos and videos. Each one gets its own decision.',
       body: [ 'Brands only publish their best photos, so one decision for all media wasn’t enough. Each photo gets its own status, right on its thumbnail.' ],
       visual: { type: 'states',

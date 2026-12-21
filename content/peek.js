@@ -43,8 +43,7 @@ window.CASE_STUDY = {
       title: 'Peek',
       lede: 'Yotpo’s first B2C product: growing a community of shoppers, and building the product that could give them a reason to stay.',
       body: [
-        'I led the shopper experience, from growing the community to designing the Peek app: a place to discover opportunities, apply to try products, and follow their participation.',
-        'My work here is a constant dance between <strong class="sb">product strategy and hands on design</strong>. On the product side, I decide what’s worth building and what isn’t. On the design side, I turn it into something real, then learn from how members use it.'
+        'I led the shopper experience, from growing the community to designing the Peek app: a place to discover opportunities, apply to try products, and follow their participation. My work here is a constant dance between <strong class="sb">product strategy and hands on design</strong>. On the product side, I decide what’s worth building and what isn’t. On the design side, I turn it into something real, then learn from how members use it.'
       ],
       facts: [
         { label: 'Growth', text: 'Owned end to end, by me. I found where shoppers dropped off and redesigned the join page.',
