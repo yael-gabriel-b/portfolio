@@ -422,22 +422,18 @@ mark:not([class]) { background: linear-gradient(transparent 58%, var(--hl) 58%, 
 .wide { width: 100%; }
 
 /* cover: two-word titles get a smaller word, the screen stands in front of its lower half */
-.cover.long .stage { --word: min(8.4vw, 13svh); }
+/* a long title is sized to the screenshot under it, so the two read as one block; the screenshot is never cropped */
+.cover.long .stage { --word: min(8.4vw, 9.6svh); }
 .cover.long .display { white-space: nowrap; letter-spacing: -.055em; }
 .cover.long .inner { height: calc(100svh - 152px); min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
 .cover.long .stage { container-type: normal; grid-template-rows: auto minmax(0, 1fr); align-content: stretch; padding-bottom: 0; }
 .cover.long .display { grid-area: 1 / 1; }
-.cover .devices.desk { grid-area: 2 / 1; display: block; height: calc(100% + var(--word) * .16); margin-top: calc(var(--word) * -.16); width: auto; max-width: min(820px, 60vw); }
+.cover .devices.desk { grid-area: 2 / 1; display: block; height: calc(100% + var(--word) * .05); margin-top: calc(var(--word) * -.05); width: auto; max-width: min(820px, 60vw); }
 .cover .devices.desk { position: relative; width: 100%; max-width: none; justify-self: stretch; }
 /* the screenshot fills the room it is given and never sets the cover's height */
 .cover .devices.desk .screen { position: absolute; top: 0; left: 50%; translate: -50% 0; height: 100%; width: auto; aspect-ratio: var(--ar); max-width: min(1040px, 100%); }
 .cover .devices.desk .screen img { width: 100%; }
-.cover .devices.desk .screen img { height: 100%; width: auto; max-width: 100%; object-fit: cover; object-position: top left; }
-/* the screenshot is as wide as the title above it; its empty lower part is cropped away, never squeezed */
-@media (min-width: 961px) {
-  .cover .devices.desk .screen { width: min(100%, calc(var(--word) * 7.85)); aspect-ratio: auto; max-width: none; }
-  .cover .devices.desk .screen img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top left; }
-}
+.cover .devices.desk .screen img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: top left; }
 /* long numbers keep Peek's number-and-caption rows; their column just gets the room */
 
 /* annotated screens: the screenshot fits the window, notes sit beside it */
@@ -752,7 +748,7 @@ dialog.film figcaption span { color: var(--mute); }
   .an-p.desk .an-dot { display: none; }
   .sts { grid-template-columns: minmax(0, 1fr) !important; gap: var(--s6); max-width: none; }
   .sts .screen img { max-height: none; }
-  .cover .devices.desk { height: auto; max-width: 92vw; margin-top: calc(var(--word) * -.16); }
+  .cover .devices.desk { height: auto; max-width: 92vw; margin-top: calc(var(--word) * -.05); }
   .cover .devices.desk .screen img { height: auto; width: 100%; }
   .cover .devices.desk .screen { position: static; translate: none; width: auto; height: auto; aspect-ratio: auto; max-width: none; }
   .feed { margin: 0; }
