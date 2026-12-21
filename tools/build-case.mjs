@@ -154,7 +154,7 @@ V.shift = (v) => `<div class="shift">
 V.invgrid = (v) => {
   const n = v.cols.length;
   const pill = (st) => `<span class="pill ${st === 'Testing' ? 'line' : 'mute'}">${st}</span>`;
-  return `<div class="inv-wrap rv"><table class="inv-t" style="--n:${n}"><thead><tr><td></td>${v.cols.map((c) => `<th scope="col">${phone(c.src, c.alt)}<span class="inv-h"><b>${c.label}</b>${pill(c.status)}</span></th>`).join('')}</tr></thead>
+  return `<div class="inv-wrap rv"><table class="inv-t" style="--n:${n}"><thead><tr><td></td>${v.cols.map((c) => `<th scope="col">${phone(c.src, c.alt)}<span class="inv-h"><b>${c.label}</b></span></th>`).join('')}</tr></thead>
   <tbody>${v.rows.map((r, ri) => `<tr><th scope="row">${r}</th>${v.cols.map((c) => `<td>${c.vals[ri]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 };
 
