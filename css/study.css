@@ -192,7 +192,10 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .cover .b-r { display: grid; gap: var(--s4); align-content: start; }
 .cover .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--s4); }
 .cover .fl { font-size: var(--small); line-height: 1.55; font-weight: 500; margin-bottom: 8px; }
-.cover .band .stats.col { grid-auto-flow: row; gap: var(--s4); margin-top: 8px; }
+/* the numbers sit inside the part they belong to, one per line: the number at the size of the opening line, its meaning beside it */
+.cover .band .stats.col { display: grid; grid-auto-flow: row; grid-template-columns: max-content minmax(0, 1fr); grid-auto-columns: auto; gap: 12px var(--s3); align-items: baseline; align-content: start; margin-top: var(--s3); }
+.cover .band .stats.col .stat { display: contents; }
+.cover .band .stats.col .stat b { font-size: var(--lead); line-height: 1.3; letter-spacing: -.015em; font-weight: 500; }
 .cover .band .stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s4); }
 .cover .band .stat { display: grid; gap: 8px; align-content: start; }
 .cover .band .stat b { margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }

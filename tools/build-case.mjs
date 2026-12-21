@@ -306,7 +306,7 @@ for (const s of C.sections) {
     const coverVis = s.visual && s.visual.frame === 'desk' ? `<div class="devices desk" style="--ar:${ar(s.visual.src)}">${screen(s.visual.src, s.visual.alt)}</div>` : vis;
     frame({ id: s.id, tl: '', cls: `cover${s.title.length > 8 ? ' long' : ''}`, body: `<div class="inner">
       <div class="stage"><h1 class="display">${s.title}</h1>${coverVis}</div>
-      <div class="band"><div class="b-l"><p class="lede rv">${s.lede}</p><div class="copy rv" style="--i:1">${paras(s.body)}</div></div><div class="b-r"><div class="roles">${s.facts.map((f, i) => `<div class="rv" style="--i:${i + 2}"><p class="fl">${f.label}</p>${f.text ? `<p class="d">${f.text}</p>` : ''}${f.stats && !f.text ? `<div class="stats col">${f.stats.map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>` : ''}</div>`).join('')}</div>${s.facts.some((f) => f.stats && f.text) ? `<div class="stats rv" style="--i:4">${s.facts.filter((f) => f.text).flatMap((f) => f.stats || []).map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>` : ''}</div></div></div>` });
+      <div class="band"><div class="b-l"><p class="lede rv">${s.lede}</p><div class="copy rv" style="--i:1">${paras(s.body)}</div></div><div class="b-r"><div class="roles">${s.facts.map((f, i) => `<div class="rv" style="--i:${i + 2}"><p class="fl">${f.label}</p>${f.text ? `<p class="d">${f.text}</p>` : ''}${f.stats ? `<div class="stats col">${f.stats.map((st) => `<div class="stat"><b>${st.n}</b><span>${st.l}</span></div>`).join('')}</div>` : ''}</div>`).join('')}</div></div></div></div>` });
     continue;
   }
 
