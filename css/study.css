@@ -318,6 +318,8 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .inv-h { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s3); }
 .inv-h b { font-weight: 500; }
 .inv-h .pill { margin-left: auto; margin-right: calc((100% - min(100%, var(--ph-row))) ); }
+/* the testing tag is a quiet note beside the step, not a badge */
+.inv-h .pill.line { box-shadow: none; background: none; padding: 0; height: auto; font-size: var(--meta); color: var(--mute); }
 .inv-t tbody th, .inv-t tbody td { text-align: left; vertical-align: top; padding: 10px var(--s4) 10px 0; border-top: 1px solid var(--line); font-weight: 400; }
 .inv-t tbody th { color: var(--mute); font-size: var(--meta); padding-top: 12px; }
 .inv-t tbody td { color: var(--ink); }
