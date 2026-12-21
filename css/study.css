@@ -186,7 +186,8 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .cover .b-l { display: grid; gap: var(--s4); }
 .cover .lede { font-size: var(--lead); line-height: 1.3; letter-spacing: -.015em; max-width: 26em; }
 .cover .band .copy { max-width: 37em; }
-.cover .band .copy > p, .cover .band .d { font-size: var(--small); line-height: 1.55; color: var(--mute); }
+/* the cover's words are read first, so they sit darker than grey body text elsewhere (the site's own #444) */
+.cover .band .copy > p, .cover .band .d, .cover .band .stat > span { font-size: var(--small); line-height: 1.55; color: #444; }
 .cover .band .copy strong { color: var(--ink); font-weight: 500; }
 .cover .band .copy > p { margin-top: var(--s2); }
 .cover .band .copy > p:first-child { margin-top: 0; }
@@ -200,7 +201,7 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .cover .band .stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s4); }
 .cover .band .stat { display: grid; gap: 8px; align-content: start; }
 .cover .band .stat b { margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
-.cover .band .stat > span { line-height: 1.55; font-size: var(--small); color: var(--mute); }
+.cover .band .stat > span { line-height: 1.55; font-size: var(--small); color: #444; }
 
 /* ---------- chapter divider ---------- */
 .chapter .inner { display: grid; gap: var(--s5); }
