@@ -282,7 +282,7 @@ mark.hl-y { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl
 .axis { display: flex; justify-content: space-between; margin-top: var(--s2); font-size: var(--meta); color: var(--mute); }
 
 .reach { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s7); align-items: center; }
-.ring { width: clamp(220px, min(26vw, 46svh), 380px); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--ink) 0 calc(var(--had) * 1%), var(--line) 0); -webkit-mask: radial-gradient(circle, transparent 69%, #000 69.5%); mask: radial-gradient(circle, transparent 69%, #000 69.5%); }
+.ring { width: clamp(220px, min(26vw, 46svh), 380px); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--ink) 0 calc(var(--had) * 1%), var(--line) 0); -webkit-mask: radial-gradient(circle, transparent 68%, #000 68.5%); mask: radial-gradient(circle, transparent 68%, #000 68.5%); }
 
 /* ---------- compare: A and B, B's changes as a spec on the right ---------- */
 .compare { position: relative; display: grid; grid-template-columns: auto auto minmax(0, 320px); justify-content: center; align-items: start; column-gap: var(--s5); }
